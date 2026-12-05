@@ -31,6 +31,7 @@
   .note{color:var(--muted);font-size:14px}
 
   img{width:100%;border-radius:12px;border:1px solid var(--rule)}
+  #articulated-animal img{height:auto;display:block}
 
   video{width:100%;border-radius:12px;border:1px solid var(--rule)}
 
@@ -167,6 +168,14 @@
   <video controls>
     <source src="run_20260415_183308.mp4" type="video/mp4">
   </video>
+</section>
+
+<section id="articulated-animal">
+  <h2>From spiking neurons to an articulated animal</h2>
+  <p>Alongside the robot prototypes, I’ve been building a small animal that lets us follow the sensing and movement loop down to membrane currents, with conductance-based inference feeding into explicit policy evaluation and six Hodgkin–Huxley motor neurons recruiting the muscles around three articulated joints.</p>
+  <a href="HH_AI_animal/"><img src="assets/hh-animal-foraging.jpg" alt="The articulated animal foraging with its recorded path and conductance-based inference currents" width="1268" height="600" loading="lazy"></a>
+  <p>Vision, touch and proprioception provide feedback as expected free energy rollouts compare possible movements, while online learning estimates how the body responds. The live view makes it possible to change sodium conductance, sensory precision or muscle strength and inspect how the consequences unfold through spikes, movement and new observations.</p>
+  <p><a href="HH_AI_animal/">Explore the live animal and illustrated architecture</a></p>
 </section>
 
 <section>
