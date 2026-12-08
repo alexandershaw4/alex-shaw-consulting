@@ -1,0 +1,200 @@
+{
+  "protocol": {
+    "version": 1,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "trainingDuration": 90,
+    "evaluationDuration": 30,
+    "dt": 0.008333333333333333,
+    "truth": {
+      "strength": 1,
+      "friction": 1,
+      "payloadMass": 0,
+      "objectMass": 2
+    },
+    "uprightMinimum": 0.8253356149096783,
+    "uprightHeightMinimum": 0.45,
+    "nonFallWalkingDefinition": "A walking bout completed its full horizon without a recorded fall or censoring. This is not a strict bound on peak tilt; pose-qualified upright exposure is reported separately. stable* fields are compatibility aliases for this non-fall definition.",
+    "description": "Matched seeds [17, 29, 43] and physical parameters; baseline v0.2, v0.3 learning, and v0.3 without learning each run for 90 s. A separate 30 s fresh-body evaluation compares trained v0.3 memory with an initial v0.3 model, with updating and information value disabled in both. Falls alone cannot establish improved walking: non-fall forward walking progress and standing exposure are reported alongside falls.",
+    "rateDefinitions": {
+      "fallsPerWalkingMinute": "Falls recorded during a walking action divided by physical walking-action exposure (per minute).",
+      "allFallsPerWalkingMinute": "All falls, including those during standing, divided by physical walking-action exposure (per minute).",
+      "fallsPerTotalMinute": "All falls divided by total simulated time (per minute)."
+    }
+  },
+  "rows": [
+    {
+      "arm": "baseline-v0.2",
+      "seed": "pooled",
+      "phase": "continuous run",
+      "metrics": {
+        "runs": 3,
+        "walkingFalls": 28,
+        "falls": 28,
+        "duration": 270,
+        "walkingTime": 254.50000000004076,
+        "standingTime": 0,
+        "fallsPerWalkingMinute": 6.601178781924287,
+        "allFallsPerWalkingMinute": 6.601178781924287,
+        "stableForwardDistance": 22.83690196927501,
+        "stableForwardSpeed": 0.08458111840472227,
+        "completedStableWalkingBouts": 91,
+        "fallBoutForwardDistance": 15.795237729275652,
+        "completedNonFallWalkingBouts": 91,
+        "nonFallWalkingForwardDistance": 22.83690196927501,
+        "nonFallWalkingForwardSpeed": 0.08458111840472227,
+        "standingFraction": 0,
+        "walkingFraction": 0.9425925925927435,
+        "meanUprightFraction": 0.8900925925927017,
+        "uprightFraction": 0.8900925925927017
+      }
+    },
+    {
+      "arm": "v0.3-learning",
+      "seed": "pooled",
+      "phase": "continuous run",
+      "metrics": {
+        "runs": 3,
+        "walkingFalls": 30,
+        "falls": 32,
+        "duration": 270,
+        "walkingTime": 237.7666666666941,
+        "standingTime": 14.73333333333347,
+        "fallsPerWalkingMinute": 7.570447217158807,
+        "allFallsPerWalkingMinute": 8.075143698302726,
+        "stableForwardDistance": 22.814147271655578,
+        "stableForwardSpeed": 0.08449684174687251,
+        "completedStableWalkingBouts": 81,
+        "fallBoutForwardDistance": 19.600507585230325,
+        "completedNonFallWalkingBouts": 81,
+        "nonFallWalkingForwardDistance": 22.814147271655578,
+        "nonFallWalkingForwardSpeed": 0.08449684174687251,
+        "standingFraction": 0.0545679012345684,
+        "walkingFraction": 0.8806172839507189,
+        "meanUprightFraction": 0.8785802469136802,
+        "uprightFraction": 0.8785802469136802
+      }
+    },
+    {
+      "arm": "v0.3-no-learning",
+      "seed": "pooled",
+      "phase": "continuous run",
+      "metrics": {
+        "runs": 3,
+        "walkingFalls": 7,
+        "falls": 14,
+        "duration": 270,
+        "walkingTime": 118.96666666666184,
+        "standingTime": 142.53333333332716,
+        "fallsPerWalkingMinute": 3.5304006724574144,
+        "allFallsPerWalkingMinute": 7.060801344914829,
+        "stableForwardDistance": 10.234668501737097,
+        "stableForwardSpeed": 0.037906179636063325,
+        "completedStableWalkingBouts": 45,
+        "fallBoutForwardDistance": 4.878627955038426,
+        "completedNonFallWalkingBouts": 45,
+        "nonFallWalkingForwardDistance": 10.234668501737097,
+        "nonFallWalkingForwardSpeed": 0.037906179636063325,
+        "standingFraction": 0.5279012345678784,
+        "walkingFraction": 0.4406172839505994,
+        "meanUprightFraction": 0.9482098765433653,
+        "uprightFraction": 0.9482098765433653
+      }
+    },
+    {
+      "arm": "v0.3-trained-evaluation",
+      "seed": "pooled",
+      "phase": "fresh-body evaluation",
+      "metrics": {
+        "runs": 3,
+        "walkingFalls": 8,
+        "falls": 9,
+        "duration": 90,
+        "walkingTime": 80.06666666666405,
+        "standingTime": 3.9333333333333247,
+        "fallsPerWalkingMinute": 5.995004163197532,
+        "allFallsPerWalkingMinute": 6.744379683597223,
+        "stableForwardDistance": 7.035151163635795,
+        "stableForwardSpeed": 0.07816834626261994,
+        "completedStableWalkingBouts": 27,
+        "fallBoutForwardDistance": 5.254792636953904,
+        "completedNonFallWalkingBouts": 27,
+        "nonFallWalkingForwardDistance": 7.035151163635795,
+        "nonFallWalkingForwardSpeed": 0.07816834626261994,
+        "standingFraction": 0.043703703703703606,
+        "walkingFraction": 0.8896296296296006,
+        "meanUprightFraction": 0.8952777777777482,
+        "uprightFraction": 0.8952777777777482
+      }
+    },
+    {
+      "arm": "v0.3-prior-evaluation",
+      "seed": "pooled",
+      "phase": "fresh-body evaluation",
+      "metrics": {
+        "runs": 3,
+        "walkingFalls": 2,
+        "falls": 5,
+        "duration": 90,
+        "walkingTime": 38.141666666666424,
+        "standingTime": 47.85833333333245,
+        "fallsPerWalkingMinute": 3.1461656106620257,
+        "allFallsPerWalkingMinute": 7.865414026655064,
+        "stableForwardDistance": 3.096047040755095,
+        "stableForwardSpeed": 0.03440052267505661,
+        "completedStableWalkingBouts": 13,
+        "fallBoutForwardDistance": 1.6685418030275185,
+        "completedNonFallWalkingBouts": 13,
+        "nonFallWalkingForwardDistance": 3.096047040755095,
+        "nonFallWalkingForwardSpeed": 0.03440052267505661,
+        "standingFraction": 0.5317592592592495,
+        "walkingFraction": 0.4237962962962936,
+        "meanUprightFraction": 0.9446296296295973,
+        "uprightFraction": 0.9446296296295973
+      }
+    }
+  ],
+  "evidence": {
+    "lowerEvaluationFallRate": false,
+    "stableForwardProgressMaintained": true,
+    "positiveStableWalkingProgress": true,
+    "note": "Fewer falls alone are not sufficient. Check stable forward speed, completed walking bouts, upright fraction and standing exposure; the three matched seeds are a small experiment rather than a statistical guarantee."
+  },
+  "provenance": {
+    "sourceHashes": {
+      "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+      "src/legged-physics.js": "85a5ee1e594a7cb89c29445f96155a67abf4c6cb6437176b3ced74c3ed7f81bf",
+      "src/baseline-v02/legged-session.js": "bd8430fce713f29be688900c6f1efce3dcc1ea1f4b62654c8796314b25cef252",
+      "src/baseline-v02/movement-model.js": "b64c5e0f9aef4cbf9f518240e21d55665a80d0c0470a296d9d92ce831da04130",
+      "src/legged-session.js": "ab05a8bb7a08bad334031491f3744e1072351e8202223fbdc59cccbc139e746a",
+      "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d"
+    },
+    "endSourceHashes": {
+      "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+      "src/legged-physics.js": "85a5ee1e594a7cb89c29445f96155a67abf4c6cb6437176b3ced74c3ed7f81bf",
+      "src/baseline-v02/legged-session.js": "bd8430fce713f29be688900c6f1efce3dcc1ea1f4b62654c8796314b25cef252",
+      "src/baseline-v02/movement-model.js": "b64c5e0f9aef4cbf9f518240e21d55665a80d0c0470a296d9d92ce831da04130",
+      "src/legged-session.js": "ab05a8bb7a08bad334031491f3744e1072351e8202223fbdc59cccbc139e746a",
+      "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d"
+    },
+    "sourceStable": true,
+    "baseline": {
+      "sourceHashes": {
+        "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+        "src/legged-physics.js": "85a5ee1e594a7cb89c29445f96155a67abf4c6cb6437176b3ced74c3ed7f81bf",
+        "src/baseline-v02/legged-session.js": "bd8430fce713f29be688900c6f1efce3dcc1ea1f4b62654c8796314b25cef252",
+        "src/baseline-v02/movement-model.js": "b64c5e0f9aef4cbf9f518240e21d55665a80d0c0470a296d9d92ce831da04130"
+      },
+      "generatedAt": "2026-12-07T15:12:57.135Z",
+      "note": "Hashes added after the unchanged baseline run completed."
+    },
+    "generatedAt": "2026-12-07T15:20:52.458Z",
+    "reportOnlyDerivations": [
+      "Explicit rate numerator definitions and allFallsPerWalkingMinute added from saved counts/exposure; no physics, classification thresholds, actions or outcomes changed.",
+      "Protocol description uses stored numerical durations and seeds."
+    ]
+  }
+}

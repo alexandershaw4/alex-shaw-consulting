@@ -1,0 +1,1092 @@
+{
+  "protocol": {
+    "version": 7,
+    "label": "Development acceptance checks, not held-out confirmation",
+    "walkingSeeds": [
+      17,
+      29
+    ],
+    "walkingDuration": 60,
+    "resourceSeed": 17,
+    "resourceDuration": 240,
+    "dt": 0.008333333333333333,
+    "causalDuration": 1.2,
+    "physicalLesionDuration": 3,
+    "legacyRegressionDuration": 3.2,
+    "lesions": [
+      "none",
+      "sensory",
+      "central",
+      "spinal",
+      "recurrent-synapses"
+    ],
+    "sensoryDropout": {
+      "steadySeconds": 1.2,
+      "dropoutSeconds": 0.4,
+      "restoredSeconds": 1,
+      "fixedForwardPrediction": 0.04
+    },
+    "declaredBootstrapAllowance": 0.5,
+    "neuralPolicyChannels": [
+      "bodyForwardVelocity",
+      "bodyLateralVelocity",
+      "speed",
+      "roll",
+      "pitch",
+      "tilt",
+      "horizontal bodyVelocity",
+      "roll/pitch-derived bodyAngularVelocity"
+    ],
+    "rawPolicyScaffold": [
+      "height",
+      "joint angles/velocities",
+      "raw foot contacts",
+      "compass heading",
+      "vertical velocity",
+      "yaw angular velocity",
+      "motor phases/targets"
+    ],
+    "rawControlScaffold": [
+      "contact-support allocator",
+      "joint/foot kinematics",
+      "height/posture safety feedback",
+      "muscle inverse/recruitment",
+      "HH motor cells and physical contacts"
+    ],
+    "preservation": {
+      "minimumUprightFraction": 0.99,
+      "maximumFalls": 0,
+      "maximumResets": 0,
+      "minimumPhysicalSwings": 12,
+      "minimumSwingsPerLeg": 2,
+      "minimumPooledForwardSpeed": 0.015,
+      "minimumSpeedRatio": 0.8
+    },
+    "originalForwardSpeedTarget": 0.04,
+    "physicalLesionInitialConditions": {
+      "linearVelocity": {
+        "x": 0.03,
+        "y": 0,
+        "z": 0
+      },
+      "angularVelocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0.15
+      }
+    },
+    "interpretation": "Tests whether supplied conductance-based processing causally contributes to decoded policy state and bounded spinal corrections while preserving useful physical behavior. Causal contribution does not establish an improvement or learned neural circuitry. The earlier0.04m/s target remains unmet unless separately measured.",
+    "full": true,
+    "developmentOnly": true
+  },
+  "causal": {
+    "fixedInput": {
+      "passed": true,
+      "evidence": {
+        "normalReady": true,
+        "normalPopulationsActuallySpike": true,
+        "centralLesionDoesNotFallBack": true,
+        "actualLesionSilence": true,
+        "codedRawChannelsDoNotBypassDecoder": true,
+        "sensorySpikesContribute": true,
+        "centralSpikesContribute": true,
+        "neuralBeliefsReachPolicyContext": true,
+        "neuralContextChangesPolicyEvaluation": true,
+        "spinalSpikesContribute": true,
+        "recurrentConductancesContribute": true
+      },
+      "comparisons": [
+        {
+          "lesion": "sensory",
+          "estimateMaxDifference": 0.1662684837659839,
+          "contextMaxDifference": 0.1662684837659839,
+          "policyProbabilityMaxDifference": 0.00044472979498459686,
+          "policyCostMaxDifference": 0.0008491385827544828,
+          "reflexMaxDifference": 0.006585802921004564
+        },
+        {
+          "lesion": "central",
+          "estimateMaxDifference": 0.1662684837659839,
+          "contextMaxDifference": 0.1662684837659839,
+          "policyProbabilityMaxDifference": 0.00044472979498459686,
+          "policyCostMaxDifference": 0.0008491385827544828,
+          "reflexMaxDifference": 0.006585802921004564
+        },
+        {
+          "lesion": "spinal",
+          "estimateMaxDifference": 0,
+          "contextMaxDifference": 0,
+          "policyProbabilityMaxDifference": 0,
+          "policyCostMaxDifference": 0,
+          "reflexMaxDifference": 0.006585802921004564
+        },
+        {
+          "lesion": "recurrent-synapses",
+          "estimateMaxDifference": 0.03319299540922718,
+          "contextMaxDifference": 0.03319299540922718,
+          "policyProbabilityMaxDifference": 0.00014155820758221527,
+          "policyCostMaxDifference": 0.00027027845906335557,
+          "reflexMaxDifference": 0.0006085783093374006
+        }
+      ]
+    },
+    "legacyOff": {
+      "rows": [
+        {
+          "resourceTask": false,
+          "duration": 3.2,
+          "maximumStateDifference": 0,
+          "maximumCurrentDifference": 0,
+          "maximumPolicyDifference": 0,
+          "actionMismatches": 0,
+          "evidence": {
+            "physicalStateExact": true,
+            "motorCurrentsExact": true,
+            "policyProbabilitiesExact": true,
+            "actionsExact": true,
+            "resourceLedgerMatches": true
+          },
+          "passed": true
+        },
+        {
+          "resourceTask": true,
+          "duration": 3.2,
+          "maximumStateDifference": 0,
+          "maximumCurrentDifference": 0,
+          "maximumPolicyDifference": 0,
+          "actionMismatches": 0,
+          "evidence": {
+            "physicalStateExact": true,
+            "motorCurrentsExact": true,
+            "policyProbabilitiesExact": true,
+            "actionsExact": true,
+            "resourceLedgerMatches": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "description": "Exact current CNS-off versus frozen v0.6 constructor, with matched seeds and both existing task modes. Extra CNS telemetry is excluded from numeric physical equivalence."
+    },
+    "spinal": {
+      "passed": true,
+      "evidence": {
+        "spinalOutputChangesActualMotorCurrents": true,
+        "physicalResponseChanges": true,
+        "noTorsoForce": true,
+        "motorHHActive": true,
+        "spinalReflexRemoved": true
+      },
+      "maximumCurrentDifference": 40,
+      "maximumPhysicalDifference": 0.02972779403159187,
+      "maximumTorsoPositionDifference": 0.0032419169453588633
+    },
+    "sensoryDropout": {
+      "passed": true,
+      "evidence": {
+        "finiteReadouts": true,
+        "dropoutDoesNotSelectRawFallback": true,
+        "afferentSpikesStopAfterWashout": true,
+        "afferentSpikesResume": true
+      },
+      "phases": [
+        {
+          "label": "steady input",
+          "duration": 1.2,
+          "lesion": "none",
+          "start": 0,
+          "end": 1.1999999999999982,
+          "estimates": {
+            "forwardVelocity": 0.0356834938419602,
+            "lateralVelocity": -0.03046720347432637,
+            "roll": -0.1662684837659839,
+            "pitch": 0.13581763325299862
+          },
+          "reference": {
+            "forwardVelocity": 0.0794246908683093,
+            "lateralVelocity": -0.03971234543415465,
+            "roll": -0.15107012007003848,
+            "pitch": 0.12000000000000001
+          },
+          "actualSpikes": {
+            "sensory": 3112,
+            "spinal": 1792,
+            "central": 1799
+          },
+          "sensorySpikesAfter50msWashout": 2972,
+          "source": "spiking",
+          "ready": true,
+          "valid": true
+        },
+        {
+          "label": "sensory dropout",
+          "duration": 0.4,
+          "lesion": "sensory",
+          "start": 1.1999999999999982,
+          "end": 1.5999999999999968,
+          "estimates": {
+            "forwardVelocity": 0.008669189817402204,
+            "lateralVelocity": 0.01567455300664748,
+            "roll": -0.005900836103438441,
+            "pitch": 0.07786955825075714
+          },
+          "reference": {
+            "forwardVelocity": 0.0794246908683093,
+            "lateralVelocity": -0.03971234543415465,
+            "roll": -0.15107012007003848,
+            "pitch": 0.12000000000000001
+          },
+          "actualSpikes": {
+            "sensory": 0,
+            "spinal": 604,
+            "central": 598
+          },
+          "sensorySpikesAfter50msWashout": 0,
+          "source": "lesioned-spiking",
+          "ready": true,
+          "valid": true
+        },
+        {
+          "label": "input restored",
+          "duration": 1,
+          "lesion": "none",
+          "start": 1.5999999999999968,
+          "end": 2.5999999999999934,
+          "estimates": {
+            "forwardVelocity": 0.09365306097294734,
+            "lateralVelocity": -0.0563955015290681,
+            "roll": -0.11028885937887434,
+            "pitch": 0.09280707107737718
+          },
+          "reference": {
+            "forwardVelocity": 0.0794246908683093,
+            "lateralVelocity": -0.03971234543415465,
+            "roll": -0.15107012007003848,
+            "pitch": 0.12000000000000001
+          },
+          "actualSpikes": {
+            "sensory": 2590,
+            "spinal": 1488,
+            "central": 1494
+          },
+          "sensorySpikesAfter50msWashout": 2450,
+          "source": "spiking",
+          "ready": true,
+          "valid": true
+        }
+      ],
+      "recoveryHalfwayFirstCrossLag": 0.008333333333333304,
+      "lagMeaning": "First halfway crossing, not sustained settling time; filtered spike-rate readouts can oscillate."
+    }
+  },
+  "walking": {
+    "rows": [
+      {
+        "arm": "legacy",
+        "seed": 17,
+        "metrics": {
+          "duration": 60,
+          "mode": "walk",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 59.999999999997236,
+          "uprightFraction": 0.9999999999999539,
+          "uprightSignedForwardDistance": 1.9037027850281447,
+          "uprightSignedForwardSpeed": 0.03172837975046908,
+          "netForwardDistance": 1.9037027850281447,
+          "netLateralDisplacement": -0.05339283496141434,
+          "maximumTilt": 0.16883058448949792,
+          "minimumHeight": 0.7334883213043213,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 19830,
+          "maximumActivation": 0.7049169707517455,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            9.46666666666677,
+            21.633333333332747,
+            28.883333333332335
+          ],
+          "completedSwings": 49,
+          "swingsPerLeg": [
+            9,
+            10,
+            15,
+            15
+          ],
+          "stanceFootTravel": [
+            0.8423173979210247,
+            0.9863315355178607,
+            1.026256979370417,
+            1.1626137165074018
+          ],
+          "stanceFootTime": [
+            51.27499999999773,
+            49.84999999999781,
+            46.43333333333134,
+            46.22499999999802
+          ],
+          "poseQualifiedBoutForwardDistance": 1.8133845174195304,
+          "poseQualifiedBouts": 24,
+          "noContactFraction": 0.0002777777777777778,
+          "meanStanceFootSpeed": [
+            0.01642744803356532,
+            0.019785988676387242,
+            0.022101729634683296,
+            0.025151189107786947
+          ]
+        },
+        "wallSeconds": 21.537945332000003,
+        "simulatedSecondsPerWallSecond": 2.7857810517726125,
+        "neuronCounts": {
+          "cns": 0,
+          "motor": 16,
+          "total": 16
+        },
+        "actualNetworkSpikes": null,
+        "neuralUsage": null,
+        "resourceInteraction": null
+      },
+      {
+        "arm": "cns",
+        "seed": 17,
+        "metrics": {
+          "duration": 60,
+          "mode": "walk",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 59.999999999997236,
+          "uprightFraction": 0.9999999999999539,
+          "uprightSignedForwardDistance": 1.8953332845121622,
+          "uprightSignedForwardSpeed": 0.0315888880752027,
+          "netForwardDistance": 1.8953332845121622,
+          "netLateralDisplacement": 0.042355854995548725,
+          "maximumTilt": 0.16407455295526407,
+          "minimumHeight": 0.7499440312385559,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 17342,
+          "maximumActivation": 0.6996661009903544,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            9.141666666666788,
+            19.008333333332896,
+            31.833333333332167
+          ],
+          "completedSwings": 50,
+          "swingsPerLeg": [
+            9,
+            12,
+            13,
+            16
+          ],
+          "stanceFootTravel": [
+            0.8518952503263009,
+            0.7329326869384265,
+            1.053984289761611,
+            0.8355543380446372
+          ],
+          "stanceFootTime": [
+            51.049999999997745,
+            51.199999999997736,
+            48.691666666664545,
+            46.43333333333134
+          ],
+          "poseQualifiedBoutForwardDistance": 1.813004288279572,
+          "poseQualifiedBouts": 24,
+          "noContactFraction": 0.0002777777777777778,
+          "meanStanceFootSpeed": [
+            0.01668746817485482,
+            0.014315091541766776,
+            0.021646091865719464,
+            0.01799470936205326
+          ]
+        },
+        "wallSeconds": 30.846605572,
+        "simulatedSecondsPerWallSecond": 1.9451086720045152,
+        "neuronCounts": {
+          "cns": 60,
+          "motor": 16,
+          "total": 76
+        },
+        "actualNetworkSpikes": {
+          "sensory": 151593,
+          "spinal": 89097,
+          "central": 89726
+        },
+        "neuralUsage": {
+          "neuralTime": 59.649999999997256,
+          "fallbackTime": 0.35000000000000026,
+          "offTime": 0,
+          "fallbackSteps": 42,
+          "neuralTimeFraction": 0.9941666666666209,
+          "fallbackTimeFraction": 0.005833333333333338,
+          "fallbackWithinDeclaredBootstrap": true,
+          "completedOrCurrentDecisions": 25,
+          "neuralContextDecisions": 25,
+          "decisionNeuralFraction": 1
+        },
+        "resourceInteraction": null
+      },
+      {
+        "arm": "legacy",
+        "seed": 29,
+        "metrics": {
+          "duration": 60,
+          "mode": "walk",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 59.999999999997236,
+          "uprightFraction": 0.9999999999999539,
+          "uprightSignedForwardDistance": 1.8578302469104528,
+          "uprightSignedForwardSpeed": 0.030963837448507548,
+          "netForwardDistance": 1.8578302469104528,
+          "netLateralDisplacement": 0.08292548777535558,
+          "maximumTilt": 0.16527814485157166,
+          "minimumHeight": 0.7465012669563293,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 19594,
+          "maximumActivation": 0.7049797856708226,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            9.683333333333424,
+            26.666666666665794,
+            23.633333333332633
+          ],
+          "completedSwings": 54,
+          "swingsPerLeg": [
+            9,
+            12,
+            12,
+            21
+          ],
+          "stanceFootTravel": [
+            1.1300623639289578,
+            0.7451139084951365,
+            1.002600156482173,
+            1.0333719393100866
+          ],
+          "stanceFootTime": [
+            50.54166666666444,
+            50.59166666666444,
+            46.69999999999799,
+            40.31666666666502
+          ],
+          "poseQualifiedBoutForwardDistance": 1.8663196428403808,
+          "poseQualifiedBouts": 24,
+          "noContactFraction": 0.0002777777777777778,
+          "meanStanceFootSpeed": [
+            0.022359024513022407,
+            0.014727996873566187,
+            0.021468954100261586,
+            0.025631383364451314
+          ]
+        },
+        "wallSeconds": 21.380411193999993,
+        "simulatedSecondsPerWallSecond": 2.8063071124112833,
+        "neuronCounts": {
+          "cns": 0,
+          "motor": 16,
+          "total": 16
+        },
+        "actualNetworkSpikes": null,
+        "neuralUsage": null,
+        "resourceInteraction": null
+      },
+      {
+        "arm": "cns",
+        "seed": 29,
+        "metrics": {
+          "duration": 60,
+          "mode": "walk",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 59.999999999997236,
+          "uprightFraction": 0.9999999999999539,
+          "uprightSignedForwardDistance": 2.301867703325115,
+          "uprightSignedForwardSpeed": 0.038364461722085255,
+          "netForwardDistance": 2.301867703325115,
+          "netLateralDisplacement": 0.10317787248641253,
+          "maximumTilt": 0.17237518824915432,
+          "minimumHeight": 0.7483344078063965,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 19331,
+          "maximumActivation": 0.7010243978627259,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            13.383333333333214,
+            25.86666666666584,
+            20.733333333332798
+          ],
+          "completedSwings": 49,
+          "swingsPerLeg": [
+            13,
+            10,
+            12,
+            14
+          ],
+          "stanceFootTravel": [
+            0.7305943587940082,
+            0.7838748691049644,
+            1.2131540396019815,
+            1.1195175710796412
+          ],
+          "stanceFootTime": [
+            44.70833333333144,
+            45.97499999999803,
+            45.56666666666472,
+            44.98333333333142
+          ],
+          "poseQualifiedBoutForwardDistance": 2.2303072294816837,
+          "poseQualifiedBouts": 24,
+          "noContactFraction": 0.0002777777777777778,
+          "meanStanceFootSpeed": [
+            0.016341346329037224,
+            0.01705002434159865,
+            0.02662371703588954,
+            0.02488738579651031
+          ]
+        },
+        "wallSeconds": 31.87885325799999,
+        "simulatedSecondsPerWallSecond": 1.882125417574204,
+        "neuronCounts": {
+          "cns": 60,
+          "motor": 16,
+          "total": 76
+        },
+        "actualNetworkSpikes": {
+          "sensory": 150335,
+          "spinal": 89097,
+          "central": 89729
+        },
+        "neuralUsage": {
+          "neuralTime": 59.649999999997256,
+          "fallbackTime": 0.35000000000000026,
+          "offTime": 0,
+          "fallbackSteps": 42,
+          "neuralTimeFraction": 0.9941666666666209,
+          "fallbackTimeFraction": 0.005833333333333338,
+          "fallbackWithinDeclaredBootstrap": true,
+          "completedOrCurrentDecisions": 25,
+          "neuralContextDecisions": 25,
+          "decisionNeuralFraction": 1
+        },
+        "resourceInteraction": null
+      }
+    ],
+    "comparison": {
+      "legacy": {
+        "duration": 120,
+        "forwardSpeed": 0.03134610859948831,
+        "falls": 0,
+        "resets": 0
+      },
+      "cns": {
+        "duration": 120,
+        "forwardSpeed": 0.03497667489864398,
+        "falls": 0,
+        "resets": 0
+      },
+      "speedRatio": 1.115821914150292,
+      "gates": {
+        "cnsNoFallsOrResets": true,
+        "strictUpright": true,
+        "physicalStepping": true,
+        "neuralContextEngaged": true,
+        "usefulProgress": true,
+        "progressPreserved": true
+      },
+      "passed": true,
+      "note": "Preservation is a development acceptance check. It does not establish a neural improvement, and it does not replace the historical0.04m/s target."
+    }
+  },
+  "resource": {
+    "rows": [
+      {
+        "arm": "legacy",
+        "seed": 17,
+        "metrics": {
+          "duration": 240,
+          "mode": "walk",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 239.99999999994606,
+          "uprightFraction": 0.9999999999997752,
+          "uprightSignedForwardDistance": 3.904697348130867,
+          "uprightSignedForwardSpeed": 0.01626957228387861,
+          "netForwardDistance": 3.904697348130867,
+          "netLateralDisplacement": -0.022633463144302368,
+          "maximumTilt": 0.1650371756766681,
+          "minimumHeight": 0.7427146434783936,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 59600,
+          "maximumActivation": 0.7056988380724165,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            20.583333333332806,
+            55.29166666666417,
+            164.1083333333484
+          ],
+          "completedSwings": 117,
+          "swingsPerLeg": [
+            24,
+            25,
+            31,
+            37
+          ],
+          "stanceFootTravel": [
+            3.2160953120117,
+            2.4731261166374217,
+            2.8712595708156767,
+            2.869147377786322
+          ],
+          "stanceFootTime": [
+            222.27499999996218,
+            219.19999999996497,
+            212.08333333330478,
+            201.22499999998132
+          ],
+          "poseQualifiedBoutForwardDistance": 3.9249682189177797,
+          "poseQualifiedBouts": 99,
+          "noContactFraction": 0.00006944444444444444,
+          "meanStanceFootSpeed": [
+            0.01446899251833201,
+            0.01128250965619442,
+            0.01353835554019362,
+            0.014258404163431921
+          ]
+        },
+        "wallSeconds": 85.758239219,
+        "simulatedSecondsPerWallSecond": 2.7985649214078925,
+        "neuronCounts": {
+          "cns": 0,
+          "motor": 16,
+          "total": 16
+        },
+        "actualNetworkSpikes": null,
+        "neuralUsage": null,
+        "resourceInteraction": {
+          "firstContact": 134.38333333337545,
+          "firstConsumption": 137.19166666670623,
+          "completionTime": 139.1250000000378,
+          "final": {
+            "position": {
+              "x": 4.5,
+              "z": 0
+            },
+            "radius": 0.6,
+            "capacity": 1,
+            "stock": 0.32078276737454103,
+            "reserve": 1,
+            "targetReserve": 1,
+            "quietMotorWeight": 60,
+            "inRange": true,
+            "distance": 0.5939604135899567,
+            "feeding": false,
+            "dwell": 2.5416666666666603,
+            "requiredDwell": 0.6,
+            "maxFeedSpeed": 0.025,
+            "replenishRate": 0.35,
+            "filteredSpeed": 0.012346347736086038,
+            "speedAveragingSeconds": 0.15,
+            "instantaneousSpeedLimit": 0.07500000000000001,
+            "totalConsumed": 0.6792172326254566,
+            "visits": 1,
+            "complete": true,
+            "status": "satisfied"
+          },
+          "unforced": true
+        }
+      },
+      {
+        "arm": "cns",
+        "seed": 17,
+        "metrics": {
+          "duration": 240,
+          "mode": "walk",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 239.99999999994606,
+          "uprightFraction": 0.9999999999997752,
+          "uprightSignedForwardDistance": 3.8999352399259806,
+          "uprightSignedForwardSpeed": 0.016249730166358254,
+          "netForwardDistance": 3.8999352399259806,
+          "netLateralDisplacement": -0.030153500847518444,
+          "maximumTilt": 0.17211076670075,
+          "minimumHeight": 0.7505077719688416,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 50278,
+          "maximumActivation": 0.7010931086726495,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            18.508333333332924,
+            35.85833333333194,
+            185.61666666666218
+          ],
+          "completedSwings": 95,
+          "swingsPerLeg": [
+            24,
+            18,
+            28,
+            25
+          ],
+          "stanceFootTravel": [
+            2.0141763148492604,
+            2.28727925726179,
+            2.3983405131821307,
+            2.5479237880997108
+          ],
+          "stanceFootTime": [
+            220.42499999996386,
+            224.69999999995997,
+            217.29166666663338,
+            217.70833333329966
+          ],
+          "poseQualifiedBoutForwardDistance": 3.9159907804906724,
+          "poseQualifiedBouts": 99,
+          "noContactFraction": 0.00006944444444444444,
+          "meanStanceFootSpeed": [
+            0.00913769452126388,
+            0.010179257931740977,
+            0.011037425180513894,
+            0.011703381993187083
+          ]
+        },
+        "wallSeconds": 122.04603053000002,
+        "simulatedSecondsPerWallSecond": 1.9664711663113519,
+        "neuronCounts": {
+          "cns": 60,
+          "motor": 16,
+          "total": 76
+        },
+        "actualNetworkSpikes": {
+          "sensory": 612980,
+          "spinal": 356926,
+          "central": 358947
+        },
+        "neuralUsage": {
+          "neuralTime": 239.64999999994637,
+          "fallbackTime": 0.35000000000000026,
+          "offTime": 0,
+          "fallbackSteps": 42,
+          "neuralTimeFraction": 0.9985416666664432,
+          "fallbackTimeFraction": 0.0014583333333333345,
+          "fallbackWithinDeclaredBootstrap": true,
+          "completedOrCurrentDecisions": 100,
+          "neuralContextDecisions": 100,
+          "decisionNeuralFraction": 1
+        },
+        "resourceInteraction": {
+          "firstContact": 102.00833333336058,
+          "firstConsumption": 103.91666666669543,
+          "completionTime": 105.83333333336363,
+          "final": {
+            "position": {
+              "x": 4.5,
+              "z": 0
+            },
+            "radius": 0.6,
+            "capacity": 1,
+            "stock": 0.3279703594608149,
+            "reserve": 1,
+            "targetReserve": 1,
+            "quietMotorWeight": 60,
+            "inRange": true,
+            "distance": 0.5961873362720996,
+            "feeding": false,
+            "dwell": 2.5249999999999937,
+            "requiredDwell": 0.6,
+            "maxFeedSpeed": 0.025,
+            "replenishRate": 0.35,
+            "filteredSpeed": 0.011595045168355604,
+            "speedAveragingSeconds": 0.15,
+            "instantaneousSpeedLimit": 0.07500000000000001,
+            "totalConsumed": 0.6720296405391828,
+            "visits": 1,
+            "complete": true,
+            "status": "satisfied"
+          },
+          "unforced": true
+        }
+      }
+    ],
+    "checks": [
+      {
+        "arm": "legacy",
+        "gates": {
+          "unforced": true,
+          "reached": true,
+          "replenished": true,
+          "finiteStock": true,
+          "noFallsOrResets": true,
+          "strictUpright": true,
+          "HHActive": true,
+          "noTorsoForce": true,
+          "neuralContextEngaged": true
+        },
+        "passed": true
+      },
+      {
+        "arm": "cns",
+        "gates": {
+          "unforced": true,
+          "reached": true,
+          "replenished": true,
+          "finiteStock": true,
+          "noFallsOrResets": true,
+          "strictUpright": true,
+          "HHActive": true,
+          "noTorsoForce": true,
+          "neuralContextEngaged": true
+        },
+        "passed": true
+      }
+    ]
+  },
+  "provenance": {
+    "sourceHashes": {
+      "package-lock.json": "43269673ed1ea902d9d316276b4153fd07bf2a1a19986102045b2234044f299a",
+      "scripts/validate-cns.mjs": "58312df542bd05ec88d7a38f7a65e3640e8d58df9cfab9be959c0a956db6a0d4",
+      "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+      "src/baseline-v06/PROVENANCE.json": "35fa863a68e593a14b113742cf101f4f862cb3913c23a362267f3165b2e1e9ef",
+      "src/baseline-v06/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+      "src/baseline-v06/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+      "src/baseline-v06/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+      "src/baseline-v06/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+      "src/baseline-v06/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+      "src/baseline-v06/legged-session.js": "34fefa05a2e10126556e3bfabfc8cf90a04584f5dc47d43a3cb5b2c0f842bc33",
+      "src/baseline-v06/locomotion-session.js": "6df66c255d1d3f0d9a5272f4bffaea5b43e5a8969a68328d784b1f71082d559c",
+      "src/baseline-v06/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+      "src/baseline-v06/movement-model.js": "850dfde732f4ddc2ab30078c05524b20ce4bd1af7370a05502c74414d5fd8586",
+      "src/baseline-v06/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+      "src/baseline-v06/resource-task.js": "2c1e1c8315ab5a0fe9cbc96bb54b26dcdbc85a6df980531435a2dcc6b14b1af8",
+      "src/baseline-v06/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+      "src/baseline-v06/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+      "src/baseline-v06/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f",
+      "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+      "src/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+      "src/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+      "src/hh-network.js": "8fc33f6980c0de0e87d854aeefb07fa62d5812b164181f70ea0a79fad707314d",
+      "src/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+      "src/legged-session.js": "4497657cdce1edea6b633e4ae2f329a7f4e0e3e443891ca097937527925f8611",
+      "src/locomotion-session.js": "bb282a9c1214ef4e562f68e8ffe440a3032bc53fd065c0ddf2d4a583c3d872a6",
+      "src/locomotion-validation.js": "3259f7d097154c6a60831e5f4fb9d90dc9d9cb4985a643f4c82a7fe4a0f5ae03",
+      "src/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+      "src/movement-model.js": "850dfde732f4ddc2ab30078c05524b20ce4bd1af7370a05502c74414d5fd8586",
+      "src/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+      "src/resource-task.js": "2c1e1c8315ab5a0fe9cbc96bb54b26dcdbc85a6df980531435a2dcc6b14b1af8",
+      "src/spiking-cns.js": "a2dcbf7c19ec138ddc811b1f172b10b124331d4754630b4edbc01c19ce02d857",
+      "src/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+      "src/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+      "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f"
+    },
+    "endSourceHashes": {
+      "package-lock.json": "43269673ed1ea902d9d316276b4153fd07bf2a1a19986102045b2234044f299a",
+      "scripts/validate-cns.mjs": "58312df542bd05ec88d7a38f7a65e3640e8d58df9cfab9be959c0a956db6a0d4",
+      "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+      "src/baseline-v06/PROVENANCE.json": "35fa863a68e593a14b113742cf101f4f862cb3913c23a362267f3165b2e1e9ef",
+      "src/baseline-v06/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+      "src/baseline-v06/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+      "src/baseline-v06/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+      "src/baseline-v06/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+      "src/baseline-v06/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+      "src/baseline-v06/legged-session.js": "34fefa05a2e10126556e3bfabfc8cf90a04584f5dc47d43a3cb5b2c0f842bc33",
+      "src/baseline-v06/locomotion-session.js": "6df66c255d1d3f0d9a5272f4bffaea5b43e5a8969a68328d784b1f71082d559c",
+      "src/baseline-v06/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+      "src/baseline-v06/movement-model.js": "850dfde732f4ddc2ab30078c05524b20ce4bd1af7370a05502c74414d5fd8586",
+      "src/baseline-v06/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+      "src/baseline-v06/resource-task.js": "2c1e1c8315ab5a0fe9cbc96bb54b26dcdbc85a6df980531435a2dcc6b14b1af8",
+      "src/baseline-v06/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+      "src/baseline-v06/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+      "src/baseline-v06/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f",
+      "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+      "src/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+      "src/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+      "src/hh-network.js": "8fc33f6980c0de0e87d854aeefb07fa62d5812b164181f70ea0a79fad707314d",
+      "src/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+      "src/legged-session.js": "4497657cdce1edea6b633e4ae2f329a7f4e0e3e443891ca097937527925f8611",
+      "src/locomotion-session.js": "bb282a9c1214ef4e562f68e8ffe440a3032bc53fd065c0ddf2d4a583c3d872a6",
+      "src/locomotion-validation.js": "3259f7d097154c6a60831e5f4fb9d90dc9d9cb4985a643f4c82a7fe4a0f5ae03",
+      "src/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+      "src/movement-model.js": "850dfde732f4ddc2ab30078c05524b20ce4bd1af7370a05502c74414d5fd8586",
+      "src/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+      "src/resource-task.js": "2c1e1c8315ab5a0fe9cbc96bb54b26dcdbc85a6df980531435a2dcc6b14b1af8",
+      "src/spiking-cns.js": "a2dcbf7c19ec138ddc811b1f172b10b124331d4754630b4edbc01c19ce02d857",
+      "src/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+      "src/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+      "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f"
+    },
+    "sourceStable": true,
+    "generatedAt": "2026-12-08T13:48:19.895Z",
+    "runtime": {
+      "node": "24.22.3",
+      "platform": "linux",
+      "architecture": "x64"
+    }
+  },
+  "accepted": true,
+  "interpretation": "Causal neural contribution is distinct from a performance improvement. These are development acceptance checks, not held-out evidence or an exact Bayesian implementation. Supplied raw safety/geometry and numerical EFE/world-model learning remain explicit.",
+  "measurementNotes": {
+    "matchedConstructorDefaults": {
+      "strength": 1,
+      "friction": 1.1,
+      "bodyMass": 1.8,
+      "payloadMass": 0,
+      "objectMass": 2,
+      "objectInLane": false
+    },
+    "matchedInitialConditions": "Identical seeded bounded initial torso linear/angular velocities for each legacy/CNS pair.",
+    "liveDefaultDifference": "The separate live-page check uses friction1.0 and no initial velocity perturbation; it is not pooled with the matched constructor experiment.",
+    "performance": "Observed headless Node wall times under concurrent test/build activity, not browser frame-rate measurements.",
+    "scope": "Two development walking seeds and one matched resource seed; these do not establish a general improvement. Historical0.04m/s target remains unchanged."
+  },
+  "separateLiveDefault": {
+    "protocol": {
+      "description": "Separate smoke of the exact live-page defaults: seed17, friction1.0, new body, resource task, spiking CNS, no imported memory and no initial velocity perturbation. Not the matched constructor benchmark.",
+      "truth": {
+        "strength": 1,
+        "friction": 1,
+        "payloadMass": 0,
+        "objectMass": 2
+      },
+      "maximumDuration": 240
+    },
+    "duration": 141.5500000000356,
+    "firstContact": 124.39166666671173,
+    "firstConsumption": 127.60000000004761,
+    "completion": 129.54166666671318,
+    "minimumHeight": 0.7489417195320129,
+    "maximumTilt": 0.17250966907158774,
+    "maximumTorsoForce": 0,
+    "metrics": {
+      "distance": 3.982160806655884,
+      "pathLength": 10.67828409871979,
+      "energy": 3.609434373343847,
+      "bouts": 58,
+      "falls": 0,
+      "resources": 1,
+      "resets": 0,
+      "uprightTime": 141.5500000000356,
+      "standingTime": 16.24999999999972,
+      "walkingTime": 124.80000000004539,
+      "settlingTime": 0.5000000000000007,
+      "completedBouts": 58,
+      "completedStableBouts": 58,
+      "completedWalkingBouts": 52,
+      "stableWalkingBouts": 52,
+      "stableWalkingTime": 124.7999999999996,
+      "stableForwardDisplacement": 4.403384094392068,
+      "stableNetForwardDisplacement": 3.986576293729503,
+      "fallBouts": 0,
+      "censoredBouts": 0,
+      "balanceInterventionEffort": 191.0971959538556,
+      "balanceActiveTime": 141.5500000000356,
+      "strictUprightTime": 141.5500000000356,
+      "strictSignedForwardDistance": 3.9853155501186848,
+      "uprightFraction": 1,
+      "standingFraction": 0.11480042387845732,
+      "walkingFraction": 0.8816672553868881,
+      "balanceInterventionEffortUnit": "Nm² s (nominal active torque requests)"
+    },
+    "resource": {
+      "position": {
+        "x": 4.5,
+        "z": 0
+      },
+      "radius": 0.6,
+      "capacity": 1,
+      "stock": 0.32303473111662995,
+      "reserve": 1,
+      "targetReserve": 1,
+      "quietMotorWeight": 60,
+      "inRange": true,
+      "distance": 0.5192410023876233,
+      "feeding": false,
+      "dwell": 2.5416666666666603,
+      "requiredDwell": 0.6,
+      "maxFeedSpeed": 0.025,
+      "replenishRate": 0.35,
+      "filteredSpeed": 0.011780044188122346,
+      "speedAveragingSeconds": 0.15,
+      "instantaneousSpeedLimit": 0.07500000000000001,
+      "totalConsumed": 0.6769652688833677,
+      "visits": 1,
+      "complete": true,
+      "status": "satisfied"
+    },
+    "cns": {
+      "neuronCount": 60,
+      "totalSpikes": 779373,
+      "source": "spiking",
+      "usage": {
+        "neuralTime": 141.2000000000359,
+        "fallbackTime": 0.35000000000000026,
+        "offTime": 0,
+        "fallbackSteps": 42
+      },
+      "usedForPolicy": true,
+      "usedForControl": true
+    },
+    "passed": true,
+    "evidence": {
+      "unforced": true,
+      "reached": true,
+      "replenished": true,
+      "stayedInPatch": true,
+      "noFallsOrResets": true,
+      "strictUpright": true,
+      "noTorsoForce": true,
+      "finiteResource": true
+    },
+    "provenance": {
+      "sourceHashes": {
+        "src/hh-network.js": "8fc33f6980c0de0e87d854aeefb07fa62d5812b164181f70ea0a79fad707314d",
+        "src/spiking-cns.js": "a2dcbf7c19ec138ddc811b1f172b10b124331d4754630b4edbc01c19ce02d857",
+        "src/legged-session.js": "4497657cdce1edea6b633e4ae2f329a7f4e0e3e443891ca097937527925f8611",
+        "src/locomotion-session.js": "bb282a9c1214ef4e562f68e8ffe440a3032bc53fd065c0ddf2d4a583c3d872a6",
+        "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+        "src/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+        "src/movement-model.js": "850dfde732f4ddc2ab30078c05524b20ce4bd1af7370a05502c74414d5fd8586",
+        "src/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+        "src/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+        "src/resource-task.js": "2c1e1c8315ab5a0fe9cbc96bb54b26dcdbc85a6df980531435a2dcc6b14b1af8",
+        "src/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+        "src/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+        "src/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+        "src/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+        "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f",
+        "scripts/validate-live-cns.mjs": "3c6a40ca926a54234cd68fa2fefdda9397a4eda330bd1278704bc51bc00a3470"
+      },
+      "endSourceHashes": {
+        "src/hh-network.js": "8fc33f6980c0de0e87d854aeefb07fa62d5812b164181f70ea0a79fad707314d",
+        "src/spiking-cns.js": "a2dcbf7c19ec138ddc811b1f172b10b124331d4754630b4edbc01c19ce02d857",
+        "src/legged-session.js": "4497657cdce1edea6b633e4ae2f329a7f4e0e3e443891ca097937527925f8611",
+        "src/locomotion-session.js": "bb282a9c1214ef4e562f68e8ffe440a3032bc53fd065c0ddf2d4a583c3d872a6",
+        "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+        "src/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+        "src/movement-model.js": "850dfde732f4ddc2ab30078c05524b20ce4bd1af7370a05502c74414d5fd8586",
+        "src/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+        "src/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+        "src/resource-task.js": "2c1e1c8315ab5a0fe9cbc96bb54b26dcdbc85a6df980531435a2dcc6b14b1af8",
+        "src/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+        "src/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+        "src/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+        "src/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+        "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f",
+        "scripts/validate-live-cns.mjs": "3c6a40ca926a54234cd68fa2fefdda9397a4eda330bd1278704bc51bc00a3470"
+      },
+      "sourceStable": true,
+      "generatedAt": "2026-12-08T13:47:56.731Z"
+    }
+  }
+}

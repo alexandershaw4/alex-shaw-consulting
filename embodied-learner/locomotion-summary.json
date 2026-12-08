@@ -1,0 +1,2375 @@
+{
+  "protocol": {
+    "version": 5,
+    "developmentSeed": 17,
+    "heldOutSeeds": [
+      211,
+      223,
+      227,
+      229
+    ],
+    "duration": 120,
+    "dt": 0.008333333333333333,
+    "settlingCreditExclusion": 1,
+    "truth": {
+      "strength": 1,
+      "friction": 1,
+      "bodyMass": 1.8,
+      "payloadMass": 0,
+      "objectMass": 2,
+      "objectInLane": false
+    },
+    "anatomy": {
+      "hipRest": 0.4,
+      "kneeRest": -0.8,
+      "hipStiffness": 4,
+      "kneeStiffness": 4,
+      "maxMuscleTorque": 6
+    },
+    "criteria": {
+      "maximumTilt": 0.25,
+      "minimumHeight": 0.55,
+      "minimumUprightFraction": 0.99,
+      "maximumFalls": 0,
+      "maximumResets": 0,
+      "minimumUprightSignedForwardSpeed": 0.04,
+      "minimumNetForwardSpeed": 0.04,
+      "minimumClearance": 0.02,
+      "minimumAirTime": 0.03,
+      "minimumCompletedSwings": 24,
+      "minimumSwingsPerLeg": 2
+    },
+    "perturbations": {
+      "linearVelocityLimit": 0.02,
+      "angularVelocityLimit": 0.03,
+      "generator": "mulberry32; four independent draws in vx,vz,wx,wz order"
+    },
+    "description": "Walking foundation: seeds [211, 223, 227, 229], 120 s each. Strict criteria and seeded physical initial conditions follow the declared120s held-out protocol; any shortened/development run is not held-out confirmation.",
+    "seeds": [
+      211,
+      223,
+      227,
+      229
+    ],
+    "confirmation": true
+  },
+  "provenance": {
+    "sourceHashes": {
+      "package-lock.json": "9e7c6835d6a54036faa8453f88e6f3f04fa1d934196987fc29eca8629c9c639a",
+      "scripts/validate-locomotion.mjs": "7e6dd76d74e25a506bdc16cd7c9f4a5c1b34ea12e2673bd4a20d5bcc31f4359f",
+      "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+      "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+      "src/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+      "src/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+      "src/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+      "src/legged-session.js": "0d5b448ebad440838b412ef50f656f131587248bcba567e8c79c08a563bf7b1e",
+      "src/locomotion-session.js": "8ba3c3b87b2116e8ffd1822ad24d4350d0402f01bd54852b8cf52df8d0da53c8",
+      "src/locomotion-validation.js": "3259f7d097154c6a60831e5f4fb9d90dc9d9cb4985a643f4c82a7fe4a0f5ae03",
+      "src/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+      "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+      "src/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+      "src/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+      "src/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+      "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f"
+    },
+    "endSourceHashes": {
+      "package-lock.json": "9e7c6835d6a54036faa8453f88e6f3f04fa1d934196987fc29eca8629c9c639a",
+      "scripts/validate-locomotion.mjs": "7e6dd76d74e25a506bdc16cd7c9f4a5c1b34ea12e2673bd4a20d5bcc31f4359f",
+      "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+      "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+      "src/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+      "src/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+      "src/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+      "src/legged-session.js": "0d5b448ebad440838b412ef50f656f131587248bcba567e8c79c08a563bf7b1e",
+      "src/locomotion-session.js": "8ba3c3b87b2116e8ffd1822ad24d4350d0402f01bd54852b8cf52df8d0da53c8",
+      "src/locomotion-validation.js": "3259f7d097154c6a60831e5f4fb9d90dc9d9cb4985a643f4c82a7fe4a0f5ae03",
+      "src/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+      "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+      "src/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+      "src/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+      "src/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+      "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f"
+    },
+    "sourceStable": true,
+    "generatedAt": "2026-12-07T19:35:50.110Z",
+    "runtime": {
+      "node": "24.22.3",
+      "platform": "linux",
+      "architecture": "x64"
+    }
+  },
+  "rows": [
+    {
+      "seed": 211,
+      "mode": "walk",
+      "duration": 120,
+      "initialConditions": {
+        "linearVelocity": {
+          "x": -0.011939895348623395,
+          "y": 0,
+          "z": -0.005651659974828363
+        },
+        "angularVelocity": {
+          "x": -0.0008525070268660783,
+          "y": 0,
+          "z": -0.019018711731769142
+        }
+      },
+      "anatomy": {
+        "hipRest": 0.4,
+        "kneeRest": -0.8,
+        "linkLength": 0.34,
+        "maxMuscleTorque": 6,
+        "passiveStiffness": 8,
+        "hipStiffness": 4,
+        "kneeStiffness": 4,
+        "hipDamping": 0.22,
+        "kneeDamping": 0.18,
+        "nominalMass": 2.8,
+        "nominalTorsoHeight": 0.775321475921962,
+        "hipAnchors": [
+          {
+            "x": 0.42,
+            "y": -0.08,
+            "z": -0.4
+          },
+          {
+            "x": 0.42,
+            "y": -0.08,
+            "z": 0.4
+          },
+          {
+            "x": -0.42,
+            "y": -0.08,
+            "z": -0.4
+          },
+          {
+            "x": -0.42,
+            "y": -0.08,
+            "z": 0.4
+          }
+        ],
+        "jointLimits": {
+          "hip": [
+            -1.05,
+            1.05
+          ],
+          "knee": [
+            -1.7,
+            0.12
+          ]
+        }
+      },
+      "supportSettings": {
+        "heightKp": 100,
+        "heightKd": 25,
+        "rollKp": 6,
+        "rollKd": 2.2,
+        "pitchKp": 6,
+        "pitchKd": 2.5,
+        "speedGain": 2,
+        "frictionLimit": 0.5,
+        "maxNormalForce": 18,
+        "activeTorqueCapacity": 3.24,
+        "nominalActivationCapacity": 0.54,
+        "stanceJointDamping": 0.04,
+        "swingKp": null,
+        "swingKd": null,
+        "swingNaturalFrequency": 20,
+        "swingDampingRatio": 0.9
+      },
+      "selectedActionExposure": {
+        "walkingTime": 119.50000000004117,
+        "standingTime": 0,
+        "settlingTime": 0.5000000000000007,
+        "walkingFraction": 0.9958333333336764,
+        "standingFraction": 0
+      },
+      "metrics": {
+        "duration": 120,
+        "mode": "walk",
+        "falls": 0,
+        "resets": 0,
+        "uprightTime": 120.00000000004157,
+        "uprightFraction": 1,
+        "uprightSignedForwardDistance": 3.5825441721244715,
+        "uprightSignedForwardSpeed": 0.02985453476770393,
+        "netForwardDistance": 3.5825441721244715,
+        "netLateralDisplacement": 0.03172135632485151,
+        "maximumTilt": 0.16936315549808234,
+        "minimumHeight": 0.7422524690628052,
+        "maximumTorsoUserForce": 0,
+        "totalMotorSpikes": 40516,
+        "maximumActivation": 0.705961689329864,
+        "maximumCurrent": 40,
+        "contactExposure": [
+          0.016666666666666666,
+          0,
+          18.87499999999957,
+          51.049999999997745,
+          50.058333333331134
+        ],
+        "completedSwings": 98,
+        "swingsPerLeg": [
+          21,
+          18,
+          28,
+          31
+        ],
+        "stanceFootTravel": [
+          2.2332807723597385,
+          1.5503426534887736,
+          2.1888244535762302,
+          2.015362429712796
+        ],
+        "stanceFootTime": [
+          101.95833333336054,
+          101.9916666666939,
+          93.87500000002078,
+          85.50833333334745
+        ],
+        "poseQualifiedBoutForwardDistance": 3.5908656574508138,
+        "poseQualifiedBouts": 49,
+        "noContactFraction": 0.0001388888888888889,
+        "meanStanceFootSpeed": [
+          0.021903857187012432,
+          0.01520067966489118,
+          0.02331637234168571,
+          0.023569193213672703
+        ]
+      },
+      "evidence": {
+        "passed": false,
+        "gates": {
+          "noFalls": true,
+          "noResets": true,
+          "upright": true,
+          "uprightForwardProgress": false,
+          "usefulNetDistance": false,
+          "physicalSwingCycles": true,
+          "everyLegSteps": true,
+          "noDirectTorsoPropulsion": true
+        },
+        "minimumDistance": 4.8,
+        "minimumSwings": 24,
+        "criteria": {
+          "maximumTilt": 0.25,
+          "minimumHeight": 0.55,
+          "minimumUprightFraction": 0.99,
+          "maximumFalls": 0,
+          "maximumResets": 0,
+          "minimumUprightSignedForwardSpeed": 0.04,
+          "minimumNetForwardSpeed": 0.04,
+          "minimumClearance": 0.02,
+          "minimumAirTime": 0.03,
+          "minimumCompletedSwings": 24,
+          "minimumSwingsPerLeg": 2
+        }
+      }
+    },
+    {
+      "seed": 223,
+      "mode": "walk",
+      "duration": 120,
+      "initialConditions": {
+        "linearVelocity": {
+          "x": 0.0047295777499675755,
+          "y": 0,
+          "z": 0.014044534210115672
+        },
+        "angularVelocity": {
+          "x": -0.0002864437736570835,
+          "y": 0,
+          "z": 0.024598361779935657
+        }
+      },
+      "anatomy": {
+        "hipRest": 0.4,
+        "kneeRest": -0.8,
+        "linkLength": 0.34,
+        "maxMuscleTorque": 6,
+        "passiveStiffness": 8,
+        "hipStiffness": 4,
+        "kneeStiffness": 4,
+        "hipDamping": 0.22,
+        "kneeDamping": 0.18,
+        "nominalMass": 2.8,
+        "nominalTorsoHeight": 0.775321475921962,
+        "hipAnchors": [
+          {
+            "x": 0.42,
+            "y": -0.08,
+            "z": -0.4
+          },
+          {
+            "x": 0.42,
+            "y": -0.08,
+            "z": 0.4
+          },
+          {
+            "x": -0.42,
+            "y": -0.08,
+            "z": -0.4
+          },
+          {
+            "x": -0.42,
+            "y": -0.08,
+            "z": 0.4
+          }
+        ],
+        "jointLimits": {
+          "hip": [
+            -1.05,
+            1.05
+          ],
+          "knee": [
+            -1.7,
+            0.12
+          ]
+        }
+      },
+      "supportSettings": {
+        "heightKp": 100,
+        "heightKd": 25,
+        "rollKp": 6,
+        "rollKd": 2.2,
+        "pitchKp": 6,
+        "pitchKd": 2.5,
+        "speedGain": 2,
+        "frictionLimit": 0.5,
+        "maxNormalForce": 18,
+        "activeTorqueCapacity": 3.24,
+        "nominalActivationCapacity": 0.54,
+        "stanceJointDamping": 0.04,
+        "swingKp": null,
+        "swingKd": null,
+        "swingNaturalFrequency": 20,
+        "swingDampingRatio": 0.9
+      },
+      "selectedActionExposure": {
+        "walkingTime": 117.10000000003926,
+        "standingTime": 2.399999999999994,
+        "settlingTime": 0.5000000000000007,
+        "walkingFraction": 0.9758333333336605,
+        "standingFraction": 0.019999999999999952
+      },
+      "metrics": {
+        "duration": 120,
+        "mode": "walk",
+        "falls": 0,
+        "resets": 0,
+        "uprightTime": 120.00000000004157,
+        "uprightFraction": 1,
+        "uprightSignedForwardDistance": 3.354794666171074,
+        "uprightSignedForwardSpeed": 0.027956622218092284,
+        "netForwardDistance": 3.354794666171074,
+        "netLateralDisplacement": -0.07349730841815472,
+        "maximumTilt": 0.16553145976783962,
+        "minimumHeight": 0.7418726682662964,
+        "maximumTorsoUserForce": 0,
+        "totalMotorSpikes": 39988,
+        "maximumActivation": 0.7055420732213602,
+        "maximumCurrent": 40,
+        "contactExposure": [
+          0.016666666666666666,
+          0,
+          16.54166666666637,
+          46.87499999999798,
+          56.5666666666641
+        ],
+        "completedSwings": 99,
+        "swingsPerLeg": [
+          20,
+          20,
+          31,
+          28
+        ],
+        "stanceFootTravel": [
+          1.893412981146654,
+          2.1251751431850625,
+          2.2108566412275437,
+          1.926455677844229
+        ],
+        "stanceFootTime": [
+          105.59166666669677,
+          104.10000000002891,
+          90.74166666668495,
+          91.7333333333524
+        ],
+        "poseQualifiedBoutForwardDistance": 3.324645332298325,
+        "poseQualifiedBouts": 49,
+        "noContactFraction": 0.0001388888888888889,
+        "meanStanceFootSpeed": [
+          0.01793146221588933,
+          0.020414746812530953,
+          0.024364293961543923,
+          0.02100060695323941
+        ]
+      },
+      "evidence": {
+        "passed": false,
+        "gates": {
+          "noFalls": true,
+          "noResets": true,
+          "upright": true,
+          "uprightForwardProgress": false,
+          "usefulNetDistance": false,
+          "physicalSwingCycles": true,
+          "everyLegSteps": true,
+          "noDirectTorsoPropulsion": true
+        },
+        "minimumDistance": 4.8,
+        "minimumSwings": 24,
+        "criteria": {
+          "maximumTilt": 0.25,
+          "minimumHeight": 0.55,
+          "minimumUprightFraction": 0.99,
+          "maximumFalls": 0,
+          "maximumResets": 0,
+          "minimumUprightSignedForwardSpeed": 0.04,
+          "minimumNetForwardSpeed": 0.04,
+          "minimumClearance": 0.02,
+          "minimumAirTime": 0.03,
+          "minimumCompletedSwings": 24,
+          "minimumSwingsPerLeg": 2
+        }
+      }
+    },
+    {
+      "seed": 227,
+      "mode": "walk",
+      "duration": 120,
+      "initialConditions": {
+        "linearVelocity": {
+          "x": 0.005960267269983888,
+          "y": 0,
+          "z": 0.010295900199562311
+        },
+        "angularVelocity": {
+          "x": 0.026978522753342987,
+          "y": 0,
+          "z": 0.009420160911977291
+        }
+      },
+      "anatomy": {
+        "hipRest": 0.4,
+        "kneeRest": -0.8,
+        "linkLength": 0.34,
+        "maxMuscleTorque": 6,
+        "passiveStiffness": 8,
+        "hipStiffness": 4,
+        "kneeStiffness": 4,
+        "hipDamping": 0.22,
+        "kneeDamping": 0.18,
+        "nominalMass": 2.8,
+        "nominalTorsoHeight": 0.775321475921962,
+        "hipAnchors": [
+          {
+            "x": 0.42,
+            "y": -0.08,
+            "z": -0.4
+          },
+          {
+            "x": 0.42,
+            "y": -0.08,
+            "z": 0.4
+          },
+          {
+            "x": -0.42,
+            "y": -0.08,
+            "z": -0.4
+          },
+          {
+            "x": -0.42,
+            "y": -0.08,
+            "z": 0.4
+          }
+        ],
+        "jointLimits": {
+          "hip": [
+            -1.05,
+            1.05
+          ],
+          "knee": [
+            -1.7,
+            0.12
+          ]
+        }
+      },
+      "supportSettings": {
+        "heightKp": 100,
+        "heightKd": 25,
+        "rollKp": 6,
+        "rollKd": 2.2,
+        "pitchKp": 6,
+        "pitchKd": 2.5,
+        "speedGain": 2,
+        "frictionLimit": 0.5,
+        "maxNormalForce": 18,
+        "activeTorqueCapacity": 3.24,
+        "nominalActivationCapacity": 0.54,
+        "stanceJointDamping": 0.04,
+        "swingKp": null,
+        "swingKd": null,
+        "swingNaturalFrequency": 20,
+        "swingDampingRatio": 0.9
+      },
+      "selectedActionExposure": {
+        "walkingTime": 114.70000000003735,
+        "standingTime": 4.800000000000028,
+        "settlingTime": 0.5000000000000007,
+        "walkingFraction": 0.9558333333336446,
+        "standingFraction": 0.04000000000000024
+      },
+      "metrics": {
+        "duration": 120,
+        "mode": "walk",
+        "falls": 0,
+        "resets": 0,
+        "uprightTime": 120.00000000004157,
+        "uprightFraction": 1,
+        "uprightSignedForwardDistance": 2.333138223271817,
+        "uprightSignedForwardSpeed": 0.019442818527265142,
+        "netForwardDistance": 2.333138223271817,
+        "netLateralDisplacement": 0.02980707958340645,
+        "maximumTilt": 0.1640028096999375,
+        "minimumHeight": 0.7466511726379395,
+        "maximumTorsoUserForce": 0,
+        "totalMotorSpikes": 43550,
+        "maximumActivation": 0.7056981389660776,
+        "maximumCurrent": 40,
+        "contactExposure": [
+          0.016666666666666666,
+          0,
+          13.491666666666541,
+          43.48333333333151,
+          63.0083333333304
+        ],
+        "completedSwings": 77,
+        "swingsPerLeg": [
+          12,
+          15,
+          20,
+          30
+        ],
+        "stanceFootTravel": [
+          1.7433246852735185,
+          2.4125456254581965,
+          2.044751199318691,
+          1.953063661445521
+        ],
+        "stanceFootTime": [
+          109.56666666669993,
+          106.23333333336394,
+          92.00000000001928,
+          93.54166666668718
+        ],
+        "poseQualifiedBoutForwardDistance": 2.3227929129279756,
+        "poseQualifiedBouts": 49,
+        "noContactFraction": 0.0001388888888888889,
+        "meanStanceFootSpeed": [
+          0.015911086266562117,
+          0.02270987410220428,
+          0.02222555651432894,
+          0.020879077004312796
+        ]
+      },
+      "evidence": {
+        "passed": false,
+        "gates": {
+          "noFalls": true,
+          "noResets": true,
+          "upright": true,
+          "uprightForwardProgress": false,
+          "usefulNetDistance": false,
+          "physicalSwingCycles": true,
+          "everyLegSteps": true,
+          "noDirectTorsoPropulsion": true
+        },
+        "minimumDistance": 4.8,
+        "minimumSwings": 24,
+        "criteria": {
+          "maximumTilt": 0.25,
+          "minimumHeight": 0.55,
+          "minimumUprightFraction": 0.99,
+          "maximumFalls": 0,
+          "maximumResets": 0,
+          "minimumUprightSignedForwardSpeed": 0.04,
+          "minimumNetForwardSpeed": 0.04,
+          "minimumClearance": 0.02,
+          "minimumAirTime": 0.03,
+          "minimumCompletedSwings": 24,
+          "minimumSwingsPerLeg": 2
+        }
+      }
+    },
+    {
+      "seed": 229,
+      "mode": "walk",
+      "duration": 120,
+      "initialConditions": {
+        "linearVelocity": {
+          "x": 0.0018137540016323328,
+          "y": 0,
+          "z": 0.017696870164945724
+        },
+        "angularVelocity": {
+          "x": -0.007998475721105933,
+          "y": 0,
+          "z": -0.009916338217444717
+        }
+      },
+      "anatomy": {
+        "hipRest": 0.4,
+        "kneeRest": -0.8,
+        "linkLength": 0.34,
+        "maxMuscleTorque": 6,
+        "passiveStiffness": 8,
+        "hipStiffness": 4,
+        "kneeStiffness": 4,
+        "hipDamping": 0.22,
+        "kneeDamping": 0.18,
+        "nominalMass": 2.8,
+        "nominalTorsoHeight": 0.775321475921962,
+        "hipAnchors": [
+          {
+            "x": 0.42,
+            "y": -0.08,
+            "z": -0.4
+          },
+          {
+            "x": 0.42,
+            "y": -0.08,
+            "z": 0.4
+          },
+          {
+            "x": -0.42,
+            "y": -0.08,
+            "z": -0.4
+          },
+          {
+            "x": -0.42,
+            "y": -0.08,
+            "z": 0.4
+          }
+        ],
+        "jointLimits": {
+          "hip": [
+            -1.05,
+            1.05
+          ],
+          "knee": [
+            -1.7,
+            0.12
+          ]
+        }
+      },
+      "supportSettings": {
+        "heightKp": 100,
+        "heightKd": 25,
+        "rollKp": 6,
+        "rollKd": 2.2,
+        "pitchKp": 6,
+        "pitchKd": 2.5,
+        "speedGain": 2,
+        "frictionLimit": 0.5,
+        "maxNormalForce": 18,
+        "activeTorqueCapacity": 3.24,
+        "nominalActivationCapacity": 0.54,
+        "stanceJointDamping": 0.04,
+        "swingKp": null,
+        "swingKd": null,
+        "swingNaturalFrequency": 20,
+        "swingDampingRatio": 0.9
+      },
+      "selectedActionExposure": {
+        "walkingTime": 119.50000000004117,
+        "standingTime": 0,
+        "settlingTime": 0.5000000000000007,
+        "walkingFraction": 0.9958333333336764,
+        "standingFraction": 0
+      },
+      "metrics": {
+        "duration": 120,
+        "mode": "walk",
+        "falls": 0,
+        "resets": 0,
+        "uprightTime": 120.00000000004157,
+        "uprightFraction": 1,
+        "uprightSignedForwardDistance": 3.6061404093634337,
+        "uprightSignedForwardSpeed": 0.030051170078028613,
+        "netForwardDistance": 3.6061404093634337,
+        "netLateralDisplacement": 0.030357186682522297,
+        "maximumTilt": 0.1653742927758719,
+        "minimumHeight": 0.7354568243026733,
+        "maximumTorsoUserForce": 0,
+        "totalMotorSpikes": 39898,
+        "maximumActivation": 0.7049786122402267,
+        "maximumCurrent": 40,
+        "contactExposure": [
+          0.016666666666666666,
+          0,
+          19.324999999999545,
+          48.749999999997875,
+          51.90833333333103
+        ],
+        "completedSwings": 106,
+        "swingsPerLeg": [
+          23,
+          19,
+          34,
+          30
+        ],
+        "stanceFootTravel": [
+          1.7420841586242786,
+          2.253812322549115,
+          2.1073606349387717,
+          2.1227959292330705
+        ],
+        "stanceFootTime": [
+          101.4916666666935,
+          102.4083333333609,
+          87.4166666666823,
+          93.45000000002044
+        ],
+        "poseQualifiedBoutForwardDistance": 3.5781448462977705,
+        "poseQualifiedBouts": 49,
+        "noContactFraction": 0.0001388888888888889,
+        "meanStanceFootSpeed": [
+          0.01716479998644044,
+          0.022008094939036618,
+          0.02410708066659746,
+          0.022715847289808522
+        ]
+      },
+      "evidence": {
+        "passed": false,
+        "gates": {
+          "noFalls": true,
+          "noResets": true,
+          "upright": true,
+          "uprightForwardProgress": false,
+          "usefulNetDistance": false,
+          "physicalSwingCycles": true,
+          "everyLegSteps": true,
+          "noDirectTorsoPropulsion": true
+        },
+        "minimumDistance": 4.8,
+        "minimumSwings": 24,
+        "criteria": {
+          "maximumTilt": 0.25,
+          "minimumHeight": 0.55,
+          "minimumUprightFraction": 0.99,
+          "maximumFalls": 0,
+          "maximumResets": 0,
+          "minimumUprightSignedForwardSpeed": 0.04,
+          "minimumNetForwardSpeed": 0.04,
+          "minimumClearance": 0.02,
+          "minimumAirTime": 0.03,
+          "minimumCompletedSwings": 24,
+          "minimumSwingsPerLeg": 2
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "duration": 480,
+    "falls": 0,
+    "resets": 0,
+    "uprightFraction": 1,
+    "uprightSignedForwardSpeed": 0.026826286397772493,
+    "netForwardDistance": 12.876617470930796,
+    "completedSwings": 380,
+    "swingsPerLeg": [
+      76,
+      72,
+      113,
+      119
+    ]
+  },
+  "evidence": {
+    "allPassed": false,
+    "passedRuns": 0,
+    "totalRuns": 4,
+    "stabilityAcrossRuns": true,
+    "physicalSteppingAcrossRuns": true,
+    "forwardProgressAcrossRuns": false,
+    "note": "Every run must pass every physical walking criterion. These data measure a supplied support/walking scaffold; they do not establish that active inference learned the stabilizing controller or the gait.",
+    "causalControlsPassed": true,
+    "validationPassed": false
+  },
+  "developmentControls": {
+    "protocol": {
+      "developmentOnly": true,
+      "seed": 17,
+      "truth": {
+        "strength": 1,
+        "friction": 1,
+        "bodyMass": 1.8,
+        "payloadMass": 0,
+        "objectMass": 2,
+        "objectInLane": false
+      },
+      "description": "Standing10s and identical walking-controller HH-current-off30s development ablations. Standing is expected to remain upright but must fail the walking-progress/foot-cycle gates."
+    },
+    "rows": [
+      {
+        "seed": 17,
+        "mode": "stand",
+        "duration": 10,
+        "initialConditions": {
+          "linearVelocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "angularVelocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "anatomy": {
+          "hipRest": 0.4,
+          "kneeRest": -0.8,
+          "linkLength": 0.34,
+          "maxMuscleTorque": 6,
+          "passiveStiffness": 8,
+          "hipStiffness": 4,
+          "kneeStiffness": 4,
+          "hipDamping": 0.22,
+          "kneeDamping": 0.18,
+          "nominalMass": 2.8,
+          "nominalTorsoHeight": 0.775321475921962,
+          "hipAnchors": [
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": 0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": 0.4
+            }
+          ],
+          "jointLimits": {
+            "hip": [
+              -1.05,
+              1.05
+            ],
+            "knee": [
+              -1.7,
+              0.12
+            ]
+          }
+        },
+        "supportSettings": {
+          "heightKp": 100,
+          "heightKd": 25,
+          "rollKp": 6,
+          "rollKd": 2.2,
+          "pitchKp": 6,
+          "pitchKd": 2.5,
+          "speedGain": 2,
+          "frictionLimit": 0.5,
+          "maxNormalForce": 18,
+          "activeTorqueCapacity": 3.24,
+          "nominalActivationCapacity": 0.54,
+          "stanceJointDamping": 0.04,
+          "swingKp": null,
+          "swingKd": null,
+          "swingNaturalFrequency": 20,
+          "swingDampingRatio": 0.9
+        },
+        "selectedActionExposure": {
+          "walkingTime": 0,
+          "standingTime": 9.500000000000101,
+          "settlingTime": 0.5000000000000007,
+          "walkingFraction": 0,
+          "standingFraction": 0.9500000000000102
+        },
+        "metrics": {
+          "duration": 10,
+          "mode": "stand",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 10.000000000000073,
+          "uprightFraction": 1,
+          "uprightSignedForwardDistance": -0.0014819701900705695,
+          "uprightSignedForwardSpeed": -0.00014819701900705695,
+          "netForwardDistance": -0.0014819701900705695,
+          "netLateralDisplacement": 0.0016573415230141109,
+          "maximumTilt": 0.004994548244626689,
+          "minimumHeight": 0.7566920518875122,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 1304,
+          "maximumActivation": 0.3117247483495165,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            0,
+            0,
+            9.983333333333407
+          ],
+          "completedSwings": 0,
+          "swingsPerLeg": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stanceFootTravel": [
+            0.03415768772506478,
+            0.03447816647976858,
+            0.030676660709575084,
+            0.030949444074446244
+          ],
+          "stanceFootTime": [
+            9.00000000000013,
+            9.00000000000013,
+            9.00000000000013,
+            9.00000000000013
+          ],
+          "poseQualifiedBoutForwardDistance": -0.0016721740487598393,
+          "poseQualifiedBouts": 3,
+          "noContactFraction": 0.0016666666666666666,
+          "meanStanceFootSpeed": [
+            0.003795298636118254,
+            0.003830907386640898,
+            0.0034085178566194045,
+            0.0034388271193828666
+          ]
+        },
+        "evidence": {
+          "passed": false,
+          "gates": {
+            "noFalls": true,
+            "noResets": true,
+            "upright": true,
+            "uprightForwardProgress": false,
+            "usefulNetDistance": false,
+            "physicalSwingCycles": false,
+            "everyLegSteps": false,
+            "noDirectTorsoPropulsion": true
+          },
+          "minimumDistance": 0.4,
+          "minimumSwings": 4,
+          "criteria": {
+            "maximumTilt": 0.25,
+            "minimumHeight": 0.55,
+            "minimumUprightFraction": 0.99,
+            "maximumFalls": 0,
+            "maximumResets": 0,
+            "minimumUprightSignedForwardSpeed": 0.04,
+            "minimumNetForwardSpeed": 0.04,
+            "minimumClearance": 0.02,
+            "minimumAirTime": 0.03,
+            "minimumCompletedSwings": 24,
+            "minimumSwingsPerLeg": 2
+          }
+        }
+      },
+      {
+        "seed": 17,
+        "mode": "hh-off",
+        "duration": 30,
+        "initialConditions": {
+          "linearVelocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "angularVelocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "anatomy": {
+          "hipRest": 0.4,
+          "kneeRest": -0.8,
+          "linkLength": 0.34,
+          "maxMuscleTorque": 6,
+          "passiveStiffness": 8,
+          "hipStiffness": 4,
+          "kneeStiffness": 4,
+          "hipDamping": 0.22,
+          "kneeDamping": 0.18,
+          "nominalMass": 2.8,
+          "nominalTorsoHeight": 0.775321475921962,
+          "hipAnchors": [
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": 0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": 0.4
+            }
+          ],
+          "jointLimits": {
+            "hip": [
+              -1.05,
+              1.05
+            ],
+            "knee": [
+              -1.7,
+              0.12
+            ]
+          }
+        },
+        "supportSettings": {
+          "heightKp": 100,
+          "heightKd": 25,
+          "rollKp": 6,
+          "rollKd": 2.2,
+          "pitchKp": 6,
+          "pitchKd": 2.5,
+          "speedGain": 2,
+          "frictionLimit": 0.5,
+          "maxNormalForce": 18,
+          "activeTorqueCapacity": 3.24,
+          "nominalActivationCapacity": 0.54,
+          "stanceJointDamping": 0.04,
+          "swingKp": null,
+          "swingKd": null,
+          "swingNaturalFrequency": 20,
+          "swingDampingRatio": 0.9
+        },
+        "selectedActionExposure": {
+          "walkingTime": 29.499999999998966,
+          "standingTime": 0,
+          "settlingTime": 0.5000000000000007,
+          "walkingFraction": 0.9833333333332989,
+          "standingFraction": 0
+        },
+        "metrics": {
+          "duration": 30,
+          "mode": "hh-off",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 0.8916666666666659,
+          "uprightFraction": 0.0297222222222222,
+          "uprightSignedForwardDistance": 0,
+          "uprightSignedForwardSpeed": 0,
+          "netForwardDistance": 0.11960625648498535,
+          "netLateralDisplacement": -0.00005561624129768461,
+          "maximumTilt": 0.31943113388908745,
+          "minimumHeight": 0.4738452434539795,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 0,
+          "maximumActivation": 0,
+          "maximumCurrent": 0,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            0,
+            0,
+            29.983333333332272
+          ],
+          "completedSwings": 0,
+          "swingsPerLeg": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stanceFootTravel": [
+            0.0017173083227780823,
+            0.0016831449968342945,
+            0.23171692815156866,
+            0.23177956940935307
+          ],
+          "stanceFootTime": [
+            28.999999999998995,
+            28.999999999998995,
+            28.999999999998995,
+            28.999999999998995
+          ],
+          "poseQualifiedBoutForwardDistance": 0,
+          "poseQualifiedBouts": 0,
+          "noContactFraction": 0.0005555555555555556,
+          "meanStanceFootSpeed": [
+            0.00005921752837166006,
+            0.00005803948264946044,
+            0.007990238901778506,
+            0.007992398945150383
+          ]
+        },
+        "evidence": {
+          "passed": false,
+          "gates": {
+            "noFalls": true,
+            "noResets": true,
+            "upright": false,
+            "uprightForwardProgress": false,
+            "usefulNetDistance": false,
+            "physicalSwingCycles": false,
+            "everyLegSteps": false,
+            "noDirectTorsoPropulsion": true
+          },
+          "minimumDistance": 1.2,
+          "minimumSwings": 6,
+          "criteria": {
+            "maximumTilt": 0.25,
+            "minimumHeight": 0.55,
+            "minimumUprightFraction": 0.99,
+            "maximumFalls": 0,
+            "maximumResets": 0,
+            "minimumUprightSignedForwardSpeed": 0.04,
+            "minimumNetForwardSpeed": 0.04,
+            "minimumClearance": 0.02,
+            "minimumAirTime": 0.03,
+            "minimumCompletedSwings": 24,
+            "minimumSwingsPerLeg": 2
+          }
+        }
+      }
+    ],
+    "evidence": {
+      "standingStable": true,
+      "standingFailsWalking": true,
+      "hhOffNoRecruitment": true,
+      "hhOffFailsWalking": true,
+      "allPassed": true
+    }
+  },
+  "longRun": {
+    "supplementary": true,
+    "protocol": {
+      "version": 5,
+      "developmentSeed": 17,
+      "heldOutSeeds": [
+        211,
+        223,
+        227,
+        229
+      ],
+      "duration": 600,
+      "dt": 0.008333333333333333,
+      "settlingCreditExclusion": 1,
+      "truth": {
+        "strength": 1,
+        "friction": 1,
+        "bodyMass": 1.8,
+        "payloadMass": 0,
+        "objectMass": 2,
+        "objectInLane": false
+      },
+      "anatomy": {
+        "hipRest": 0.4,
+        "kneeRest": -0.8,
+        "hipStiffness": 4,
+        "kneeStiffness": 4,
+        "maxMuscleTorque": 6
+      },
+      "criteria": {
+        "maximumTilt": 0.25,
+        "minimumHeight": 0.55,
+        "minimumUprightFraction": 0.99,
+        "maximumFalls": 0,
+        "maximumResets": 0,
+        "minimumUprightSignedForwardSpeed": 0.04,
+        "minimumNetForwardSpeed": 0.04,
+        "minimumClearance": 0.02,
+        "minimumAirTime": 0.03,
+        "minimumCompletedSwings": 24,
+        "minimumSwingsPerLeg": 2
+      },
+      "perturbations": {
+        "linearVelocityLimit": 0.02,
+        "angularVelocityLimit": 0.03,
+        "generator": "mulberry32; four independent draws in vx,vz,wx,wz order"
+      },
+      "description": "Walking foundation: seeds [347], 600 s each. Strict criteria and seeded physical initial conditions follow the declared120s held-out protocol; any shortened/development run is not held-out confirmation.",
+      "seeds": [
+        347
+      ],
+      "confirmation": false
+    },
+    "provenance": {
+      "sourceHashes": {
+        "package-lock.json": "9e7c6835d6a54036faa8453f88e6f3f04fa1d934196987fc29eca8629c9c639a",
+        "scripts/validate-locomotion.mjs": "7e6dd76d74e25a506bdc16cd7c9f4a5c1b34ea12e2673bd4a20d5bcc31f4359f",
+        "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+        "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+        "src/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+        "src/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+        "src/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+        "src/legged-session.js": "0d5b448ebad440838b412ef50f656f131587248bcba567e8c79c08a563bf7b1e",
+        "src/locomotion-session.js": "8ba3c3b87b2116e8ffd1822ad24d4350d0402f01bd54852b8cf52df8d0da53c8",
+        "src/locomotion-validation.js": "3259f7d097154c6a60831e5f4fb9d90dc9d9cb4985a643f4c82a7fe4a0f5ae03",
+        "src/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+        "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+        "src/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+        "src/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+        "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f"
+      },
+      "endSourceHashes": {
+        "package-lock.json": "9e7c6835d6a54036faa8453f88e6f3f04fa1d934196987fc29eca8629c9c639a",
+        "scripts/validate-locomotion.mjs": "7e6dd76d74e25a506bdc16cd7c9f4a5c1b34ea12e2673bd4a20d5bcc31f4359f",
+        "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+        "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+        "src/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+        "src/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+        "src/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+        "src/legged-session.js": "0d5b448ebad440838b412ef50f656f131587248bcba567e8c79c08a563bf7b1e",
+        "src/locomotion-session.js": "8ba3c3b87b2116e8ffd1822ad24d4350d0402f01bd54852b8cf52df8d0da53c8",
+        "src/locomotion-validation.js": "3259f7d097154c6a60831e5f4fb9d90dc9d9cb4985a643f4c82a7fe4a0f5ae03",
+        "src/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+        "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+        "src/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+        "src/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+        "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f"
+      },
+      "sourceStable": true,
+      "generatedAt": "2026-12-07T19:39:48.665Z",
+      "runtime": {
+        "node": "24.22.3",
+        "platform": "linux",
+        "architecture": "x64"
+      }
+    },
+    "rows": [
+      {
+        "seed": 347,
+        "mode": "walk",
+        "duration": 600,
+        "initialConditions": {
+          "linearVelocity": {
+            "x": -0.002637691367417574,
+            "y": 0,
+            "z": 0.019322543777525427
+          },
+          "angularVelocity": {
+            "x": -0.0038701688032597302,
+            "y": 0,
+            "z": 0.004246751549653709
+          }
+        },
+        "anatomy": {
+          "hipRest": 0.4,
+          "kneeRest": -0.8,
+          "linkLength": 0.34,
+          "maxMuscleTorque": 6,
+          "passiveStiffness": 8,
+          "hipStiffness": 4,
+          "kneeStiffness": 4,
+          "hipDamping": 0.22,
+          "kneeDamping": 0.18,
+          "nominalMass": 2.8,
+          "nominalTorsoHeight": 0.775321475921962,
+          "hipAnchors": [
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": 0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": 0.4
+            }
+          ],
+          "jointLimits": {
+            "hip": [
+              -1.05,
+              1.05
+            ],
+            "knee": [
+              -1.7,
+              0.12
+            ]
+          }
+        },
+        "supportSettings": {
+          "heightKp": 100,
+          "heightKd": 25,
+          "rollKp": 6,
+          "rollKd": 2.2,
+          "pitchKp": 6,
+          "pitchKd": 2.5,
+          "speedGain": 2,
+          "frictionLimit": 0.5,
+          "maxNormalForce": 18,
+          "activeTorqueCapacity": 3.24,
+          "nominalActivationCapacity": 0.54,
+          "stanceJointDamping": 0.04,
+          "swingKp": null,
+          "swingKd": null,
+          "swingNaturalFrequency": 20,
+          "swingDampingRatio": 0.9
+        },
+        "selectedActionExposure": {
+          "walkingTime": 592.2999999996257,
+          "standingTime": 7.200000000000148,
+          "settlingTime": 0.5000000000000007,
+          "walkingFraction": 0.9871666666660428,
+          "standingFraction": 0.012000000000000247
+        },
+        "metrics": {
+          "duration": 600,
+          "mode": "walk",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 599.9999999996187,
+          "uprightFraction": 0.9999999999993645,
+          "uprightSignedForwardDistance": 16.020183029351756,
+          "uprightSignedForwardSpeed": 0.026700305048919595,
+          "netForwardDistance": 16.020183029351756,
+          "netLateralDisplacement": -0.48229766357690096,
+          "maximumTilt": 0.17096474729477226,
+          "minimumHeight": 0.7377304434776306,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 195205,
+          "maximumActivation": 0.7061020337652014,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            80.39166666667671,
+            312.0333333332139,
+            207.5583333333089
+          ],
+          "completedSwings": 459,
+          "swingsPerLeg": [
+            91,
+            92,
+            142,
+            134
+          ],
+          "stanceFootTravel": [
+            8.505480562430968,
+            9.197349819488704,
+            8.659116676039753,
+            9.363767266583945
+          ],
+          "stanceFootTime": [
+            529.0749999996832,
+            528.4416666663504,
+            367.23333333316367,
+            480.4583333330607
+          ],
+          "poseQualifiedBoutForwardDistance": 16.093789636633133,
+          "poseQualifiedBouts": 249,
+          "noContactFraction": 0.000027777777777777776,
+          "meanStanceFootSpeed": [
+            0.01607613393646659,
+            0.0174046643170849,
+            0.023579331967079297,
+            0.01948923895569701
+          ]
+        },
+        "evidence": {
+          "passed": false,
+          "gates": {
+            "noFalls": true,
+            "noResets": true,
+            "upright": true,
+            "uprightForwardProgress": false,
+            "usefulNetDistance": false,
+            "physicalSwingCycles": true,
+            "everyLegSteps": true,
+            "noDirectTorsoPropulsion": true
+          },
+          "minimumDistance": 24,
+          "minimumSwings": 120,
+          "criteria": {
+            "maximumTilt": 0.25,
+            "minimumHeight": 0.55,
+            "minimumUprightFraction": 0.99,
+            "maximumFalls": 0,
+            "maximumResets": 0,
+            "minimumUprightSignedForwardSpeed": 0.04,
+            "minimumNetForwardSpeed": 0.04,
+            "minimumClearance": 0.02,
+            "minimumAirTime": 0.03,
+            "minimumCompletedSwings": 24,
+            "minimumSwingsPerLeg": 2
+          }
+        }
+      }
+    ],
+    "metrics": {
+      "duration": 600,
+      "mode": "walk",
+      "falls": 0,
+      "resets": 0,
+      "uprightTime": 599.9999999996187,
+      "uprightFraction": 0.9999999999993645,
+      "uprightSignedForwardDistance": 16.020183029351756,
+      "uprightSignedForwardSpeed": 0.026700305048919595,
+      "netForwardDistance": 16.020183029351756,
+      "netLateralDisplacement": -0.48229766357690096,
+      "maximumTilt": 0.17096474729477226,
+      "minimumHeight": 0.7377304434776306,
+      "maximumTorsoUserForce": 0,
+      "totalMotorSpikes": 195205,
+      "maximumActivation": 0.7061020337652014,
+      "maximumCurrent": 40,
+      "contactExposure": [
+        0.016666666666666666,
+        0,
+        80.39166666667671,
+        312.0333333332139,
+        207.5583333333089
+      ],
+      "completedSwings": 459,
+      "swingsPerLeg": [
+        91,
+        92,
+        142,
+        134
+      ],
+      "stanceFootTravel": [
+        8.505480562430968,
+        9.197349819488704,
+        8.659116676039753,
+        9.363767266583945
+      ],
+      "stanceFootTime": [
+        529.0749999996832,
+        528.4416666663504,
+        367.23333333316367,
+        480.4583333330607
+      ],
+      "poseQualifiedBoutForwardDistance": 16.093789636633133,
+      "poseQualifiedBouts": 249,
+      "noContactFraction": 0.000027777777777777776,
+      "meanStanceFootSpeed": [
+        0.01607613393646659,
+        0.0174046643170849,
+        0.023579331967079297,
+        0.01948923895569701
+      ]
+    },
+    "evidence": {
+      "passed": false,
+      "gates": {
+        "noFalls": true,
+        "noResets": true,
+        "upright": true,
+        "uprightForwardProgress": false,
+        "usefulNetDistance": false,
+        "physicalSwingCycles": true,
+        "everyLegSteps": true,
+        "noDirectTorsoPropulsion": true
+      },
+      "minimumDistance": 24,
+      "minimumSwings": 120,
+      "criteria": {
+        "maximumTilt": 0.25,
+        "minimumHeight": 0.55,
+        "minimumUprightFraction": 0.99,
+        "maximumFalls": 0,
+        "maximumResets": 0,
+        "minimumUprightSignedForwardSpeed": 0.04,
+        "minimumNetForwardSpeed": 0.04,
+        "minimumClearance": 0.02,
+        "minimumAirTime": 0.03,
+        "minimumCompletedSwings": 24,
+        "minimumSwingsPerLeg": 2
+      }
+    },
+    "note": "One additional 600 s clear-lane run of the same frozen body/controller. It is separate from the four-seed primary protocol and does not replace its failed speed/distance verdict."
+  },
+  "learningEvaluation": {
+    "supplementary": true,
+    "protocol": {
+      "version": 1,
+      "trainingSeed": 211,
+      "trainingDuration": 120,
+      "evaluationSeeds": [
+        307,
+        311
+      ],
+      "evaluationDuration": 60,
+      "mode": "walk",
+      "learningEnabled": false,
+      "informationEnabled": false,
+      "checkpointSelection": "The first primary row, seed 211, selected before evaluating either fresh seed.",
+      "description": "Fresh-body, matched-initial-condition evaluation of retained memory versus an initial model, with updating and information value disabled in both. Uses the same frozen supplied controller and actual strict locomotion observer. Only retained-memory effects are tested; this does not establish learned balance, learned gait generation or controller learning.",
+      "truth": {
+        "strength": 1,
+        "friction": 1,
+        "bodyMass": 1.8,
+        "payloadMass": 0,
+        "objectMass": 2,
+        "objectInLane": false
+      },
+      "anatomy": {
+        "hipRest": 0.4,
+        "kneeRest": -0.8,
+        "hipStiffness": 4,
+        "kneeStiffness": 4,
+        "maxMuscleTorque": 6
+      },
+      "strictObserverCriteria": {
+        "maximumTilt": 0.25,
+        "minimumHeight": 0.55,
+        "minimumUprightFraction": 0.99,
+        "maximumFalls": 0,
+        "maximumResets": 0,
+        "minimumUprightSignedForwardSpeed": 0.04,
+        "minimumNetForwardSpeed": 0.04,
+        "minimumClearance": 0.02,
+        "minimumAirTime": 0.03,
+        "minimumCompletedSwings": 24,
+        "minimumSwingsPerLeg": 2
+      }
+    },
+    "provenance": {
+      "sourceHashes": {
+        "package-lock.json": "9e7c6835d6a54036faa8453f88e6f3f04fa1d934196987fc29eca8629c9c639a",
+        "scripts/validate-locomotion.mjs": "7e6dd76d74e25a506bdc16cd7c9f4a5c1b34ea12e2673bd4a20d5bcc31f4359f",
+        "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+        "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+        "src/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+        "src/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+        "src/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+        "src/legged-session.js": "0d5b448ebad440838b412ef50f656f131587248bcba567e8c79c08a563bf7b1e",
+        "src/locomotion-session.js": "8ba3c3b87b2116e8ffd1822ad24d4350d0402f01bd54852b8cf52df8d0da53c8",
+        "src/locomotion-validation.js": "3259f7d097154c6a60831e5f4fb9d90dc9d9cb4985a643f4c82a7fe4a0f5ae03",
+        "src/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+        "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+        "src/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+        "src/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+        "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f"
+      },
+      "endSourceHashes": {
+        "package-lock.json": "9e7c6835d6a54036faa8453f88e6f3f04fa1d934196987fc29eca8629c9c639a",
+        "scripts/validate-locomotion.mjs": "7e6dd76d74e25a506bdc16cd7c9f4a5c1b34ea12e2673bd4a20d5bcc31f4359f",
+        "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+        "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+        "src/contact-continuity.js": "81dd6f355b5ef2fbc20ac75f95fe1140fafe63e74630aebb9eca961da078ff27",
+        "src/footstep-coordinator.js": "d41ffd7b8ef7e8b0153086d1a036ef9f24146fd346f9d5520988b54ce9740bcf",
+        "src/legged-physics.js": "302d5181f99438cacb724d226e0eea29c3ba0779dbbef1443625f8bf206003d3",
+        "src/legged-session.js": "0d5b448ebad440838b412ef50f656f131587248bcba567e8c79c08a563bf7b1e",
+        "src/locomotion-session.js": "8ba3c3b87b2116e8ffd1822ad24d4350d0402f01bd54852b8cf52df8d0da53c8",
+        "src/locomotion-validation.js": "3259f7d097154c6a60831e5f4fb9d90dc9d9cb4985a643f4c82a7fe4a0f5ae03",
+        "src/locomotion-world.js": "7ebc8ecf816bab4335580c4640392874f07c18020ff6c8ce382002719c0f26e9",
+        "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/muscle-recruiter.js": "d9a94f62f36414e4375b1a2ee40ad08cbe3cf109d5cdc43a891726c6f421e916",
+        "src/support-controller.js": "a2f5de1b412200e518c76eca05dc7a64d992d5558f168b0a5c06d84a83f1e927",
+        "src/swing-kinematics.js": "08d34acbc2c70dcddedd1926db2596bc22a6d9b8d75d2b32760aba3fd935ef9b",
+        "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f"
+      },
+      "matchesPrimarySourceHashes": true,
+      "sourceStable": true,
+      "evaluationScriptSHA256": "c73437edbb78e8f4d31a6c98bc337c2d801d62e1effbb5f1d07e9945f34e6493",
+      "generatedAt": "2026-12-07T19:37:53.865Z",
+      "runtime": {
+        "node": "24.22.3",
+        "platform": "linux",
+        "architecture": "x64"
+      }
+    },
+    "checkpointTrainingOrigin": {
+      "input": "validation/locomotion-results.json",
+      "inputSHA256": "3e3e1497c7745d2a3a07ead895636c2400f324918d1c21961ddbb338747bdc6b",
+      "rowIndex": 0,
+      "seed": 211,
+      "duration": 120,
+      "checkpointSHA256": "3ef1c555aa52c242890418c0632b894035a06bd8d5f06c9d96f1bf1eb19b93a3",
+      "controllerVersion": "contact-support-v1",
+      "anatomySignature": "[0.4,-0.8,4,4,6]",
+      "movementUpdates": 49,
+      "trainingPassedStrictWalkingGates": false,
+      "selectionRule": "The first primary row, seed 211, selected before evaluating either fresh seed."
+    },
+    "rows": [
+      {
+        "seed": 307,
+        "mode": "walk",
+        "duration": 60,
+        "initialConditions": {
+          "linearVelocity": {
+            "x": -0.019910263605415823,
+            "y": 0,
+            "z": 0.014441693024709821
+          },
+          "angularVelocity": {
+            "x": -0.0018870091019198298,
+            "y": 0,
+            "z": 0.002522513307631016
+          }
+        },
+        "anatomy": {
+          "hipRest": 0.4,
+          "kneeRest": -0.8,
+          "linkLength": 0.34,
+          "maxMuscleTorque": 6,
+          "passiveStiffness": 8,
+          "hipStiffness": 4,
+          "kneeStiffness": 4,
+          "hipDamping": 0.22,
+          "kneeDamping": 0.18,
+          "nominalMass": 2.8,
+          "nominalTorsoHeight": 0.775321475921962,
+          "hipAnchors": [
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": 0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": 0.4
+            }
+          ],
+          "jointLimits": {
+            "hip": [
+              -1.05,
+              1.05
+            ],
+            "knee": [
+              -1.7,
+              0.12
+            ]
+          }
+        },
+        "supportSettings": {
+          "heightKp": 100,
+          "heightKd": 25,
+          "rollKp": 6,
+          "rollKd": 2.2,
+          "pitchKp": 6,
+          "pitchKd": 2.5,
+          "speedGain": 2,
+          "frictionLimit": 0.5,
+          "maxNormalForce": 18,
+          "activeTorqueCapacity": 3.24,
+          "nominalActivationCapacity": 0.54,
+          "stanceJointDamping": 0.04,
+          "swingKp": null,
+          "swingKd": null,
+          "swingNaturalFrequency": 20,
+          "swingDampingRatio": 0.9
+        },
+        "selectedActionExposure": {
+          "walkingTime": 59.499999999997264,
+          "standingTime": 0,
+          "settlingTime": 0.5000000000000007,
+          "walkingFraction": 0.9916666666666211,
+          "standingFraction": 0
+        },
+        "metrics": {
+          "duration": 60,
+          "mode": "walk",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 59.999999999997236,
+          "uprightFraction": 0.9999999999999539,
+          "uprightSignedForwardDistance": 2.026510733179748,
+          "uprightSignedForwardSpeed": 0.03377517888632913,
+          "netForwardDistance": 2.026510733179748,
+          "netLateralDisplacement": -0.031415781006217,
+          "maximumTilt": 0.16206440227859903,
+          "minimumHeight": 0.7426117062568665,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 19064,
+          "maximumActivation": 0.7055397598253503,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            11.133333333333342,
+            25.366666666665868,
+            23.48333333333264
+          ],
+          "completedSwings": 55,
+          "swingsPerLeg": [
+            9,
+            13,
+            14,
+            19
+          ],
+          "stanceFootTravel": [
+            1.0077487045428444,
+            0.8079876507474447,
+            1.0281721697459119,
+            0.974700356842998
+          ],
+          "stanceFootTime": [
+            51.88333333333103,
+            47.91666666666459,
+            44.96666666666476,
+            41.74999999999827
+          ],
+          "poseQualifiedBoutForwardDistance": 1.92370810560876,
+          "poseQualifiedBouts": 24,
+          "noContactFraction": 0.0002777777777777778,
+          "meanStanceFootSpeed": [
+            0.019423360832821507,
+            0.016862350972121316,
+            0.02286520762963578,
+            0.023346116331569782
+          ]
+        },
+        "evidence": {
+          "passed": false,
+          "gates": {
+            "noFalls": true,
+            "noResets": true,
+            "upright": true,
+            "uprightForwardProgress": false,
+            "usefulNetDistance": false,
+            "physicalSwingCycles": true,
+            "everyLegSteps": true,
+            "noDirectTorsoPropulsion": true
+          },
+          "minimumDistance": 2.4,
+          "minimumSwings": 12,
+          "criteria": {
+            "maximumTilt": 0.25,
+            "minimumHeight": 0.55,
+            "minimumUprightFraction": 0.99,
+            "maximumFalls": 0,
+            "maximumResets": 0,
+            "minimumUprightSignedForwardSpeed": 0.04,
+            "minimumNetForwardSpeed": 0.04,
+            "minimumClearance": 0.02,
+            "minimumAirTime": 0.03,
+            "minimumCompletedSwings": 24,
+            "minimumSwingsPerLeg": 2
+          }
+        },
+        "arm": "trained-memory",
+        "policyRNGSeed": 307,
+        "learningEnabled": false,
+        "informationEnabled": false,
+        "modelWeightsFrozen": true,
+        "memoryBeforeSHA256": "09d79d3ce6458f2832e8b68e997525de1bb44da2deb0e0972964900273a5f443",
+        "memoryAfterSHA256": "09d79d3ce6458f2832e8b68e997525de1bb44da2deb0e0972964900273a5f443"
+      },
+      {
+        "seed": 307,
+        "mode": "walk",
+        "duration": 60,
+        "initialConditions": {
+          "linearVelocity": {
+            "x": -0.019910263605415823,
+            "y": 0,
+            "z": 0.014441693024709821
+          },
+          "angularVelocity": {
+            "x": -0.0018870091019198298,
+            "y": 0,
+            "z": 0.002522513307631016
+          }
+        },
+        "anatomy": {
+          "hipRest": 0.4,
+          "kneeRest": -0.8,
+          "linkLength": 0.34,
+          "maxMuscleTorque": 6,
+          "passiveStiffness": 8,
+          "hipStiffness": 4,
+          "kneeStiffness": 4,
+          "hipDamping": 0.22,
+          "kneeDamping": 0.18,
+          "nominalMass": 2.8,
+          "nominalTorsoHeight": 0.775321475921962,
+          "hipAnchors": [
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": 0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": 0.4
+            }
+          ],
+          "jointLimits": {
+            "hip": [
+              -1.05,
+              1.05
+            ],
+            "knee": [
+              -1.7,
+              0.12
+            ]
+          }
+        },
+        "supportSettings": {
+          "heightKp": 100,
+          "heightKd": 25,
+          "rollKp": 6,
+          "rollKd": 2.2,
+          "pitchKp": 6,
+          "pitchKd": 2.5,
+          "speedGain": 2,
+          "frictionLimit": 0.5,
+          "maxNormalForce": 18,
+          "activeTorqueCapacity": 3.24,
+          "nominalActivationCapacity": 0.54,
+          "stanceJointDamping": 0.04,
+          "swingKp": null,
+          "swingKd": null,
+          "swingNaturalFrequency": 20,
+          "swingDampingRatio": 0.9
+        },
+        "selectedActionExposure": {
+          "walkingTime": 33.099999999998765,
+          "standingTime": 26.399999999999142,
+          "settlingTime": 0.5000000000000007,
+          "walkingFraction": 0.5516666666666461,
+          "standingFraction": 0.4399999999999857
+        },
+        "metrics": {
+          "duration": 60,
+          "mode": "walk",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 59.999999999997236,
+          "uprightFraction": 0.9999999999999539,
+          "uprightSignedForwardDistance": 1.5101367412135005,
+          "uprightSignedForwardSpeed": 0.025168945686891674,
+          "netForwardDistance": 1.5101367412135005,
+          "netLateralDisplacement": -0.04975367896258831,
+          "maximumTilt": 0.16916751484319364,
+          "minimumHeight": 0.7423981428146362,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 15647,
+          "maximumActivation": 0.7012617571495858,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            7.933333333333517,
+            17.99999999999962,
+            34.04999999999871
+          ],
+          "completedSwings": 37,
+          "swingsPerLeg": [
+            10,
+            7,
+            12,
+            8
+          ],
+          "stanceFootTravel": [
+            0.6646279625923599,
+            0.6849172590177768,
+            0.8510755309947664,
+            0.8569179932685231
+          ],
+          "stanceFootTime": [
+            49.69166666666449,
+            51.64166666666438,
+            48.866666666664536,
+            50.674999999997766
+          ],
+          "poseQualifiedBoutForwardDistance": 1.4474030074884325,
+          "poseQualifiedBouts": 24,
+          "noContactFraction": 0.0002777777777777778,
+          "meanStanceFootSpeed": [
+            0.013375038656898656,
+            0.013262880600635284,
+            0.017416279624723127,
+            0.016910073868151177
+          ]
+        },
+        "evidence": {
+          "passed": false,
+          "gates": {
+            "noFalls": true,
+            "noResets": true,
+            "upright": true,
+            "uprightForwardProgress": false,
+            "usefulNetDistance": false,
+            "physicalSwingCycles": true,
+            "everyLegSteps": true,
+            "noDirectTorsoPropulsion": true
+          },
+          "minimumDistance": 2.4,
+          "minimumSwings": 12,
+          "criteria": {
+            "maximumTilt": 0.25,
+            "minimumHeight": 0.55,
+            "minimumUprightFraction": 0.99,
+            "maximumFalls": 0,
+            "maximumResets": 0,
+            "minimumUprightSignedForwardSpeed": 0.04,
+            "minimumNetForwardSpeed": 0.04,
+            "minimumClearance": 0.02,
+            "minimumAirTime": 0.03,
+            "minimumCompletedSwings": 24,
+            "minimumSwingsPerLeg": 2
+          }
+        },
+        "arm": "initial-memory",
+        "policyRNGSeed": 307,
+        "learningEnabled": false,
+        "informationEnabled": false,
+        "modelWeightsFrozen": true,
+        "memoryBeforeSHA256": "0017a4d3fc5b32a20600bf499e616c4f48ea6b23daf52ab33ed48890f63a30c6",
+        "memoryAfterSHA256": "0017a4d3fc5b32a20600bf499e616c4f48ea6b23daf52ab33ed48890f63a30c6"
+      },
+      {
+        "seed": 311,
+        "mode": "walk",
+        "duration": 60,
+        "initialConditions": {
+          "linearVelocity": {
+            "x": 0.0035161625593900683,
+            "y": 0,
+            "z": 0.007130717290565372
+          },
+          "angularVelocity": {
+            "x": -0.005769048719666898,
+            "y": 0,
+            "z": 0.012993701719678938
+          }
+        },
+        "anatomy": {
+          "hipRest": 0.4,
+          "kneeRest": -0.8,
+          "linkLength": 0.34,
+          "maxMuscleTorque": 6,
+          "passiveStiffness": 8,
+          "hipStiffness": 4,
+          "kneeStiffness": 4,
+          "hipDamping": 0.22,
+          "kneeDamping": 0.18,
+          "nominalMass": 2.8,
+          "nominalTorsoHeight": 0.775321475921962,
+          "hipAnchors": [
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": 0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": 0.4
+            }
+          ],
+          "jointLimits": {
+            "hip": [
+              -1.05,
+              1.05
+            ],
+            "knee": [
+              -1.7,
+              0.12
+            ]
+          }
+        },
+        "supportSettings": {
+          "heightKp": 100,
+          "heightKd": 25,
+          "rollKp": 6,
+          "rollKd": 2.2,
+          "pitchKp": 6,
+          "pitchKd": 2.5,
+          "speedGain": 2,
+          "frictionLimit": 0.5,
+          "maxNormalForce": 18,
+          "activeTorqueCapacity": 3.24,
+          "nominalActivationCapacity": 0.54,
+          "stanceJointDamping": 0.04,
+          "swingKp": null,
+          "swingKd": null,
+          "swingNaturalFrequency": 20,
+          "swingDampingRatio": 0.9
+        },
+        "selectedActionExposure": {
+          "walkingTime": 59.499999999997264,
+          "standingTime": 0,
+          "settlingTime": 0.5000000000000007,
+          "walkingFraction": 0.9916666666666211,
+          "standingFraction": 0
+        },
+        "metrics": {
+          "duration": 60,
+          "mode": "walk",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 59.999999999997236,
+          "uprightFraction": 0.9999999999999539,
+          "uprightSignedForwardDistance": 1.9599481949117035,
+          "uprightSignedForwardSpeed": 0.03266580324852839,
+          "netForwardDistance": 1.9599481949117035,
+          "netLateralDisplacement": -0.07236310932785273,
+          "maximumTilt": 0.1646462458256525,
+          "minimumHeight": 0.7397128343582153,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 19573,
+          "maximumActivation": 0.7049792856210079,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            8.975000000000131,
+            25.708333333332515,
+            25.299999999999205
+          ],
+          "completedSwings": 49,
+          "swingsPerLeg": [
+            9,
+            9,
+            18,
+            13
+          ],
+          "stanceFootTravel": [
+            0.8148349455963924,
+            1.0611573902755742,
+            0.9046328348524563,
+            1.0519712582224445
+          ],
+          "stanceFootTime": [
+            50.56666666666444,
+            51.99166666666436,
+            40.0833333333317,
+            48.18333333333124
+          ],
+          "poseQualifiedBoutForwardDistance": 1.9408010155130966,
+          "poseQualifiedBouts": 24,
+          "noContactFraction": 0.0002777777777777778,
+          "meanStanceFootSpeed": [
+            0.01611407275404934,
+            0.020410143746285393,
+            0.02256880253270253,
+            0.021832679174455003
+          ]
+        },
+        "evidence": {
+          "passed": false,
+          "gates": {
+            "noFalls": true,
+            "noResets": true,
+            "upright": true,
+            "uprightForwardProgress": false,
+            "usefulNetDistance": false,
+            "physicalSwingCycles": true,
+            "everyLegSteps": true,
+            "noDirectTorsoPropulsion": true
+          },
+          "minimumDistance": 2.4,
+          "minimumSwings": 12,
+          "criteria": {
+            "maximumTilt": 0.25,
+            "minimumHeight": 0.55,
+            "minimumUprightFraction": 0.99,
+            "maximumFalls": 0,
+            "maximumResets": 0,
+            "minimumUprightSignedForwardSpeed": 0.04,
+            "minimumNetForwardSpeed": 0.04,
+            "minimumClearance": 0.02,
+            "minimumAirTime": 0.03,
+            "minimumCompletedSwings": 24,
+            "minimumSwingsPerLeg": 2
+          }
+        },
+        "arm": "trained-memory",
+        "policyRNGSeed": 311,
+        "learningEnabled": false,
+        "informationEnabled": false,
+        "modelWeightsFrozen": true,
+        "memoryBeforeSHA256": "09d79d3ce6458f2832e8b68e997525de1bb44da2deb0e0972964900273a5f443",
+        "memoryAfterSHA256": "09d79d3ce6458f2832e8b68e997525de1bb44da2deb0e0972964900273a5f443"
+      },
+      {
+        "seed": 311,
+        "mode": "walk",
+        "duration": 60,
+        "initialConditions": {
+          "linearVelocity": {
+            "x": 0.0035161625593900683,
+            "y": 0,
+            "z": 0.007130717290565372
+          },
+          "angularVelocity": {
+            "x": -0.005769048719666898,
+            "y": 0,
+            "z": 0.012993701719678938
+          }
+        },
+        "anatomy": {
+          "hipRest": 0.4,
+          "kneeRest": -0.8,
+          "linkLength": 0.34,
+          "maxMuscleTorque": 6,
+          "passiveStiffness": 8,
+          "hipStiffness": 4,
+          "kneeStiffness": 4,
+          "hipDamping": 0.22,
+          "kneeDamping": 0.18,
+          "nominalMass": 2.8,
+          "nominalTorsoHeight": 0.775321475921962,
+          "hipAnchors": [
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": 0.42,
+              "y": -0.08,
+              "z": 0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": -0.4
+            },
+            {
+              "x": -0.42,
+              "y": -0.08,
+              "z": 0.4
+            }
+          ],
+          "jointLimits": {
+            "hip": [
+              -1.05,
+              1.05
+            ],
+            "knee": [
+              -1.7,
+              0.12
+            ]
+          }
+        },
+        "supportSettings": {
+          "heightKp": 100,
+          "heightKd": 25,
+          "rollKp": 6,
+          "rollKd": 2.2,
+          "pitchKp": 6,
+          "pitchKd": 2.5,
+          "speedGain": 2,
+          "frictionLimit": 0.5,
+          "maxNormalForce": 18,
+          "activeTorqueCapacity": 3.24,
+          "nominalActivationCapacity": 0.54,
+          "stanceJointDamping": 0.04,
+          "swingKp": null,
+          "swingKd": null,
+          "swingNaturalFrequency": 20,
+          "swingDampingRatio": 0.9
+        },
+        "selectedActionExposure": {
+          "walkingTime": 25.89999999999917,
+          "standingTime": 33.59999999999874,
+          "settlingTime": 0.5000000000000007,
+          "walkingFraction": 0.4316666666666528,
+          "standingFraction": 0.559999999999979
+        },
+        "metrics": {
+          "duration": 60,
+          "mode": "walk",
+          "falls": 0,
+          "resets": 0,
+          "uprightTime": 59.999999999997236,
+          "uprightFraction": 0.9999999999999539,
+          "uprightSignedForwardDistance": 0.8698498734738678,
+          "uprightSignedForwardSpeed": 0.01449749789123113,
+          "netForwardDistance": 0.8698498734738678,
+          "netLateralDisplacement": -0.022564668208360672,
+          "maximumTilt": 0.1646462458256525,
+          "minimumHeight": 0.743954598903656,
+          "maximumTorsoUserForce": 0,
+          "totalMotorSpikes": 13508,
+          "maximumActivation": 0.6891456622537067,
+          "maximumCurrent": 40,
+          "contactExposure": [
+            0.016666666666666666,
+            0,
+            5.6166666666667355,
+            10.441666666666714,
+            43.92499999999815
+          ],
+          "completedSwings": 25,
+          "swingsPerLeg": [
+            5,
+            5,
+            8,
+            7
+          ],
+          "stanceFootTravel": [
+            0.6460542231364945,
+            0.6617300286843207,
+            0.6221104959913767,
+            0.6611936614734994
+          ],
+          "stanceFootTime": [
+            54.083333333330906,
+            55.26666666666417,
+            52.57499999999766,
+            51.8499999999977
+          ],
+          "poseQualifiedBoutForwardDistance": 0.8689016280606017,
+          "poseQualifiedBouts": 24,
+          "noContactFraction": 0.0002777777777777778,
+          "meanStanceFootSpeed": [
+            0.011945532631183794,
+            0.011973402207798864,
+            0.011832819705019579,
+            0.012752047472970662
+          ]
+        },
+        "evidence": {
+          "passed": false,
+          "gates": {
+            "noFalls": true,
+            "noResets": true,
+            "upright": true,
+            "uprightForwardProgress": false,
+            "usefulNetDistance": false,
+            "physicalSwingCycles": true,
+            "everyLegSteps": true,
+            "noDirectTorsoPropulsion": true
+          },
+          "minimumDistance": 2.4,
+          "minimumSwings": 12,
+          "criteria": {
+            "maximumTilt": 0.25,
+            "minimumHeight": 0.55,
+            "minimumUprightFraction": 0.99,
+            "maximumFalls": 0,
+            "maximumResets": 0,
+            "minimumUprightSignedForwardSpeed": 0.04,
+            "minimumNetForwardSpeed": 0.04,
+            "minimumClearance": 0.02,
+            "minimumAirTime": 0.03,
+            "minimumCompletedSwings": 24,
+            "minimumSwingsPerLeg": 2
+          }
+        },
+        "arm": "initial-memory",
+        "policyRNGSeed": 311,
+        "learningEnabled": false,
+        "informationEnabled": false,
+        "modelWeightsFrozen": true,
+        "memoryBeforeSHA256": "0017a4d3fc5b32a20600bf499e616c4f48ea6b23daf52ab33ed48890f63a30c6",
+        "memoryAfterSHA256": "0017a4d3fc5b32a20600bf499e616c4f48ea6b23daf52ab33ed48890f63a30c6"
+      }
+    ],
+    "pairs": [
+      {
+        "seed": 307,
+        "trainedMinusInitial": {
+          "uprightSignedForwardSpeed": 0.008606233199437457,
+          "netForwardDistance": 0.5163739919662476,
+          "completedSwings": 18
+        }
+      },
+      {
+        "seed": 311,
+        "trainedMinusInitial": {
+          "uprightSignedForwardSpeed": 0.018168305357297264,
+          "netForwardDistance": 1.0900983214378357,
+          "completedSwings": 24
+        }
+      }
+    ],
+    "aggregates": {
+      "trainedMemory": {
+        "runs": 2,
+        "duration": 120,
+        "falls": 0,
+        "resets": 0,
+        "uprightFraction": 0.9999999999999539,
+        "uprightSignedForwardSpeed": 0.03322049106742876,
+        "netForwardDistance": 3.9864589280914515,
+        "netForwardSpeed": 0.03322049106742876,
+        "completedSwings": 104,
+        "allPassed": false
+      },
+      "initialMemory": {
+        "runs": 2,
+        "duration": 120,
+        "falls": 0,
+        "resets": 0,
+        "uprightFraction": 0.9999999999999539,
+        "uprightSignedForwardSpeed": 0.0198332217890614,
+        "netForwardDistance": 2.3799866146873683,
+        "netForwardSpeed": 0.0198332217890614,
+        "completedSwings": 62,
+        "allPassed": false
+      }
+    },
+    "comparison": {
+      "speedRatio": 1.6749921631870637,
+      "progressImprovementFraction": 0.6749921631870637,
+      "absoluteSpeedGain": 0.01338726927836736
+    },
+    "interpretation": {
+      "tested": "The effect of retained learned movement/hazard memory in the same frozen controller, on fresh bodies and paired mechanical perturbations.",
+      "controllerLearningEstablished": false,
+      "note": "The support allocator, footstep coordination, muscle recruitment and HH equations are supplied and identical in both arms. Joint-response memory is diagnostic. Any observed difference is a retained-memory effect within that controller; two fresh seeds do not establish general robustness or learned gait generation. Physical stepping and upright progress use the unchanged strict observer."
+    },
+    "note": "Descriptive paired retained-memory comparison on two fresh seeds. It tests high-level choices using learned movement/hazard memory within the same supplied controller; it does not establish learned balance, learned gait generation or general robustness. The primary speed criterion remains unchanged."
+  }
+}

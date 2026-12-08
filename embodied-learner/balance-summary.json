@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "protocol": {
+    "version": 4,
+    "developmentSeed": 17,
+    "confirmationSeeds": [
+      29,
+      43,
+      71,
+      101
+    ],
+    "duration": 90,
+    "dt": 0.008333333333333333,
+    "truth": {
+      "strength": 1,
+      "friction": 1,
+      "payloadMass": 0,
+      "objectMass": 2
+    },
+    "thresholds": {
+      "maximumFallRateRatio": 0.5,
+      "minimumForwardSpeedRatio": 0.8,
+      "minimumForwardSpeed": 0.03,
+      "minimumWalkingFraction": 0.5
+    },
+    "causalDevelopmentProbe": {
+      "seed": 17,
+      "duration": 30,
+      "rhythmIndices": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        16,
+        19,
+        22,
+        25,
+        28
+      ],
+      "switchInterval": 3,
+      "learning": false
+    },
+    "description": "Matched seeds [29, 43, 71, 101], 90 s per arm: frozen v0.3 unbalanced learning, v0.4 balanced learning, and v0.4 balanced without learning. Same HH and physical parameters. Confirmation gates were declared before balance results: halve all-origin falls per walking exposure while retaining at least80% of prior completed non-fall forward speed, at least0.03m/s and at least50% walking exposure.",
+    "seeds": [
+      29,
+      43,
+      71,
+      101
+    ],
+    "confirmation": true,
+    "balanceSettings": {}
+  },
+  "rows": [
+    {
+      "arm": "v0.3-unbalanced-learning",
+      "label": "v0.3 · no posture reflex · learning",
+      "seed": "pooled",
+      "phase": "confirmation",
+      "metrics": {
+        "runs": 4,
+        "duration": 360,
+        "walkingTime": 309.633333333364,
+        "standingTime": 29.86666666666684,
+        "walkingFraction": 0.8600925925926778,
+        "standingFraction": 0.08296296296296345,
+        "falls": 37,
+        "walkingFalls": 34,
+        "standingFalls": 3,
+        "allFallsPerWalkingMinute": 7.1697706965220585,
+        "fallsPerWalkingMinute": 6.588437937344594,
+        "nonFallWalkingForwardDistance": 27.356222116065485,
+        "nonFallWalkingForwardSpeed": 0.07598950587795968,
+        "poseQualifiedForwardDistance": 19.70100039666729,
+        "poseQualifiedForwardSpeed": 0.05472500110185358,
+        "poseQualifiedWalkingBouts": 99,
+        "stableForwardDistance": 27.356222116065485,
+        "stableForwardSpeed": 0.07598950587795968,
+        "uprightFraction": 0.8929861111112225,
+        "meanUprightFraction": 0.8929861111112225,
+        "completedNonFallWalkingBouts": 108,
+        "fallBoutForwardDistance": 22.656896538957163
+      }
+    },
+    {
+      "arm": "v0.4-balanced-learning",
+      "label": "v0.4 · supplied posture reflex · learning",
+      "seed": "pooled",
+      "phase": "confirmation",
+      "metrics": {
+        "runs": 4,
+        "duration": 360,
+        "walkingTime": 341.60833333338945,
+        "standingTime": 4.799999999999988,
+        "walkingFraction": 0.948912037037193,
+        "standingFraction": 0.013333333333333301,
+        "falls": 24,
+        "walkingFalls": 24,
+        "standingFalls": 0,
+        "allFallsPerWalkingMinute": 4.215353840898973,
+        "fallsPerWalkingMinute": 4.215353840898973,
+        "nonFallWalkingForwardDistance": 19.330092353777896,
+        "nonFallWalkingForwardSpeed": 0.05369470098271638,
+        "poseQualifiedForwardDistance": 13.83855942893341,
+        "poseQualifiedForwardSpeed": 0.03844044285814836,
+        "poseQualifiedWalkingBouts": 104,
+        "stableForwardDistance": 19.330092353777896,
+        "stableForwardSpeed": 0.05369470098271638,
+        "uprightFraction": 0.8290277777778728,
+        "meanUprightFraction": 0.8290277777778728,
+        "completedNonFallWalkingBouts": 126,
+        "fallBoutForwardDistance": 17.648916626466782
+      }
+    },
+    {
+      "arm": "v0.4-balanced-no-learning",
+      "label": "v0.4 · supplied posture reflex · updating + information value off",
+      "seed": "pooled",
+      "phase": "confirmation",
+      "metrics": {
+        "runs": 4,
+        "duration": 360,
+        "walkingTime": 143.65833333332776,
+        "standingTime": 211.34166666665723,
+        "walkingFraction": 0.39905092592591046,
+        "standingFraction": 0.587060185185159,
+        "falls": 6,
+        "walkingFalls": 3,
+        "standingFalls": 3,
+        "allFallsPerWalkingMinute": 2.5059458205233294,
+        "fallsPerWalkingMinute": 1.2529729102616647,
+        "nonFallWalkingForwardDistance": 6.992480689625154,
+        "nonFallWalkingForwardSpeed": 0.019423557471180984,
+        "poseQualifiedForwardDistance": 4.03649616881894,
+        "poseQualifiedForwardSpeed": 0.011212489357830388,
+        "poseQualifiedWalkingBouts": 55,
+        "stableForwardDistance": 6.992480689625154,
+        "stableForwardSpeed": 0.019423557471180984,
+        "uprightFraction": 0.9847916666668511,
+        "meanUprightFraction": 0.9847916666668511,
+        "completedNonFallWalkingBouts": 58,
+        "fallBoutForwardDistance": 1.6107418098356756
+      }
+    }
+  ],
+  "evidence": {
+    "primary": {
+      "passed": false,
+      "gates": {
+        "sufficientFallReduction": false,
+        "forwardProgressMaintained": false,
+        "meaningfulForwardProgress": true,
+        "sufficientWalkingExposure": true
+      },
+      "fallRateRatio": 0.5879342616834,
+      "forwardSpeedRatio": 0.7066067921135176,
+      "thresholds": {
+        "maximumFallRateRatio": 0.5,
+        "minimumForwardSpeedRatio": 0.8,
+        "minimumForwardSpeed": 0.03,
+        "minimumWalkingFraction": 0.5
+      },
+      "note": "All gates must pass. Raw total falls, standing fraction, upright exposure and progress during falling bouts remain reported; this small multi-seed check is not a statistical guarantee."
+    },
+    "scaffold": {
+      "passed": false,
+      "gates": {
+        "sufficientFallReduction": true,
+        "forwardProgressMaintained": false,
+        "meaningfulForwardProgress": false,
+        "sufficientWalkingExposure": false
+      },
+      "fallRateRatio": 0.34951547637903174,
+      "forwardSpeedRatio": 0.2556084191727147,
+      "thresholds": {
+        "maximumFallRateRatio": 0.5,
+        "minimumForwardSpeedRatio": 0.8,
+        "minimumForwardSpeed": 0.03,
+        "minimumWalkingFraction": 0.5
+      },
+      "note": "All gates must pass. Raw total falls, standing fraction, upright exposure and progress during falling bouts remain reported; this small multi-seed check is not a statistical guarantee."
+    },
+    "perSeed": [
+      {
+        "seed": 29,
+        "evidence": {
+          "passed": false,
+          "gates": {
+            "sufficientFallReduction": false,
+            "forwardProgressMaintained": false,
+            "meaningfulForwardProgress": true,
+            "sufficientWalkingExposure": true
+          },
+          "fallRateRatio": 0.5205511380444661,
+          "forwardSpeedRatio": 0.7539746384348764,
+          "thresholds": {
+            "maximumFallRateRatio": 0.5,
+            "minimumForwardSpeedRatio": 0.8,
+            "minimumForwardSpeed": 0.03,
+            "minimumWalkingFraction": 0.5
+          },
+          "note": "All gates must pass. Raw total falls, standing fraction, upright exposure and progress during falling bouts remain reported; this small multi-seed check is not a statistical guarantee."
+        }
+      },
+      {
+        "seed": 43,
+        "evidence": {
+          "passed": false,
+          "gates": {
+            "sufficientFallReduction": false,
+            "forwardProgressMaintained": false,
+            "meaningfulForwardProgress": true,
+            "sufficientWalkingExposure": true
+          },
+          "fallRateRatio": 0.5997400909681189,
+          "forwardSpeedRatio": 0.6350080047516881,
+          "thresholds": {
+            "maximumFallRateRatio": 0.5,
+            "minimumForwardSpeedRatio": 0.8,
+            "minimumForwardSpeed": 0.03,
+            "minimumWalkingFraction": 0.5
+          },
+          "note": "All gates must pass. Raw total falls, standing fraction, upright exposure and progress during falling bouts remain reported; this small multi-seed check is not a statistical guarantee."
+        }
+      },
+      {
+        "seed": 71,
+        "evidence": {
+          "passed": false,
+          "gates": {
+            "sufficientFallReduction": false,
+            "forwardProgressMaintained": true,
+            "meaningfulForwardProgress": true,
+            "sufficientWalkingExposure": true
+          },
+          "fallRateRatio": 1.1082352941175344,
+          "forwardSpeedRatio": 0.9744194291216951,
+          "thresholds": {
+            "maximumFallRateRatio": 0.5,
+            "minimumForwardSpeedRatio": 0.8,
+            "minimumForwardSpeed": 0.03,
+            "minimumWalkingFraction": 0.5
+          },
+          "note": "All gates must pass. Raw total falls, standing fraction, upright exposure and progress during falling bouts remain reported; this small multi-seed check is not a statistical guarantee."
+        }
+      },
+      {
+        "seed": 101,
+        "evidence": {
+          "passed": false,
+          "gates": {
+            "sufficientFallReduction": true,
+            "forwardProgressMaintained": false,
+            "meaningfulForwardProgress": true,
+            "sufficientWalkingExposure": true
+          },
+          "fallRateRatio": 0.1299901022764684,
+          "forwardSpeedRatio": 0.4933629185489442,
+          "thresholds": {
+            "maximumFallRateRatio": 0.5,
+            "minimumForwardSpeedRatio": 0.8,
+            "minimumForwardSpeed": 0.03,
+            "minimumWalkingFraction": 0.5
+          },
+          "note": "All gates must pass. Raw total falls, standing fraction, upright exposure and progress during falling bouts remain reported; this small multi-seed check is not a statistical guarantee."
+        }
+      }
+    ],
+    "confirmationPassed": false,
+    "developmentOnly": false,
+    "interpretation": "The balanced-without-learning arm estimates the contribution of the supplied fast posture controller. Any extra benefit of movement learning must be judged separately; fewer falls alone do not prove learned balance. Short or development-seed runs are not confirmation even if their numerical gates pass.",
+    "reportedChecks": {
+      "passed": false,
+      "gates": {
+        "sufficientFallReduction": false,
+        "forwardProgressMaintained": false,
+        "meaningfulForwardProgress": true,
+        "sufficientWalkingExposure": true
+      },
+      "fallRateRatio": 0.5879342616834,
+      "forwardSpeedRatio": 0.7066067921135176,
+      "thresholds": {
+        "maximumFallRateRatio": 0.5,
+        "minimumForwardSpeedRatio": 0.8,
+        "minimumForwardSpeed": 0.03,
+        "minimumWalkingFraction": 0.5
+      },
+      "currentSpeed": 0.05369470098271638,
+      "currentWalkingFraction": 0.948912037037193
+    }
+  },
+  "provenance": {
+    "sourceHashes": {
+      "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+      "src/legged-physics.js": "85a5ee1e594a7cb89c29445f96155a67abf4c6cb6437176b3ced74c3ed7f81bf",
+      "src/baseline-v03/legged-session.js": "8e06afa0461373e6b8310fe1f48b88476c27d88d9649f09652b5d80eac569304",
+      "src/baseline-v03/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+      "src/legged-session.js": "088f80cd4aacdbe4d031149f47760dd0fd079da1845ce4cb8eb187b5d04c5fdc",
+      "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+      "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04"
+    },
+    "endSourceHashes": {
+      "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+      "src/legged-physics.js": "85a5ee1e594a7cb89c29445f96155a67abf4c6cb6437176b3ced74c3ed7f81bf",
+      "src/baseline-v03/legged-session.js": "8e06afa0461373e6b8310fe1f48b88476c27d88d9649f09652b5d80eac569304",
+      "src/baseline-v03/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+      "src/legged-session.js": "088f80cd4aacdbe4d031149f47760dd0fd079da1845ce4cb8eb187b5d04c5fdc",
+      "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+      "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04"
+    },
+    "sourceStable": true,
+    "generatedAt": "2026-12-07T15:55:05.556Z"
+  },
+  "interpretation": {
+    "suppliedPosturalReflex": true,
+    "learnedBalanceEstablished": false,
+    "note": "The balanced-learning arm did not meet all four predeclared numerical criteria. These measurements do not establish the specified improvement in walking reliability.",
+    "originalTradeoff": {
+      "allOriginFallRateRatio": 0.5879342616834,
+      "nonFallForwardSpeedRatio": 0.7066067921135176,
+      "poseQualifiedForwardSpeedRatio": 0.7024292751790616,
+      "uprightPercentagePointChange": -6.395833333334966
+    },
+    "originalDiagnosis": {
+      "seed": 101,
+      "priorUprightFraction": 0.913055555555683,
+      "balancedUprightFraction": 0.5498148148147908,
+      "balancedFalls": 1,
+      "sampledLateWindowStart": 67.5,
+      "sampledLateWindowEnd": 89.5,
+      "sampledLateXChange": 0.011822700500488281,
+      "lateBoutMinimumMaxTilt": 1.1253653708136235,
+      "lateBoutMaximumMaxTilt": 1.1530864351296606,
+      "finalSampledPosition": {
+        "x": 2.086764097213745,
+        "y": 0.5669288635253906,
+        "z": -0.015455865301191807
+      },
+      "inference": "Persistent tilted blockage is consistent with the trajectory. Contact with the lane object is a plausible cause, but object pose/contact was not recorded in these original frames, so causal attribution is an inference."
+    }
+  },
+  "metricDefinitions": {
+    "primaryFallRate": "All-origin falls, including standing-origin falls, divided by walking exposure in minutes.",
+    "forwardProgress": "Signed forward displacement from completed full-horizon non-fall walking bouts divided by total simulated time.",
+    "poseQualifiedForwardProgress": "Signed displacement from completed non-fall walking bouts with maxTilt<0.65 rad and minHeight>0.45 m, divided by total simulated time.",
+    "upright": "Time weighted fraction satisfying independently measured body pose thresholds.",
+    "standing": "Stand/settle exposure divided by total simulated time."
+  },
+  "causalDevelopmentProbe": {
+    "protocol": {
+      "seed": 17,
+      "duration": 30,
+      "rhythmIndices": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        16,
+        19,
+        22,
+        25,
+        28
+      ],
+      "switchInterval": 3,
+      "learning": false,
+      "balanceSettings": {},
+      "developmentOnly": true,
+      "truth": {
+        "strength": 1,
+        "friction": 1,
+        "payloadMass": 0,
+        "objectMass": 2
+      },
+      "description": "Identical predeclared broad rhythm sequence, no movement learning, same v0.4 implementation; only fast balance feedback is toggled. Development seed17 is excluded from the four-seed confirmation."
+    },
+    "rows": [
+      {
+        "arm": "v0.4-forced-feedback-off",
+        "label": "Same forced rhythms · posture feedback off",
+        "seed": 17,
+        "phase": "development-only causal probe",
+        "metrics": {
+          "runs": 1,
+          "duration": 30,
+          "walkingTime": 27.99999999999905,
+          "standingTime": 0,
+          "walkingFraction": 0.9333333333333017,
+          "standingFraction": 0,
+          "falls": 3,
+          "walkingFalls": 3,
+          "standingFalls": 0,
+          "allFallsPerWalkingMinute": 6.428571428571646,
+          "fallsPerWalkingMinute": 6.428571428571646,
+          "nonFallWalkingForwardDistance": 2.814528362482246,
+          "nonFallWalkingForwardSpeed": 0.09381761208274154,
+          "poseQualifiedForwardDistance": 0.8253814493032172,
+          "poseQualifiedForwardSpeed": 0.02751271497677391,
+          "poseQualifiedWalkingBouts": 7,
+          "stableForwardDistance": 2.814528362482246,
+          "stableForwardSpeed": 0.09381761208274154,
+          "uprightFraction": 0.8952777777777483,
+          "meanUprightFraction": 0.8952777777777483,
+          "completedNonFallWalkingBouts": 9,
+          "fallBoutForwardDistance": 0.7030231665466474
+        }
+      },
+      {
+        "arm": "v0.4-forced-feedback-on",
+        "label": "Same forced rhythms · posture feedback on",
+        "seed": 17,
+        "phase": "development-only causal probe",
+        "metrics": {
+          "runs": 1,
+          "duration": 30,
+          "walkingTime": 28.499999999999023,
+          "standingTime": 0,
+          "walkingFraction": 0.9499999999999674,
+          "standingFraction": 0,
+          "falls": 2,
+          "walkingFalls": 2,
+          "standingFalls": 0,
+          "allFallsPerWalkingMinute": 4.210526315789618,
+          "fallsPerWalkingMinute": 4.210526315789618,
+          "nonFallWalkingForwardDistance": 1.7127694590764633,
+          "nonFallWalkingForwardSpeed": 0.057092315302548775,
+          "poseQualifiedForwardDistance": 0.48357662113174865,
+          "poseQualifiedForwardSpeed": 0.01611922070439162,
+          "poseQualifiedWalkingBouts": 8,
+          "stableForwardDistance": 1.7127694590764633,
+          "stableForwardSpeed": 0.057092315302548775,
+          "uprightFraction": 0.9394444444444124,
+          "meanUprightFraction": 0.9394444444444124,
+          "completedNonFallWalkingBouts": 9,
+          "fallBoutForwardDistance": 0.7629589513023427
+        }
+      }
+    ],
+    "provenance": {
+      "sourceHashes": {
+        "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+        "src/legged-physics.js": "85a5ee1e594a7cb89c29445f96155a67abf4c6cb6437176b3ced74c3ed7f81bf",
+        "src/baseline-v03/legged-session.js": "8e06afa0461373e6b8310fe1f48b88476c27d88d9649f09652b5d80eac569304",
+        "src/baseline-v03/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/legged-session.js": "088f80cd4aacdbe4d031149f47760dd0fd079da1845ce4cb8eb187b5d04c5fdc",
+        "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04"
+      },
+      "endSourceHashes": {
+        "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+        "src/legged-physics.js": "85a5ee1e594a7cb89c29445f96155a67abf4c6cb6437176b3ced74c3ed7f81bf",
+        "src/baseline-v03/legged-session.js": "8e06afa0461373e6b8310fe1f48b88476c27d88d9649f09652b5d80eac569304",
+        "src/baseline-v03/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/legged-session.js": "088f80cd4aacdbe4d031149f47760dd0fd079da1845ce4cb8eb187b5d04c5fdc",
+        "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04"
+      },
+      "sourceStable": true,
+      "generatedAt": "2026-12-07T15:52:10.300Z"
+    }
+  },
+  "openLaneProbe": {
+    "protocol": {
+      "version": 4,
+      "exploratory": true,
+      "confirmation": false,
+      "seeds": [
+        113,
+        127
+      ],
+      "duration": 60,
+      "truth": {
+        "strength": 1,
+        "friction": 1,
+        "payloadMass": 0,
+        "objectMass": 2
+      },
+      "objectInLane": false,
+      "objectPlacement": {
+        "x": 2.8,
+        "y": 0.305,
+        "z": 4
+      },
+      "placementPersistsAcrossResets": true,
+      "description": "Exploratory matched open-lane assay declared after an on-route object jam was found. Seeds [113, 127], 60 s per old/new arm, frozen controllers and unchanged HH/physics. Both use the same WalkingWorld apparatus, keeping the movable object off route on every reset. This does not replace or pass the original obstructed-world confirmation."
+    },
+    "rows": [
+      {
+        "arm": "v0.3-unbalanced-open-lane",
+        "label": "Open lane · v0.3 without posture reflex",
+        "seed": "pooled",
+        "phase": "exploratory-open-lane",
+        "metrics": {
+          "runs": 2,
+          "duration": 120,
+          "walkingTime": 102.06666666666216,
+          "standingTime": 8.93333333333344,
+          "walkingFraction": 0.850555555555518,
+          "standingFraction": 0.07444444444444534,
+          "falls": 16,
+          "walkingFalls": 13,
+          "standingFalls": 3,
+          "allFallsPerWalkingMinute": 9.40561724363203,
+          "fallsPerWalkingMinute": 7.642064010451024,
+          "nonFallWalkingForwardDistance": 12.125251998649652,
+          "nonFallWalkingForwardSpeed": 0.10104376665541377,
+          "poseQualifiedForwardDistance": 7.9690193839549295,
+          "poseQualifiedForwardSpeed": 0.06640849486629108,
+          "poseQualifiedWalkingBouts": 29,
+          "stableForwardDistance": 12.125251998649652,
+          "stableForwardSpeed": 0.10104376665541377,
+          "uprightFraction": 0.8615972222221839,
+          "meanUprightFraction": 0.8615972222221839,
+          "completedNonFallWalkingBouts": 34,
+          "fallBoutForwardDistance": 8.63483711070769
+        }
+      },
+      {
+        "arm": "v0.4-balanced-open-lane",
+        "label": "Open lane · v0.4 supplied posture reflex",
+        "seed": "pooled",
+        "phase": "exploratory-open-lane",
+        "metrics": {
+          "runs": 2,
+          "duration": 120,
+          "walkingTime": 110.07499999999504,
+          "standingTime": 3.4249999999999927,
+          "walkingFraction": 0.9172916666666253,
+          "standingFraction": 0.028541666666666608,
+          "falls": 11,
+          "walkingFalls": 9,
+          "standingFalls": 2,
+          "allFallsPerWalkingMinute": 5.9959118782650895,
+          "fallsPerWalkingMinute": 4.905746082216892,
+          "nonFallWalkingForwardDistance": 11.014117475240571,
+          "nonFallWalkingForwardSpeed": 0.09178431229367143,
+          "poseQualifiedForwardDistance": 4.146159505244304,
+          "poseQualifiedForwardSpeed": 0.0345513292103692,
+          "poseQualifiedWalkingBouts": 35,
+          "stableForwardDistance": 11.014117475240571,
+          "stableForwardSpeed": 0.09178431229367143,
+          "uprightFraction": 0.9168749999999586,
+          "meanUprightFraction": 0.9168749999999586,
+          "completedNonFallWalkingBouts": 42,
+          "fallBoutForwardDistance": 3.932953284484886
+        }
+      }
+    ],
+    "provenance": {
+      "sourceHashes": {
+        "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+        "src/legged-physics.js": "85a5ee1e594a7cb89c29445f96155a67abf4c6cb6437176b3ced74c3ed7f81bf",
+        "src/baseline-v03/legged-session.js": "8e06afa0461373e6b8310fe1f48b88476c27d88d9649f09652b5d80eac569304",
+        "src/baseline-v03/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/legged-session.js": "088f80cd4aacdbe4d031149f47760dd0fd079da1845ce4cb8eb187b5d04c5fdc",
+        "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+        "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f"
+      },
+      "endSourceHashes": {
+        "src/brain.js": "ed11c0c1bd5020f3b8e3268ae3b420478d089b0caf8528329bdaf51377a1642c",
+        "src/legged-physics.js": "85a5ee1e594a7cb89c29445f96155a67abf4c6cb6437176b3ced74c3ed7f81bf",
+        "src/baseline-v03/legged-session.js": "8e06afa0461373e6b8310fe1f48b88476c27d88d9649f09652b5d80eac569304",
+        "src/baseline-v03/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/legged-session.js": "088f80cd4aacdbe4d031149f47760dd0fd079da1845ce4cb8eb187b5d04c5fdc",
+        "src/movement-model.js": "096131061a3ccd344775f18b51b7dd752dce8f7aa3d5ec6543d08b43499fbb6d",
+        "src/balance-controller.js": "c74ea20cdcff289ed7e9c3568cd938c916c88bfa4a8ac4a15ed2abab87ee0b04",
+        "src/walking-world.js": "0f92f7b93950c6f3a9577d2bbf056e3efd3d877ff201bba18d66782ef10c402f"
+      },
+      "sourceStable": true,
+      "generatedAt": "2026-12-07T16:00:49.754Z"
+    },
+    "evidence": {
+      "exploratory": true,
+      "replacesConfirmation": false,
+      "allOriginFallRateRatio": 0.6374820198349616,
+      "nonFallForwardSpeedRatio": 0.9083619438562741
+    }
+  }
+}

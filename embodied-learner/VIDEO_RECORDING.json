@@ -1,0 +1,66 @@
+{
+  "title": "From neurons to movement",
+  "source_version": "0.7.0",
+  "source_commit": "35ce15e6a327815b85db22b88e1d8697722fa11c",
+  "source_unchanged_during_capture": true,
+  "seed": 17,
+  "simulation_seconds": 140.000000000037,
+  "simulation_timestep_seconds": 0.008333333333333333,
+  "pose_capture_hz": 30,
+  "captured_pose_frames": 4201,
+  "output_resolution": [
+    1280,
+    720
+  ],
+  "output_fps": 30,
+  "playback_speed": 4,
+  "output_seconds": 35,
+  "motion_provenance": "Unforced, unmodified default v0.7 LocomotionSession with resource task and spiking CNS enabled. Torso and eight rigid-link positions/quaternions and measured feet are replayed directly from Rapier; no fabricated gait, root force, pose interpolation or controller retuning.",
+  "rendering": "Offline orthographic three-quarter projection of actual recorded poses. Decorative shell, muscle cables, lights and contact shadows are render-only. Exact spike timestamps produce the inset; it is not a voltage-waveform reconstruction.",
+  "spikes": {
+    "motor_total": 40451,
+    "cns_total": 770756,
+    "visible_raster": "Eight central state-coding HH neurons (indices 52–59) and eight motor agonists (indices 0, 2, …, 14); previous two simulated seconds."
+  },
+  "falls": 0,
+  "resets": 0,
+  "qualified_upright_fraction": 1,
+  "resource_first_feeding_seconds": 127.60000000004761,
+  "resource_satisfied_seconds": 129.54166666671318,
+  "final_reserve": 1,
+  "supplied_numerical_scaffold": [
+    "Anatomy and HH-to-muscle transduction",
+    "Contact-support force allocation and inverse leg kinematics",
+    "Contact-safe stepping coordination",
+    "Numerical HH population readouts and sensory encoders",
+    "Explicit Bayesian movement learning and expected-free-energy policy evaluation",
+    "Abstract resource/reserve affordance"
+  ],
+  "scope": "This is a hybrid research model. The clip does not claim that the entire planner is implemented by spiking neurons or that gait was learned from scratch.",
+  "audio": false,
+  "capture_validation": "All 42,010 rigid-body poses, frame timing, neuron arrays and spike counts checked; maximum quaternion squared-norm error 2.31e-7. Source stable throughout.",
+  "media": {
+    "hh-active-inference-animal.mp4": {
+      "bytes": 7778995,
+      "sha256": "304b78876ad1a7abcdd40adc4032682b6b502afe5e853725ccd5cdaa800825b9"
+    },
+    "hh-active-inference-animal-poster.jpg": {
+      "bytes": 203589,
+      "sha256": "0eb03dc7ed4a6a7546787951e3c936dba2cf2fa4dfdf92b8cdeadba87ec35283"
+    },
+    "hh-active-inference-animal-poster.png": {
+      "bytes": 217586,
+      "sha256": "b8b1f17d1c0a833f6553e4b2ebe7c88de400f5045107a02864782c17a4ffb4ae"
+    }
+  },
+  "verified_video": {
+    "codec": "H.264",
+    "profile": "High",
+    "pixel_format": "yuv420p",
+    "fps": 30,
+    "frames": 1050,
+    "seconds": 35,
+    "audio": false,
+    "full_decode_errors": 0
+  }
+}

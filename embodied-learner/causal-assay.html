@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f6f8" />
+    <meta name="description" content="A small biophysical agent learns about its body and the objects it encounters. Inspect its motor neurons, beliefs and experimental choices in a 3D physics world." />
+    <title>The embodied learner · Alexander Shaw Consulting</title>
+    <script type="module" crossorigin src="./assets/causal-CzBQR_tb.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/renderer-DbSwt7NV.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
+    <link rel="modulepreload" crossorigin href="./assets/brain-CIsvek9U.js">
+    <link rel="modulepreload" crossorigin href="./assets/rapier-CKC5f6tm.js">
+    <link rel="modulepreload" crossorigin href="./assets/physics-ms9J3F2m.js">
+    <link rel="stylesheet" crossorigin href="./assets/renderer-vK8vT0TD.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Return to Alexander Shaw Consulting">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 5v22M5 16h22M8.2 8.2l15.6 15.6M8.2 23.8 23.8 8.2" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="6" fill="currentColor"/><circle cx="16" cy="5" r="2" fill="currentColor"/><circle cx="5" cy="16" r="2" fill="currentColor"/><circle cx="27" cy="16" r="2" fill="currentColor"/><circle cx="16" cy="27" r="2" fill="currentColor"/></svg>
+        <span>Alexander Shaw <span class="brand-light">experiments</span></span>
+      </a>
+      <div class="header-caption">Biophysics · inference · physical interaction</div>
+      <a class="text-link" href="./index.html">Articulated animal</a>
+    </header>
+
+    <main>
+      <div class="page-heading">
+        <div><p class="eyebrow">An embodied nervous system</p><h1>The embodied learner</h1><p class="standfirst">Is the object hard to move, or has my body changed?</p></div>
+        <div class="version"><span class="version-symbol" aria-hidden="true">⌁</span> Research prototype <span>v0.1</span></div>
+      </div>
+
+      <div id="notice" class="notice" role="status" aria-live="polite">Preparing the physics world and motor circuit…</div>
+
+      <section class="control-bar" aria-label="Simulation controls">
+        <div class="control-group">
+          <button id="play" class="button primary" type="button"><span class="play-icon" aria-hidden="true">▶</span> Start</button>
+          <button id="step" class="button" type="button">Step</button>
+          <label class="speed-control" for="speed">Speed <select id="speed"><option value="1">1×</option><option value="4">4×</option><option value="12">12×</option></select></label>
+          <button id="restart" class="button quiet" type="button">Restart</button>
+        </div>
+        <div class="control-group file-controls">
+          <button id="export" class="button quiet" type="button">Export run</button>
+          <button id="save" class="button quiet" type="button">Save memory</button>
+          <button id="load-memory" class="button quiet" type="button">Load memory</button>
+          <input id="memory-file" type="file" accept="application/json,.json" hidden />
+        </div>
+      </section>
+
+      <section class="experiment-strip" aria-label="Experimental interventions">
+        <div class="strip-label"><span class="small-label">Change the experiment</span><span class="muted">The agent receives sensory evidence only.</span></div>
+        <div class="scenario-buttons" role="group" aria-label="Choose an intervention">
+          <button class="scenario selected" data-scenario="normal" type="button">Baseline</button>
+          <button class="scenario" data-scenario="weak" type="button">Weaken motors</button>
+          <button class="scenario" data-scenario="heavy" type="button">Increase object load</button>
+          <button id="new-object" class="scenario" type="button">Try a new object</button>
+        </div>
+      </section>
+
+      <div class="dashboard">
+        <section class="panel arena-panel" aria-labelledby="arena-title">
+          <div class="panel-heading"><div><p class="eyebrow">Observe</p><h2 id="arena-title">Body &amp; world</h2></div><div class="action-indicator"><span class="small-label">Current action</span><strong id="action-label">Waiting</strong></div></div>
+          <div class="viewport">
+            <canvas id="world" aria-label="Interactive 3D view of the agent, an object and its resource target"></canvas>
+            <div class="arena-topline"><span id="phase" class="phase-tag">Ready to explore</span><span class="clock"><span id="time">0.0</span> s</span></div>
+            <div class="arena-bottomline"><span class="camera-hint">Drag to orbit · scroll to zoom</span><span id="goal-status" class="goal-label">Resource ahead</span></div>
+            <noscript><p class="canvas-fallback">Enable JavaScript to run this experiment.</p></noscript>
+          </div>
+          <div class="arena-footer"><div class="legend"><span><i class="legend-swatch agent"></i>Agent</span><span><i class="legend-swatch object"></i>Object</span><span><i class="legend-swatch target"></i>Resource</span></div><span id="truth-readout" class="muted" hidden></span><span class="muted">Supplied movement primitives.</span></div>
+          <div class="metrics"><div><span class="small-label">Resources reached</span><strong id="resources">0</strong></div><div><span class="small-label">Learning trials</span><strong id="trials">0</strong></div><div><span class="small-label">Prediction error</span><strong id="prediction-error">—</strong></div></div>
+        </section>
+
+        <aside class="panel beliefs-panel" aria-labelledby="beliefs-title">
+          <div class="panel-heading"><div><p class="eyebrow">Infer</p><h2 id="beliefs-title">What it believes</h2></div><span class="live-caption">From observations</span></div>
+          <p class="panel-intro">The same failed push can have different causes. A movement without contact helps separate them.</p>
+          <div class="belief-block"><div class="belief-heading"><h3>Body strength</h3><strong id="strength-estimate">—</strong></div><div id="strength-belief" class="belief-chart" role="img" aria-label="Posterior distribution over body strength"><span class="empty-chart">Awaiting observations</span></div><div class="axis-labels"><span>Weaker</span><span>Stronger</span></div></div>
+          <div class="belief-block load-belief"><div class="belief-heading"><h3>Object resistance</h3><strong id="load-estimate">—</strong></div><div id="load-belief" class="belief-chart" role="img" aria-label="Posterior distribution over resistance of the current object"><span class="empty-chart">Awaiting observations</span></div><div class="axis-labels"><span>Easier to move</span><span>Harder to move</span></div></div>
+          <div class="interpretation"><span class="small-label">Current explanation</span><p id="interpretation">Its body and this object are still uncertain.</p><span id="uncertainty" class="uncertainty">Uncertainty will update as evidence arrives.</span></div>
+          <div class="inference-controls"><label class="check-label"><input id="learning" type="checkbox" checked /><span>Update beliefs from experience</span></label><label class="check-label"><input id="epistemic" type="checkbox" checked /><span>Value informative actions</span></label></div>
+          <details class="truth-panel" id="truth-panel"><summary>Experimenter settings</summary><p class="muted">These settings change the physical world. Their values are hidden from the learner.</p><label class="slider-label" for="strength"><span>Motor strength</span><output id="strength-value" for="strength">1.00×</output></label><input id="strength" type="range" min="0.35" max="1.15" step="0.05" value="1" /><label class="slider-label" for="load"><span>Object load</span><output id="load-value" for="load">1.50</output></label><input id="load" type="range" min="0.3" max="5" step="0.1" value="1.5" /><label class="check-label"><input id="show-truth" type="checkbox" /><span>Reveal physical values in the view</span></label></details>
+        </aside>
+      </div>
+
+      <div class="telemetry-grid">
+        <section class="panel neural-panel" aria-labelledby="neural-title"><div class="panel-heading"><div><p class="eyebrow">Motor circuit</p><h2 id="neural-title">From spikes to movement</h2></div><span class="unit">mV</span></div><canvas id="voltage" class="trace-canvas" aria-label="Recorded Hodgkin–Huxley motor neuron membrane voltage over time"></canvas><div class="trace-axis"><span>Recent membrane voltage</span><span>Time</span></div><div class="mini-metrics"><div><span class="small-label">Motor spikes</span><strong id="spike-count">0</strong></div><div><span class="small-label">Muscle activation</span><strong id="motor-activation">—</strong></div></div><p class="card-footnote">Sodium, potassium and leak currents generate the spikes that drive the body.</p></section>
+        <section class="panel policy-panel" aria-labelledby="policy-title"><div class="panel-heading"><div><p class="eyebrow">Plan</p><h2 id="policy-title">Which action is worth trying?</h2></div></div><p class="panel-intro">Predicted task cost is balanced against the information a movement could reveal.</p><div class="table-wrap"><table><thead><tr><th scope="col">Action</th><th scope="col">Cost</th><th scope="col">Info.</th><th scope="col"><abbr title="Expected free energy">G</abbr></th></tr></thead><tbody id="policies"><tr><td colspan="4" class="table-empty">Waiting for a decision</td></tr></tbody></table></div><p class="card-footnote">Lower G is preferred. Information is measured in nats under the reduced observation model.</p></section>
+        <section class="panel log-panel" aria-labelledby="log-title"><div class="panel-heading"><div><p class="eyebrow">Record</p><h2 id="log-title">An unfolding experiment</h2></div></div><ol id="events" class="event-log" aria-live="polite"><li class="empty-event">Decisions and observations will appear here.</li></ol></section>
+      </div>
+
+      <section class="panel comparison-panel" aria-labelledby="compare-title"><div class="comparison-heading"><div><p class="eyebrow">Test the mechanism</p><h2 id="compare-title">Does learning change the outcome?</h2><p>Compare matched runs with adaptation or information-seeking switched off.</p></div><button id="compare" class="button" type="button">Run comparison</button></div><div id="compare-results" class="compare-results" role="status" aria-live="polite"></div></section>
+
+      <section class="model-guide" id="model-guide" aria-labelledby="guide-title"><div class="guide-heading"><p class="eyebrow">Inside the model</p><h2 id="guide-title">What is supplied, what is learned</h2><p>This is a deliberately small experiment in physical inference. Each level has a defined role.</p></div><div class="guide-grid"><article><h3>A body with real contact</h3><p>A simple wheeled body and movable object interact through 3D rigid-body physics. The body plan, initial motor scaffold and physics are supplied; the agent does not learn its anatomy or invent locomotion.</p></article><article><h3>A biophysical motor circuit</h3><p>Hodgkin–Huxley membrane equations produce motor spikes. Filtered spiking activity recruits the drive mechanism. Changing motor capacity alters the physical consequences of the same neural command.</p></article><article><h3>A model of physical response</h3><p>A Bayesian learner estimates motor gain and the current object's resistance from measured trial outcomes. Its reduced prediction is <span class="equation">response = gain × effort / (1 + load)</span>. For a trial without contact, load is zero.</p></article><article><h3>Actions that can teach</h3><p>An explicit numerical planner compares pushing, testing the body and taking a detour. It estimates information gain from possible observations. The planner and Bayesian updates are algorithms; this prototype does not claim that the full calculation emerges from HH spikes.</p></article></div><p class="model-note">This first version studies response learning and causal ambiguity with a stable mobile body. Learning legged gaits, richer object models and longer-term behavioural structure are subsequent steps.</p></section>
+    </main>
+
+    <footer class="site-footer"><span>Alexander D. Shaw · Independent scientific consulting</span><a href="./BUILD_PLAN.md">Components, equations and build plan</a></footer>
+  </body>
+</html>

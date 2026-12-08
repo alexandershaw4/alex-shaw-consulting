@@ -4,3 +4,6 @@
 /* The live animal connects the neuroscience and embodied-control examples. */
 .featured-animal{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;margin:28px 0}.demo-image{display:block;background:#102b33;line-height:0}.demo-image img{display:block;width:100%;height:auto}.featured-animal .text{padding:30px}.featured-animal .button{display:inline-block}.featured-animal h3{font-size:28px}.featured-animal .note{margin-bottom:22px}
 @media(max-width:850px){.featured-animal{grid-template-columns:1fr}.featured-animal .text{padding:24px}}
+
+/* Links accompanying the current embodied-neuroscience demonstration. */
+.demo-sub-links{margin:17px 0 14px;font-size:15px}.previous-demo{font-size:14px;line-height:1.7;color:var(--muted);padding-top:15px;margin:0;border-top:1px solid var(--line)}.previous-demo strong{font-weight:600}.featured-animal .demo-image img{aspect-ratio:16/9;object-fit:cover}.hero video[poster$="embodied-learner-walking.jpg"]{aspect-ratio:16/9}
