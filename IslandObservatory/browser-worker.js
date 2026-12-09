@@ -11,6 +11,23 @@ let releaseLock;
 const finiteInteger = (n, min = 0, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(n) && n >= min && n <= max;
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 
+// Lifetime identities are independent of the model's seeded random streams.
+// randomUUID is restricted to secure contexts, while getRandomValues also
+// works on plain HTTP. Keep startup, reset and import available in both.
+function newRunId() {
+  const crypto = globalThis.crypto;
+  if (typeof crypto?.randomUUID === 'function') return crypto.randomUUID();
+  if (typeof crypto?.getRandomValues === 'function') {
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
+    return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+  }
+  // This is a local record identifier, never an authentication credential.
+  return `island-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+}
+
 function validateValues(value, depth = 0, budget = {remaining: 2000000}) {
   assert(depth < 70 && --budget.remaining >= 0, 'Checkpoint is too large or deeply nested.');
   if (typeof value === 'number') assert(Number.isFinite(value), 'Checkpoint contains a non-finite number.');
@@ -156,7 +173,7 @@ async function initialise() {
     await store.update(run);
   } else {
     simulation = validateConfig({layout_version:'play',seed:14,horizon:3});
-    run = {run_id:crypto.randomUUID(), model_version:MODEL_VERSION, config:simulation.config,
+    run = {run_id:newRunId(), model_version:MODEL_VERSION, config:simulation.config,
       checkpoint:simulation.initial(), interval:1.5, paused:false, updated_at:null};
     await store.replace(run);
   }
@@ -204,7 +221,7 @@ async function handle(command, payload = {}) {
     }
     case 'new': {
       const candidate = validateConfig(payload.config ?? {});
-      const next = {run_id:crypto.randomUUID(), model_version:MODEL_VERSION, config:candidate.config,
+      const next = {run_id:newRunId(), model_version:MODEL_VERSION, config:candidate.config,
         checkpoint:candidate.initial(), interval:run.interval, paused:false, updated_at:null};
       validateCheckpoint(next.checkpoint,candidate);
       await store.replace(next);
@@ -215,7 +232,7 @@ async function handle(command, payload = {}) {
       exported_at:new Date().toISOString(), config:copy(run.config),checkpoint:copy(run.checkpoint),events:await store.all()};
     case 'importCheckpoint': {
       const candidate = validateExport(payload.data);
-      const next = {run_id:crypto.randomUUID(),model_version:MODEL_VERSION,config:candidate.config,
+      const next = {run_id:newRunId(),model_version:MODEL_VERSION,config:candidate.config,
         checkpoint:copy(payload.data.checkpoint),interval:run.interval,paused:true,
         updated_at:payload.data.events.at(-1)?.time ?? null};
       await store.replace(next,payload.data.events);
