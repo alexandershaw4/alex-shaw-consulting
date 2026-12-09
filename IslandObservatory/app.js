@@ -1,7 +1,7 @@
 import { IslandScene } from "./scene.js";
 import { renderCounterfactual, renderWalkthrough } from "./decision-view.js";
 import { executionLabel, renderInteractions, renderResidentCards } from "./pair-view.js";
-import { readJSON, request, ready, subscribe } from "./browser-client.js";
+import { readJSON, request, ready, subscribe } from "./browser-client.js?build=20261209.2";
 
 const element = (id) => document.getElementById(id);
 const status = {
@@ -486,6 +486,7 @@ function notice(message, error = false) {
 }
 
 function renderRuntime(health) {
+  element("build-label").textContent = `Build 20261209.2 · simulation ${health.build_id || "not started"}`;
   const paused = health.paused;
   showStatus(health.error ? "Needs attention" : paused ? "Paused" : "Island running", health.error ? "stale" : paused ? "" : "online");
   element("pause-simulation").textContent = paused ? "Run island" : "Pause island";

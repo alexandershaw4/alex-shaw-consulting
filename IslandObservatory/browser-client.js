@@ -1,5 +1,6 @@
 /** Promise-based main-thread adapter for the browser simulation worker. */
-const worker = new Worker(new URL('./browser-worker.js', import.meta.url), {type:'module'});
+const worker = new Worker(new URL('./browser-worker.js?build=20261209.2', import.meta.url),
+  {type:'module',name:'island-observatory-20261209.2'});
 const pending = new Map(), listeners = new Set();
 let sequence = 0, latestStatus = null, startupError = null, visibilityPaused = false;
 

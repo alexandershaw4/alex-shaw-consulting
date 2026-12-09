@@ -3,6 +3,9 @@ import { BrowserStore } from './browser-store.js';
 
 const FORMAT = 'island-observatory-browser';
 const FORMAT_VERSION = 1;
+// Release identity is independent of model/checkpoint compatibility. Keep this
+// literal in the shipped source so diagnostics identify the bytes that ran.
+export const BUILD_ID = '20261209.2';
 const copy = value => structuredClone(value);
 const store = new BrowserStore();
 let simulation, run, timer, initialised = false, fatal = null;
@@ -116,11 +119,11 @@ async function lockLifetime() {
 }
 
 async function status() {
-  if (!run) return {run_id:null, latest_tick:null, first_tick:0, paused:true, error:fatal};
+  if (!run) return {run_id:null, latest_tick:null, first_tick:0, paused:true, build_id:BUILD_ID, error:fatal};
   return {run_id:run.run_id, config:run.config, latest_tick:run.checkpoint.world.tick - 1 < 0 ? null : run.checkpoint.world.tick - 1,
     first_tick:(await store.firstTick()) ?? run.checkpoint.world.tick, interval:run.interval,
     updated_at:run.updated_at, paused:run.paused, storage:store.mode, storage_reason:store.reason,
-    history_limited:store.mode !== 'persistent', model_version:MODEL_VERSION, error:fatal};
+    history_limited:store.mode !== 'persistent', model_version:MODEL_VERSION, build_id:BUILD_ID, error:fatal};
 }
 async function broadcast() { postMessage({type:'status', status:await status()}); }
 function stopTimer() { clearTimeout(timer); timer = undefined; }
