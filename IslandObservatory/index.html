@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141a17">
+  <title>Island Observatory</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Watch two active inference tortoises learn an island, form memories and choose what to explore. An interactive simulation by Alex Shaw.">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span>Island Observatory</span>
+    </div>
+    <div class="header-actions">
+      <span id="server-status" class="status" role="status"><i></i>Preparing island</span>
+      <button class="outline-button" id="export-checkpoint" disabled>Export save ↓</button>
+      <label class="outline-button load-save">Load save <input type="file" id="import-checkpoint" accept=".json,application/json" disabled></label>
+      <button class="outline-button" id="export-log" disabled>Download log ↓</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-intro">
+      <div>
+        <h1>Life on the island</h1>
+        <p id="intro-copy">Follow Amber and Moss as they explore, learn and act on the same island.</p>
+      </div>
+      <div class="tick-display"><span>Observation</span><strong id="tick-label">—</strong></div>
+    </div>
+
+    <p class="island-introduction">Two residents, one changing world. Amber and Moss have to find water and food, learn which places they can rely on and discover what they can do together. Their choices follow what they expect to happen and what they could learn by trying.</p>
+
+    <section class="simulation-controls" aria-label="Lifetime controls">
+      <div class="run-buttons">
+        <button class="outline-button primary-control" id="pause-simulation" aria-pressed="false" disabled>Starting…</button>
+        <button class="outline-button" id="step-simulation" disabled>One decision →</button>
+        <label for="simulation-speed">Pace
+          <select id="simulation-speed" disabled>
+            <option value="3">Slow</option>
+            <option value="1.5" selected>Normal</option>
+            <option value="0.3">Fast</option>
+            <option value="0.05">Explore quickly</option>
+          </select>
+        </label>
+      </div>
+      <div class="lifetime-controls">
+        <span><strong id="lifetime-label">Shore workshop</strong><small id="save-status">Preparing local save…</small></span>
+        <button class="outline-button" id="new-lifetime" disabled>New lifetime</button>
+      </div>
+    </section>
+    <p class="local-explanation">This is your own Island. It saves on this device and pauses when you leave the tab. Export a save to keep a copy or continue on another device.</p>
+    <p class="runtime-notice" id="runtime-notice" role="status" hidden></p>
+
+    <details class="reading-guide">
+      <summary>What am I watching?</summary>
+      <div class="guide-grid">
+        <div><h2>A world to infer</h2><p>Weather affects whether resources are available. Each tortoise receives local observations, bodily signals and occasional weather cues. The observer’s view reveals the real conditions; the tortoises must infer them.</p></div>
+        <div><h2>Learning and remembering</h2><p>They learn resource reliability and the effects of object arrangements from their own outcomes. Memories of recent encounters influence what they expect on returning. In the workshop, they can also remember an unfinished experiment.</p></div>
+        <div><h2>Looking ahead</h2><p>Before each action, they imagine sequences of three moves. They balance keeping their reserves healthy with gaining information about the world and their learned models. Inspect “Why this move?” to see the calculation.</p><p class="equation">Expected free energy = preference cost − state information − parameter information</p></div>
+        <div><h2>Two independent residents</h2><p>Amber and Moss each have their own beliefs and memory. They can learn about their partner, signal readiness and offer to lift a cover together. Select either resident to inspect its decision, then compare what removing memory or information gain would change.</p></div>
+      </div>
+    </details>
+
+    <section id="pair-panel" class="pair-panel" aria-label="Residents" hidden>
+      <div id="resident-cards" class="resident-cards" role="group" aria-label="Select a resident to inspect"></div>
+      <div id="shared-events" class="shared-events" aria-label="Shared events at this tick" hidden></div>
+    </section>
+
+    <div class="observatory">
+      <section class="viewport-panel" aria-labelledby="viewport-title">
+        <div class="scene-wrap">
+          <div id="scene" class="scene"></div>
+          <div class="scene-overlay">
+            <div class="scene-heading">
+              <h2 id="viewport-title">The island</h2>
+              <span id="context-label">World state pending</span>
+            </div>
+            <div class="segmented" aria-label="Camera view" role="group">
+              <button type="button" id="observer-camera" aria-pressed="true">Island</button>
+              <button type="button" id="follow-camera" aria-pressed="false">Follow</button>
+              <button type="button" id="creature-camera" aria-pressed="false">Eye level</button>
+            </div>
+          </div>
+          <div id="scene-notice" class="scene-notice" role="status" hidden></div>
+          <div class="scene-caption" id="scene-caption">Drag to orbit · Scroll to zoom</div>
+          <div class="scene-location"><i></i><span id="location-label">Waiting for the tortoise</span></div>
+        </div>
+
+        <div class="replay" aria-label="Replay controls">
+          <div class="replay-heading"><h2>Timeline</h2><span id="replay-time">Waiting for a recorded observation</span></div>
+          <div class="replay-controls">
+            <button type="button" class="icon-button" id="previous-tick" aria-label="Previous observation" disabled>←</button>
+            <button type="button" class="icon-button" id="next-tick" aria-label="Next observation" disabled>→</button>
+            <label class="visually-hidden" for="replay-range">Observation tick</label>
+            <input type="range" id="replay-range" value="0" min="0" max="0" disabled>
+            <button type="button" id="live-button" class="live-button" aria-pressed="true"><i></i>Live</button>
+          </div>
+          <div class="timeline-labels"><span id="first-tick">—</span><span id="latest-tick">—</span></div>
+        </div>
+      </section>
+
+      <aside class="instrument-panel" aria-label="Agent telemetry">
+        <section class="instrument">
+          <div class="instrument-title"><h2>Body</h2><span>Reserves</span></div>
+          <div class="meter-row">
+            <div><label for="energy-meter">Energy</label><output id="energy-value">—</output></div>
+            <meter class="energy" id="energy-meter" value="0" min="0" max="1">Energy reserve</meter>
+          </div>
+          <div class="meter-row">
+            <div><label for="hydration-meter">Hydration</label><output id="hydration-value">—</output></div>
+            <meter class="hydration" id="hydration-meter" value="0" min="0" max="1">Hydration reserve</meter>
+          </div>
+          <div id="restlessness-readout" class="meter-row" hidden>
+            <div><label for="restlessness-meter">Restlessness</label><output id="restlessness-value">—</output></div>
+            <meter class="restlessness" id="restlessness-meter" value="0" min="0" max="1">Restlessness</meter>
+          </div>
+        </section>
+
+        <section class="instrument">
+          <div class="instrument-title"><h2>Beliefs</h2><span>Conditions</span></div>
+          <div class="belief-labels"><span>Wet <strong id="wet-value">—</strong></span><span><strong id="dry-value">—</strong> Dry</span></div>
+          <div class="belief-track" aria-hidden="true"><span id="wet-fill"></span></div>
+          <div class="sensory-readout"><span>Visible landmarks</span><strong id="visible-label">—</strong></div>
+          <div class="sensory-readout"><span>Weather cue</span><strong id="cue-label">—</strong></div>
+          <div class="sensory-readout" id="partner-readout" hidden><span>Other resident</span><strong id="partner-label">—</strong></div>
+          <div class="signal-readout" id="signal-readout" hidden>
+            <div class="sensory-readout"><span>Own readiness</span><strong id="self-ready-label">—</strong></div>
+            <div class="sensory-readout"><span>Partner readiness</span><strong id="partner-ready-label">—</strong></div>
+          </div>
+          <div class="signal-readout" id="offer-readout" hidden>
+            <div class="sensory-readout"><span>Own lift offer</span><strong id="self-offer-label">—</strong></div>
+            <div class="sensory-readout"><span>Received lift offer</span><strong id="partner-offer-label">—</strong></div>
+          </div>
+        </section>
+
+        <section class="instrument decision-instrument">
+          <div class="instrument-title"><h2>Decision</h2><span id="horizon-label">Policy rollout</span></div>
+          <p class="chosen-action" id="chosen-action">—</p>
+          <p class="execution-note" id="execution-note" hidden></p>
+          <div class="decision-stats">
+            <div><strong id="decision-confidence">—</strong><span>Action probability</span></div>
+            <div><strong id="hydration-forecast">—</strong><span>Hydration forecast</span></div>
+          </div>
+          <a class="decision-link" href="#why-title">Why this move? <span aria-hidden="true">↓</span></a>
+        </section>
+      </aside>
+    </div>
+
+    <div class="analysis-grid">
+      <section class="analysis-panel decision-panel" aria-labelledby="why-title">
+        <div class="instrument-title">
+          <h2 id="why-title" tabindex="-1">Why this move?</h2><span id="decision-tick">Decision trace</span>
+        </div>
+        <div id="decision-walkthrough">
+          <p class="panel-description">Waiting for a recorded decision.</p>
+        </div>
+        <div class="epistemic-panel">
+          <button id="compare-epistemic" type="button" class="outline-button compare-button" aria-expanded="false" aria-controls="epistemic-comparison" disabled>Compare without information gain <span aria-hidden="true">→</span></button>
+          <div id="epistemic-comparison" class="comparison" aria-live="polite" hidden></div>
+        </div>
+        <div id="partner-comparison-panel" class="epistemic-panel" hidden>
+          <button id="compare-partner" type="button" class="outline-button compare-button" aria-expanded="false" aria-controls="partner-comparison" disabled>Compare without learned partner model <span aria-hidden="true">→</span></button>
+          <div id="partner-comparison" class="comparison" aria-live="polite" hidden></div>
+        </div>
+        <div id="signal-comparison-panel" class="epistemic-panel" hidden>
+          <button id="compare-signal" type="button" class="outline-button compare-button" aria-expanded="false" aria-controls="signal-comparison" disabled>Compare without signalling <span aria-hidden="true">→</span></button>
+          <div id="signal-comparison" class="comparison" aria-live="polite" hidden></div>
+        </div>
+        <div id="offer-comparison-panel" class="epistemic-panel" hidden>
+          <button id="compare-offer" type="button" class="outline-button compare-button" aria-expanded="false" aria-controls="offer-comparison" disabled>Compare without the offer channel <span aria-hidden="true">→</span></button>
+          <div id="offer-comparison" class="comparison" aria-live="polite" hidden></div>
+        </div>
+        <div id="play-comparison-panel" class="epistemic-panel" hidden>
+          <div class="play-comparison-buttons">
+            <button id="compare-play-information" type="button" class="outline-button compare-button" aria-expanded="false" aria-controls="play-information-comparison" disabled>Compare without object information gain <span aria-hidden="true">→</span></button>
+            <button id="compare-play-settling" type="button" class="outline-button compare-button" aria-expanded="false" aria-controls="play-settling-comparison" disabled>Compare without the calming preference <span aria-hidden="true">→</span></button>
+            <button id="compare-play-projects" type="button" class="outline-button compare-button" aria-expanded="false" aria-controls="play-projects-comparison" disabled>Compare without the pending probe <span aria-hidden="true">→</span></button>
+          </div>
+          <div id="play-information-comparison" class="comparison" aria-live="polite" hidden></div>
+          <div id="play-settling-comparison" class="comparison" aria-live="polite" hidden></div>
+          <div id="play-projects-comparison" class="comparison" aria-live="polite" hidden></div>
+        </div>
+        <details class="model-panel">
+          <summary id="policies-title">Policy scores and probabilities</summary>
+          <p class="panel-description">Each row shows the most probable policy for that first action. The action probability sums across all policies that begin with it.</p>
+          <div class="table-scroll">
+            <table aria-labelledby="policies-title">
+              <thead>
+                <tr><th scope="col">First action</th><th scope="col" title="Total probability of policies beginning with this action">Probability</th><th scope="col" title="Expected free energy. Lower values favour a policy.">EFE</th><th scope="col">Preference cost</th><th scope="col">State information</th><th scope="col">Parameter information</th></tr>
+              </thead>
+              <tbody id="policy-rows"><tr><td colspan="6">Waiting for a decision</td></tr></tbody>
+            </table>
+          </div>
+          <p class="policy-sequence" id="policy-sequence" hidden></p>
+        </details>
+        <details id="model-panel" class="model-panel" hidden>
+          <summary>Learned resource model</summary>
+          <p class="panel-description">Mean availability in each condition, estimated across encounters.</p>
+          <table><thead><tr><th scope="col">Resource</th><th scope="col">Wet</th><th scope="col">Dry</th></tr></thead><tbody id="model-rows"></tbody></table>
+        </details>
+      </section>
+
+      <section class="analysis-panel memory-panel" aria-labelledby="memory-title">
+        <div id="workshop-panel" class="workshop-panel" hidden>
+          <div class="instrument-title"><h2>Objects</h2></div>
+          <dl id="workshop-readout" class="workshop-readout"></dl>
+        </div>
+        <div id="play-panel" class="workshop-panel" hidden>
+          <div class="instrument-title"><h2>Workshop memory</h2></div>
+          <div id="project-readout"></div>
+          <details id="play-profiles-panel" class="model-panel" hidden>
+            <summary>Learned response estimates</summary>
+            <div id="play-profiles" class="workshop-readout"></div>
+          </details>
+        </div>
+        <div class="instrument-title"><h2 id="memory-title">Memory</h2><span>Last encounters</span></div>
+        <div id="memory-list" class="memory-list"><p>Waiting for observations</p></div>
+        <button id="compare-memory" type="button" class="outline-button compare-button" aria-expanded="false" aria-controls="comparison" disabled>Compare with and without recall <span aria-hidden="true">→</span></button>
+        <div id="comparison" class="comparison" aria-live="polite" hidden></div>
+      </section>
+    </div>
+    <footer class="island-footer">Island Observatory · Alex Shaw · Active inference, learning and memory<br><span>Each decision is computed here as the lifetime unfolds. Use the timeline to revisit what happened.</span></footer>
+  </main>
+
+  <dialog id="new-lifetime-dialog">
+    <form id="new-lifetime-form">
+      <h2>Start a new lifetime</h2>
+      <p>This replaces the lifetime saved here. Export a save first if you want to keep it.</p>
+      <label>World
+        <select name="layout_version">
+          <option value="play">Shore workshop · full model</option>
+          <option value="offer">Joint-lift offers</option>
+          <option value="signal">Readiness signals</option>
+          <option value="pair">Shared island</option>
+        </select>
+      </label>
+      <label>Random seed <input name="seed" type="number" value="14" min="0" max="2147483647" step="1" required></label>
+      <fieldset><legend>Agent abilities</legend>
+        <label><input name="epistemic" type="checkbox" checked> Value information when planning</label>
+        <label><input name="learning" type="checkbox" checked> Learn from outcomes</label>
+        <label><input name="memory" type="checkbox" checked> Remember encounters and unfinished tests</label>
+      </fieldset>
+      <div class="dialog-actions"><button type="button" class="outline-button" id="cancel-new-lifetime">Keep current lifetime</button><button type="submit" class="outline-button primary-control">Start new lifetime</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
