@@ -1,0 +1,74 @@
+{
+  "source_commit": "7b9cb88a2e72177d9e15917390280feadfb4a89c",
+  "publication_date": "2026-12-15",
+  "files": {
+    "LICENSE-rapier.txt": {
+      "bytes": 11343,
+      "sha256": "4c05555705e3efde601fb1252ae48f1d63992af8a8fb8947745b7fa834e8f519"
+    },
+    "LICENSE-three.txt": {
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    "VALIDATION.md": {
+      "bytes": 9455,
+      "sha256": "f1efdbf8fdff31f4a0116eff6b579ce052397722fb1c990b87654cfa42c8662c"
+    },
+    "Warehouse_Scout.zip": {
+      "bytes": 2038830,
+      "sha256": "24524b7c3dda4030dd4913d86efe7f5bb0f89c4462457d1e564e40a87bbaa8ec"
+    },
+    "graphics-DtM-vRUp.js": {
+      "bytes": 538589,
+      "sha256": "c2f2d835aa59e4109270ce3d66ce4cdd194cdf5166a57c15edd8e1129ec303f0"
+    },
+    "index-CyHro2R6.css": {
+      "bytes": 31392,
+      "sha256": "b978bd62ec849c178715ba27f5ef89aad5bfb3f434dee82d4438432b3b3d19c5"
+    },
+    "index-q16oRAL3.js": {
+      "bytes": 156004,
+      "sha256": "1e05ac0b4242f99437cbd205ba0ae63ee749dab10f6334eab62f0198d8214a22"
+    },
+    "index.html": {
+      "bytes": 12542,
+      "sha256": "f70deadf3d60b2324c9780379ddfbb33cb79d0b2fc5d1f60565bbaf1f18dac63"
+    },
+    "live.html": {
+      "bytes": 15899,
+      "sha256": "5312a94a3ec98958f01c575e138c111967be17b19c4374a9f21ee7d02af1f921"
+    },
+    "page.js": {
+      "bytes": 4983,
+      "sha256": "49dc928b8b2629c32470e071cbd4df9e5f92684afa6ab40dfa0e6187b4ce7163"
+    },
+    "physics-OnF19VgH.js": {
+      "bytes": 4334395,
+      "sha256": "e0810d348d45d0934957ee05e97c6a71291b1f7cdd75a3be11eac94d5a6c49f6"
+    },
+    "style.css": {
+      "bytes": 8314,
+      "sha256": "82dfd3519042eb8805428a053515314b8c1882d9611a5da412cf590d861c126d"
+    },
+    "warehouse-scout-poster.jpg": {
+      "bytes": 171016,
+      "sha256": "3ca44b9b092cf0f43b4e9dcab619a512d435aa03b1d08932d97455f6a23a841a"
+    },
+    "warehouse-scout-video-source.zip": {
+      "bytes": 13171,
+      "sha256": "60af376f6b4f7b009c18a11d20fff102530c96dc198d38791bb3d2ee94fc2c3a"
+    },
+    "warehouse-scout-video.json": {
+      "bytes": 4727,
+      "sha256": "524d43c8393e001632be9408fafb6d9b0c77af5ff610e6ef056e58ad3a2edd25"
+    },
+    "warehouse-scout.mp4": {
+      "bytes": 5236289,
+      "sha256": "f565914f7a84a4147401479386bf332dcdd4e5ed6bbf7422e8db6b0067f68a87"
+    },
+    "warehouse-scout.vtt": {
+      "bytes": 868,
+      "sha256": "68b1d3fe1e95f7a4eceabfab166ee902d684bb72c891ab1efac06e6a2ea478b6"
+    }
+  }
+}

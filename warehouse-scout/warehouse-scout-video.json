@@ -1,0 +1,139 @@
+{
+  "seed": 17,
+  "controller": "recursive",
+  "sourceCommit": "7b9cb88a2e72177d9e15917390280feadfb4a89c",
+  "sourceHashes": {
+    "app.js": "81ba22c768401a12ccca7278860bcd7e0947d2d81c81330e1c8fad669f0d0dc7",
+    "beliefs.js": "ae8b85cc0465f6541ff781be7fedd377e20f452172282a1bda2151b8d62e9a2b",
+    "hh.js": "b1ef8cc5d0ed0db73cf7f1c0bc016e4dcf1ee7e3c72457c068b856f3ccf5e857",
+    "layout.js": "5414c5f923a516a7cca76a74ff969688b9d6c00e699420ba7033d63be77828be",
+    "mission-presentation.js": "b84edcf6097dba05d3554eee0d2de015e4aca0ce351f5c98c67c9005f26d8921",
+    "panels.js": "475fd51360502c97ae168ddbd4007b1576a7000060076f65870ffb94a8937677",
+    "planner.js": "93bca2566b37c5082d90d61fd372b35c7552bcccfd023629e4b1bebcf8ad6225",
+    "renderer.js": "f4b8c5416433c5876885691a58678c6590f0f82ec913369f2df58facb8324545",
+    "robot.js": "730bd5d786d6e416be1b5cbeeeae15cd1b865c69ded48bd5b5c27e1f45078474",
+    "session.js": "23380d6a4c89ae2c24dc45bc5ca0361554820f7205b89bb0f9c5c2c2002d5c73",
+    "warehouse-physics.js": "9a73d8313c435533e91a98a6364e70c118f6e523178505e72f0513fa37183277",
+    "wheel-robot.js": "7eb8c8dc81331d777484e24895d8cae062d5e90f6a83966d226201b31b3992e4"
+  },
+  "videoType": "Rendered replay of an actual production simulation; not browser screen capture",
+  "playbackSpeed": 2,
+  "introSeconds": 4,
+  "finalHoldSeconds": 4,
+  "simulatedSeconds": 64.83333333333094,
+  "videoSeconds": 40.416666666666664,
+  "size": "1280x720",
+  "encodedFPS": 24,
+  "renderedFPS": 12,
+  "renderEngine": "Blender Workbench",
+  "sourceMatchesOriginalRelease": true,
+  "falls": 0,
+  "renderSize": "960x540",
+  "physicsStepSeconds": 0.016666666666666666,
+  "poseRecordingRate": 24,
+  "verifiedBay": "B3",
+  "verifiedAtSimulatedSeconds": 39.58333333333237,
+  "success": true,
+  "finalReserve": 0.8180144065910925,
+  "captionSections": [
+    [
+      0,
+      4,
+      "From ion channels to purposeful search",
+      "92 HH cells. An articulated body. A planner that anticipates future beliefs."
+    ],
+    [
+      4,
+      8.35,
+      "Search under uncertainty",
+      "The robot chooses inspections using expected future observations."
+    ],
+    [
+      8.35,
+      13.16,
+      "No detection is still evidence",
+      "Location and detector-condition beliefs are updated jointly."
+    ],
+    [
+      13.16,
+      18.77,
+      "Evidence reshapes the search",
+      "Each observation changes what the robot should inspect next."
+    ],
+    [
+      18.77,
+      23.8,
+      "A detection raises belief in B3",
+      "Scout moves closer for a confirming observation."
+    ],
+    [
+      23.8,
+      36.42,
+      "Target verified. Return to dock.",
+      "The mission ends only after a physical return to the dock."
+    ],
+    [
+      36.42,
+      40.416666666666664,
+      "Mission complete",
+      "B3 verified. Back at the dock with 82% reserve remaining."
+    ]
+  ],
+  "traceSHA256": "dd20bb6998d6436f2e539895b319ab7783a2a83fdaf7982df8e35f5767fc4bbb",
+  "limits": "Editorial camera and HUD; every body/link/wheel pose, probability, reserve value and displayed spike comes from the actual simulation. Geometry follows production renderer. No intervention or modified model. Known map and probabilistic detector; no physical pickup.",
+  "outputSHA256": {
+    "warehouse-scout-poster.jpg": "3ca44b9b092cf0f43b4e9dcab619a512d435aa03b1d08932d97455f6a23a841a",
+    "warehouse-scout.mp4": "f565914f7a84a4147401479386bf332dcdd4e5ed6bbf7422e8db6b0067f68a87",
+    "warehouse-scout.vtt": "68b1d3fe1e95f7a4eceabfab166ee902d684bb72c891ab1efac06e6a2ea478b6"
+  },
+  "visualSections": [
+    [
+      0,
+      4,
+      "From ion channels to purposeful search",
+      "92 HH cells. An articulated body. A planner that anticipates future beliefs."
+    ],
+    [
+      4,
+      8.35,
+      "Search under uncertainty",
+      "The robot chooses inspections using expected future observations."
+    ],
+    [
+      8.35,
+      13.16,
+      "No detection is still evidence",
+      "Location and detector-condition beliefs are updated jointly."
+    ],
+    [
+      13.16,
+      18.77,
+      "Evidence reshapes the search",
+      "Each observation changes what the robot should inspect next."
+    ],
+    [
+      18.77,
+      19.64,
+      "A detection is a candidate",
+      "Repeated evidence raises the probability of bay B3."
+    ],
+    [
+      19.64,
+      23.8,
+      "Move closer to verify",
+      "The robot approaches B3 for a confirming observation."
+    ],
+    [
+      23.8,
+      36.42,
+      "Target verified. Return to dock.",
+      "The mission ends only after a physical return to the dock."
+    ],
+    [
+      36.42,
+      40.416666666666664,
+      "Mission complete",
+      "B3 verified. Back at the dock with 82% reserve remaining."
+    ]
+  ]
+}
