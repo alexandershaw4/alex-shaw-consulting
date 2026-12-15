@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+From ion channels to purposeful search. 92 HH cells. An articulated body. A planner that anticipates future beliefs.
+
+00:00:04.000 --> 00:00:08.350
+Search under uncertainty. The robot chooses inspections using expected future observations.
+
+00:00:08.350 --> 00:00:13.160
+No detection is still evidence. Location and detector-condition beliefs are updated jointly.
+
+00:00:13.160 --> 00:00:18.770
+Evidence reshapes the search. Each observation changes what the robot should inspect next.
+
+00:00:18.770 --> 00:00:23.800
+A detection raises belief in B3. Scout moves closer for a confirming observation.
+
+00:00:23.800 --> 00:00:36.420
+Target verified. Return to dock. The mission ends only after a physical return to the dock.
+
+00:00:36.420 --> 00:00:40.417
+Mission complete. B3 verified. Back at the dock with 82% reserve remaining.
+

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b31">
+  <title>Warehouse Scout | Biophysical control and sophisticated inference | Alexander Shaw</title>
+  <meta name="description" content="Meet Warehouse Scout: a wheel-footed robot connecting Hodgkin–Huxley neural dynamics, physical movement and planning over future beliefs. Watch a mission or run the live browser simulation.">
+  <link rel="canonical" href="https://alexshaw.consulting/warehouse-scout/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Warehouse Scout — from neural dynamics to searching under uncertainty">
+  <meta property="og:description" content="Biophysical neural control, a physical robot body and a planner that anticipates how evidence could change its next decision. Watch the mission and run the live simulation.">
+  <meta property="og:url" content="https://alexshaw.consulting/warehouse-scout/">
+  <meta property="og:image" content="https://alexshaw.consulting/warehouse-scout/warehouse-scout-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
+</head>
+<body class="scout-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="../">Alexander Shaw<small>Independent scientific &amp; technical consulting</small></a>
+      <div class="links">
+        <a href="../#work">Selected work</a>
+        <a href="../embodied-learner/">Earlier HH agent</a>
+        <a href="#model">The model</a>
+        <a href="../#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="scout-hero" aria-labelledby="scout-title">
+      <div class="wrap">
+        <div class="scout-intro">
+          <div>
+            <span class="eyebrow">Biophysical control · Embodied active inference</span>
+            <h1 id="scout-title">Meet Warehouse Scout.</h1>
+            <p class="scout-lead">A small robot with a spiking nervous system, a body to look after and a hidden target to find.</p>
+          </div>
+          <div class="scout-intro-copy">
+            <p>Scout searches a warehouse by anticipating what it might observe, how that evidence would change its beliefs and what it could do next.</p>
+            <div class="buttons">
+              <button class="button primary" type="button" data-launch>Run the live simulation</button>
+              <a class="button scout-outline" href="#mission">Watch the mission</a>
+            </div>
+            <p class="scout-browser-note">Runs in your browser. No installation or sign-in.</p>
+          </div>
+        </div>
+
+        <figure class="scout-film" id="mission">
+          <video controls playsinline preload="metadata" poster="warehouse-scout-poster.jpg" aria-label="Rendered replay of an actual Warehouse Scout search mission" aria-describedby="film-caption">
+            <source src="warehouse-scout.mp4" type="video/mp4">
+            <track kind="captions" src="warehouse-scout.vtt" srclang="en" label="English">
+            Your browser does not support embedded video. <a href="warehouse-scout.mp4">Download the mission video.</a>
+          </video>
+          <figcaption id="film-caption"><span><strong>Search. Check the evidence. Verify. Return.</strong> Rendered replay of an actual simulation · 2× speed · seed 17. The red target marker is for the viewer; its location is hidden from Scout.</span><a href="warehouse-scout.mp4" download>Download video</a></figcaption>
+        </figure>
+
+        <dl class="scout-facts" aria-label="Inside the Scout">
+          <div><dt>92</dt><dd>Hodgkin–Huxley cells</dd></div>
+          <div><dt>16</dt><dd>Physical joints</dd></div>
+          <div><dt>8</dt><dd>Possible target bays</dd></div>
+          <div><dt>One mission</dt><dd>Find, verify and return to dock</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="section scout-live-section" id="live" aria-labelledby="live-title">
+        <div class="scout-section-heading">
+          <div><span class="eyebrow">Explore the working model</span><h2 id="live-title">Follow the body.<br>Inspect the decisions.</h2></div>
+          <p>Watch the target probabilities change, inspect possible future observations and follow the neural activity behind physical movement. The mission banner tells you when Scout is searching, checking, returning or finished.</p>
+        </div>
+
+        <div class="scout-launch-panel" id="launch-panel">
+          <div class="scout-launch-illustration" aria-hidden="true"><span class="scout-bay">A1</span><span class="scout-bay">A2</span><span class="scout-bay">A3</span><span class="scout-bay">A4</span><span class="scout-bay">B1</span><span class="scout-bay">B2</span><span class="scout-bay">B3</span><span class="scout-bay">B4</span></div>
+          <div>
+            <h3>Start your own encounter</h3>
+            <p>The robot and its model run on your device. A desktop or laptop with a WebGL2-capable browser gives you the most room to explore.</p>
+            <div class="buttons"><button class="button primary" type="button" data-launch>Run the live simulation</button><a class="scout-text-link" href="live.html">Open the full-page simulation</a></div>
+          </div>
+        </div>
+
+        <div class="scout-live-view" id="live-view" hidden>
+          <div class="scout-live-toolbar">
+            <p id="live-status" role="status" aria-live="polite">Loading the simulation…</p>
+            <div><button type="button" id="fullscreen-button">Full screen</button><a href="live.html" target="_blank" rel="noopener">Open in new tab</a><button type="button" id="close-button">Close simulation</button></div>
+          </div>
+          <div class="scout-live-guidance" id="live-guidance" hidden>
+            <p id="live-help-copy">The live 3D view needs a browser with WebGL2 support and graphics acceleration enabled.</p>
+            <div><a href="#mission">Watch the recorded mission</a><a href="live.html" target="_blank" rel="noopener">Try the simulation in a new tab</a></div>
+          </div>
+          <iframe id="scout-frame" title="Warehouse Scout live interactive simulation" allow="fullscreen" allowfullscreen tabindex="0"></iframe>
+        </div>
+        <noscript><p><a class="button primary" href="live.html">Open the live simulation</a></p></noscript>
+        <p class="scout-mission-note">Scout verifies the can’s location and returns to dock; this version leaves the can in its bay. Showing or hiding the viewer’s target marker does not change the robot’s beliefs.</p>
+      </section>
+
+      <section class="section" id="model" aria-labelledby="model-title">
+        <div class="scout-section-heading">
+          <div><span class="eyebrow">From membrane dynamics to action</span><h2 id="model-title">Three connected levels.</h2></div>
+          <p>The experiment brings biophysical neural control and uncertain decision-making into the same physical world, where actions take time, consume reserves and produce evidence.</p>
+        </div>
+        <div class="grid scout-model-grid">
+          <article class="card"><span class="scout-card-label">Neural dynamics</span><h3>Spikes become movement.</h3><p>Hodgkin–Huxley equations model membrane voltage and ion-channel dynamics. Opposing motor populations recruit the articulated leg supports and apply wheel torques.</p><p class="scout-card-tail">Physical joints and floor contact turn that activity into motion.</p></article>
+          <article class="card"><span class="scout-card-label">Body state</span><h3>Acting has a cost.</h3><p>Effective energy reserve and fatigue link bodily condition to action. Fatigue reduces available force, while travel and activation contribute to expenditure.</p><p class="scout-card-tail">Scout must reach its views and retain enough reserve to return.</p></article>
+          <article class="card"><span class="scout-card-label">Belief-state planning</span><h3>Evidence changes the plan.</h3><p>A Bayesian model tracks where the target could be and how reliable the detector might be. A recursive planner evaluates possible observations and the decisions that would follow them.</p><p class="scout-card-tail">The next action depends on what Scout expects it could learn.</p></article>
+        </div>
+        <div class="scout-inference-note">
+          <h3>The sophisticated-inference idea</h3>
+          <p>Scout considers its possible future beliefs. A view can be valuable because it may reveal the target, clarify the detector’s condition or change which action becomes useful next. This prototype implements that observation-dependent planning in a numerical Bayesian layer, coupled to the biophysical controller.</p>
+          <a href="https://discovery.ucl.ac.uk/id/eprint/10124606/1/neco_a_01351.pdf">Read Friston and colleagues’ <cite>Sophisticated Inference</cite> (2021)</a>
+        </div>
+      </section>
+
+      <section class="section scout-progression" aria-labelledby="progression-title">
+        <div>
+          <span class="eyebrow">A continuing line of work</span>
+          <h2 id="progression-title">From the embodied learner<br>to the warehouse.</h2>
+          <p>The earlier HH agent connects sensory afferents, spinal circuitry and a spiking body observer to physical control and learned movement outcomes. Warehouse Scout takes that embodied foundation into a hidden-target task, adding uncertainty about sensing and planning over future evidence.</p>
+          <a class="button" href="../embodied-learner/">Explore the earlier HH agent</a>
+        </div>
+        <div class="scout-research-note">
+          <span class="scout-card-label">Open to inspection</span>
+          <h3>A research prototype you can examine.</h3>
+          <p>The source and validation notes separate neural-control checks, inference tests and completed physical missions. Two archived release encounters verified their targets and returned to dock with no falls.</p>
+          <div class="scout-resource-links"><a href="VALIDATION.md">Validation and measured results</a><a href="Warehouse_Scout.zip" download>Download the app and source</a><a href="warehouse-scout-video.json">Recording details and provenance</a></div>
+        </div>
+      </section>
+
+      <section class="scout-boundaries" aria-label="What is modelled">
+        <details>
+          <summary>What is supplied, learned and biophysically modelled?</summary>
+          <div>
+            <p>The neural controller integrates HH membrane dynamics, and the body moves through joint torques and physical contact. Reserve and fatigue are explicit effective physiological variables; they are not a complete organism’s metabolism.</p>
+            <p>The warehouse map, support controller, steering and sensing likelihood model are supplied. The detector produces probabilistic observations subject to range and visibility; it is not a trained image-recognition network. The Bayesian model and recursive planner are numerical algorithms rather than a neural implementation of the entire decision process.</p>
+            <p>The agent retains identified sensing-parameter updates and measured travel-cost estimates. It does not learn its anatomy or a gait from scratch. The two archived missions demonstrate functioning encounters; a broad matched performance comparison remains future work.</p>
+            <p><a href="VALIDATION.md">Read the full validation notes</a> for the experiments, implementation details and limits.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="section scout-contact" aria-labelledby="contact-title">
+        <div><span class="eyebrow">Scientific models that can be tested</span><h2 id="contact-title">Have a question about adaptive control?</h2><p>I work with teams developing mechanistic models, belief-state planners and embodied-agent prototypes, from a scoped feasibility study to a working experiment.</p></div>
+        <a class="button primary" href="mailto:alexandershaw4@gmail.com?subject=Warehouse%20Scout%20enquiry">Discuss a project</a>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>© 2026 Alexander D. Shaw · Independent consulting</span><a href="../">Back to the consulting site</a></footer>
+</body>
+</html>
