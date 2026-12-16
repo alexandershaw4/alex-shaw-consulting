@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Moss works · A field guide to active inference in Bracken Town</title>
+<meta name="description" content="Follow Moss’s first fishing experiment in Bracken Town. Explore active inference, Bayesian learning and the code behind his decisions with four interactive examples.">
+<meta name="theme-color" content="#fbf8ef">
+<meta property="og:title" content="How Moss works · A field guide to active inference">
+<meta property="og:description" content="Meet an agent who runs his own experiments. Start with a fishing trip, then explore the maths and the code behind his decisions.">
+<meta property="og:url" content="https://alexshaw.consulting/brackentown/guide/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://alexshaw.consulting/brackentown/guide/harbour.webp">
+<link rel="canonical" href="https://alexshaw.consulting/brackentown/guide/">
+<link rel="stylesheet" href="guide.css">
+<script defer src="guide.js"></script>
+</head>
+<body id="top">
+<a href="#morning" class="skip">Skip to the guide</a>
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="leaf" viewBox="0 0 32 32"><path d="M16 29c1-9 0-14 5-19m-5 14c0-5-3-9-7-11m8 4c-1-9 5-12 12-13 0 9-3 13-12 13ZM15 21C6 22 3 16 3 10c7 0 12 2 12 11Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="fish" viewBox="0 0 44 32"><path d="M3 16Q16 1 32 13l9-5-2 8 2 8-9-5Q16 31 3 16Zm12-7q6 7 0 14m1-15 8-5 3 7m-6 13 5 5 1-6M2 16h5m14-4 2 2-2 2m5-2 2 2-2 2m-5 0 2 2"/><circle cx="11" cy="14" r="1.2" fill="currentColor"/></symbol>
+<symbol id="mill" viewBox="0 0 44 32"><path d="M5 27V14m19-5V2h4v7M2 15 15 5l14 10M9 27v-8h7v8m-13 0h15M20 14v2M10 14h5"/><circle cx="31" cy="20" r="10"/><circle cx="31" cy="20" r="2"/><path d="M31 10v8m0 4v8m-10-10h8m4 0h8M24 13l14 14M24 27l14-14"/></symbol>
+<symbol id="loft" viewBox="0 0 44 32"><path d="M2 14 15 3h15l12 11H27L15 3M5 13v15h34V15M26 14v14m-15 0V17h9v11M11 17l9 11m0-11-9 11M30 18h6v5h-6zM13 11h4M23 9h12"/></symbol>
+</svg>
+<div class="progress" aria-hidden="true"></div>
+<header class="mast"><div class="wide">
+<a class="brand" href="../"><svg aria-hidden="true"><use href="#leaf"/></svg>Bracken Town</a>
+<nav aria-label="Page controls">
+<button class="textbtn js" id="math" aria-pressed="false"><span class="switch"></span><span id="mathlabel">Show maths</span></button>
+<a class="watch" href="../"><span class="dot"></span>Watch Moss</a>
+</nav>
+</div></header>
+<main>
+<div class="hero">
+<div class="wide"><div class="intro">
+<div class="eyebrow"><svg aria-hidden="true"><use href="#book"/></svg>A field guide to active inference</div>
+<h1>How <em>Moss</em> works</h1>
+<p>Why would Moss walk away from the water to catch a fish? Follow his first experiment and see how he chooses where to go, what to test and when to change his mind.</p>
+<a class="read" href="#morning">Start reading <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div></div>
+</div>
+<div class="layout">
+<aside>
+<nav aria-label="Guide chapters" id="chapters">
+<div class="index-title"><span>In this guide</span><button type="button" id="contents" class="js" aria-expanded="false" aria-controls="links">Chapters <svg aria-hidden="true"><use href="#down"/></svg></button></div>
+<div id="links">
+<a href="#morning"><small>01</small>The first experiment</a>
+<a href="#inference"><small>02</small>Active inference</a>
+<a href="#architecture"><small>03</small>Inside the simulation</a>
+<a href="#planning"><small>04</small>Choosing a route</a>
+<a href="#models"><small>05</small>The model space</a>
+<a href="#learning"><small>06</small>Learning from evidence</a>
+<a href="#revision"><small>07</small>Simpler explanations</a>
+<a href="#implementation"><small>08</small>How the site runs</a>
+<a href="#sources"><small>09</small>Code &amp; reading</a>
+</div>
+<div class="margin-note"><b>Two ways to read</b>Follow the story, or open the maths as you go. The examples here leave Moss’s life untouched.</div>
+</nav>
+</aside>
+<article>
+<noscript><p>The examples show their starting values. Turn on JavaScript to try different outcomes.</p></noscript>
+<section id="morning">
+<div class="eyebrow">01 &nbsp; / &nbsp; The first experiment</div>
+<h2>A detour to the Net Loft</h2>
+<p class="lead">At half past seven on his first morning in Bracken Town, Moss needs timber for a boat he’s building for Kit. The best ordinary errand is a trip to Alder’s mill. Instead, he goes to mend some nets.</p>
+<p>Moss is a simulated resident of the town. He chooses his own activities, balancing needs like food and company with opportunities to learn. This morning he’s testing a hunch. Perhaps he’ll catch mackerel more often if he mends the nets before fishing.</p>
+<p>He’s never fished here, so where did that idea come from? The Net Loft is nearby, and his search for possible explanations favours nearby activities. Proximity gave him a question. Now he needs evidence.</p>
+<figure class="journey">
+<figcaption>Day 1 <span>From the shared simulation</span></figcaption>
+<ol>
+<li><svg aria-hidden="true"><use href="#mill"/></svg><time>07:30</time><strong>Postpone the mill</strong></li>
+<li><svg aria-hidden="true"><use href="#loft"/></svg><time>08:26</time><strong>Finish the nets</strong></li>
+<li><svg aria-hidden="true"><use href="#fish"/></svg><time>08:57</time><strong>Catch a mackerel</strong></li>
+</ol>
+</figure>
+<p>At Finn’s landing, Moss has two forecasts. His starting guess for a daytime catch, the <strong>baseline</strong>, is <strong>50%</strong>. The net-mending idea predicts <strong>75.7%</strong>. He gives the idea only <strong>32%</strong> of the weight, so his combined chance of a catch is <strong>58.2%</strong>.</p>
+<div class="lab" id="catch">
+<div class="eyebrow">Try it &nbsp; / &nbsp; Fishing</div>
+<h3>What if he’d come home empty-handed?</h3>
+<div class="options js" role="group" aria-label="Fishing outcome">
+<button data-catch="1" aria-pressed="true">A catch <small>Actual</small></button>
+<button data-catch="0" aria-pressed="false">No catch <small>What if?</small></button>
+</div>
+<div class="label">Support for the net-mending idea</div>
+<div class="bars">
+<div><span>Before</span><span class="track"><i class="before" style="width:32%"></i></span><b>32.0%</b></div>
+<div><span>After</span><span class="track"><i id="catchbar" style="width:41.594%"></i></span><b id="catchvalue">41.6%</b></div>
+</div>
+<p class="result" id="catchtext" aria-live="polite">The catch favours the idea, but the baseline gave him even odds. One fish leaves plenty of room for doubt.</p>
+</div>
+<details class="math"><summary>From two forecasts to one belief update</summary>
+<p>Call the baseline <i>b</i>, the rule’s prediction <i>r</i> and its initial support <i>w</i>. With one rule the prediction is a weighted average.</p>
+<div class="eq">p = (1 − w)b + wr<br> = 0.68 × 0.50 + 0.32 × 0.7567 ≈ 0.5821</div>
+<p>Bayes’ rule reweights the two explanations according to how well each predicted the observation. For a catch, the new support is <i>wr / p</i>. For a miss it is <i>w(1 − r) / (1 − p)</i>.</p>
+<div class="eq" id="catchmath">0.32 × 0.7567 / 0.5821 ≈ 0.4159</div>
+<p>An outcome <i>y</i> is 1 for a catch and 0 for a miss. The signed prediction error is <i>y − p</i>. Surprise measures how unlikely the actual outcome was, in bits.</p>
+<p id="err">For the catch, the error was +0.418 and surprise was −log₂(0.5821) ≈ 0.781 bits.</p>
+</details>
+<p>Those percentages answer different questions. <em>Will I catch something?</em> is a forecast. <em>Is this idea any better than my usual guess?</em> is a comparison between explanations.</p>
+</section>
+<section id="inference">
+<div class="eyebrow">02 &nbsp; / &nbsp; Active inference</div>
+<h2>Acting to find out</h2>
+<p class="lead">Imagine arriving at the coast in thick fog. You can head straight for the rock pools, or walk uphill to read the tide gauge. You can’t eat a tide reading. Why might it still be worth the climb?</p>
+<p>It could tell you which shore to try. An action can take you somewhere you want to be, or give you information that improves your next choice. In active inference these two reasons for acting are called <strong>pragmatic value</strong> and <strong>epistemic value</strong>.</p>
+<p>The agent carries a <strong>generative model</strong>, an account of how things it can’t see could produce things it can observe. A high tide makes a particular gauge reading likely. Inference runs that reasoning backwards. Given the reading, how likely is a high tide? Active inference adds the choice of <em>which observation to seek</em>.</p>
+<p>Imagine you start out giving high and low tide equal chances. That starting belief is your <strong>prior</strong>. You read “high” on a gauge that’s usually right. Your revised belief, the <strong>posterior</strong>, now favours high tide. It becomes the starting point for your next prediction.</p>
+<div class="lab tide">
+<div class="eyebrow">Try it &nbsp; / &nbsp; The tide</div>
+<h3>Whose report is worth the walk?</h3>
+<p>Pick a source and change how certain Moss is before he asks. Each source can get the tide wrong.</p>
+<div class="options js" role="group" aria-label="Source of tide information">
+<button data-accuracy=".97" aria-pressed="true">Gauge <small>97% accurate</small></button>
+<button data-accuracy=".83" aria-pressed="false">Kit <small>83% accurate</small></button>
+<button data-accuracy=".76" aria-pressed="false">Nell <small>76% accurate</small></button>
+</div>
+<label class="range-label" for="prior">Chance of high tide before asking <output id="priorval" for="prior">50%</output></label>
+<input class="js" type="range" id="prior" value="50" min="1" max="99" step="1">
+<div class="label">Chance of high tide after the report</div>
+<div class="bars">
+<div><span>“High”</span><span class="track"><i id="highbar" style="width:97%"></i></span><b id="highval">97.0%</b></div>
+<div><span>“Low”</span><span class="track"><i id="lowbar" class="rust" style="width:3%"></i></span><b id="lowval">3.0%</b></div>
+</div>
+<p class="result" aria-live="polite"><strong id="infoval">0.806 bits</strong> of expected information. <span id="infohint">When both tides seem equally likely, a reliable report has the most to teach him.</span></p>
+</div>
+<p>One bit is enough to settle a choice between two equally likely possibilities. Try moving the slider to 99%. A contradictory reading could still be striking, but on average there’s less left to learn. Distance and thirst could easily tip the decision towards another stop.</p>
+<details class="math"><summary>Bayesian inference and expected information gain</summary>
+<p>Let <i>p</i> be the probability of high tide at arrival, before seeing the report, and <i>a</i> the source’s accuracy. The chance of hearing “high” is <i>r</i>.</p>
+<div class="eq">r = ap + (1 − a)(1 − p)<br>P(high tide | “high”) = ap / r<br>P(high tide | “low”) = (1 − a)p / (1 − r)</div>
+<p>Binary entropy measures uncertainty. With base-two logarithms, the result is in bits.</p>
+<div class="eq">H(x) = −x log₂ x − (1 − x) log₂(1 − x)<br>I(tide ; report) = H(r) − H(a)</div>
+<p>Subtracting the uncertainty left by a noisy reporter from the uncertainty in its prediction gives the expected information gain. This calculator holds the arrival time fixed. Travelling there can itself change Moss’s forecast.</p>
+</details>
+<details class="math"><summary>Where free energy enters the picture</summary>
+<p>In the general theory, <i>s</i> denotes a hidden state and <i>o</i> an observation. The model gives their joint probability <i>P(s,o)</i>. A candidate belief <i>q(s)</i> has variational free energy</p>
+<div class="eq">F(q) = ∑<sub>s</sub> q(s) ln[q(s) / P(s,o)]<br> = D<sub>KL</sub>(q(s) ‖ P(s | o)) − ln P(o).</div>
+<p>For fixed evidence, the second term is constant. Minimising the first brings the belief towards the Bayesian posterior. Moss can calculate the Bay update directly because the set of possibilities is small.</p>
+<p>Looking ahead, a common form of expected free energy for a policy <i>π</i> combines the cost of predicted outcomes under preferred outcomes <i>P*</i> with the information those outcomes would provide.</p>
+<div class="eq">G(π) ≈ E<sub>Q(o | π)</sub>[−ln P*(o)] − I<sub>Q</sub>(s ; o | π)</div>
+<p>Here <i>Q</i> describes predicted states and outcomes. Both terms use natural logs in this expression. A low score favours useful or informative outcomes. Moss implements this intuition with a higher-is-better action score, information in bits, explicit needs and additional design choices. The full controller makes no claim to minimise this single equation.</p>
+</details>
+</section>
+<section id="architecture">
+<div class="eyebrow">03 &nbsp; / &nbsp; Inside the simulation</div>
+<h2>One town, two versions of the truth</h2>
+<p class="lead">We can inspect both the rule that puts fish in the water and the rule Moss thinks he’s discovered. Keeping the two separate lets us measure how well he learns.</p>
+<figure class="loop">
+<figcaption>One turn through the architecture</figcaption>
+<ol>
+<li><strong>World</strong><span>The town tracks time, weather, tide, locations and outcomes.</span></li>
+<li><strong>Observation</strong><span>A visit reveals a catch, a miss, a report or another local result.</span></li>
+<li><strong>Beliefs &amp; body</strong><span>Moss updates forecasts, memories, energy, water, rest and company.</span></li>
+<li><strong>Planning</strong><span>He projects possible visits, scores routes and selects a first stop.</span></li>
+<li><strong>Action</strong><span>He follows the route. Time passes, needs change and the town supplies the next observation.</span></li>
+</ol>
+</figure>
+<p>Take the morning at Finn’s landing. In daylight, the world gives Moss an <strong>89.5%</strong> chance of a catch with recently mended nets and <strong>18.1%</strong> without. His own forecast was 58.2%. The planner has access to the map, activities and his own experience. The hidden catch probabilities belong to the simulator.</p>
+<details class="math"><summary>The environment’s fishing rule</summary>
+<p>The simulator draws a yes-or-no outcome with probability <i>q</i>. It mixes a net-mending effect <i>B</i> with a time-of-day effect <i>Q</i>.</p>
+<div class="eq">q = 0.84 B + 0.16 Q<br>B = 0.98 with recent nets, 0.13 otherwise<br>Q = 0.45 by day, 0.86 by night</div>
+<p>“Recent” means less than 38 simulation seconds, equivalent to 5 hours and 4 minutes in town. Day runs from 06:00 up to 18:00. In daylight the two probabilities are 0.8952 and 0.1812. Even a good explanation can lose on an individual visit.</p>
+</details>
+<p>The visitor sees animated streets. Moss receives structured data about the town. He already knows how to get to the quay and what fishing is. What he has to discover is when a trip is likely to pay off.</p>
+</section>
+<section id="planning">
+<div class="eyebrow">04 &nbsp; / &nbsp; Choosing a route</div>
+<h2>When is an experiment worth it?</h2>
+<p>Moss considers what his body will be like <em>after</em> each outing. A long trip uses energy and water. The well will relieve thirst, but what if he’s already well hydrated? A visit to a neighbour might matter more, especially if he’s short of company.</p>
+<p>He ranks available destinations by expected relief, information, other priorities and travel cost. Those other priorities include novelty and progress on projects such as Kit’s boat. Then he considers whether a short sequence of visits could exploit something he’s learnt or test an idea.</p>
+<div class="lab">
+<div class="eyebrow">Try it &nbsp; / &nbsp; The planner</div>
+<h3>What tipped the balance?</h3>
+<p>The two forecasts for fishing disagree. The chance to resolve some of that disagreement is worth 0.0443 bits. Switch off just that contribution to the experimental route and keep every other term fixed.</p>
+<div class="options js" role="group" aria-label="Include the information bonus in the fishing test">
+<button data-bonus="1" aria-pressed="true">With information</button>
+<button data-bonus="0" aria-pressed="false">Without it</button>
+</div>
+<div class="label">Route scores · higher wins</div>
+<div class="bars routes">
+<div><span>Nets → fish</span><span class="track"><i id="netbar" style="width:88.49%"></i></span><b id="netscore">2.832</b></div>
+<div><span>Alder’s mill</span><span class="track"><i class="rust" style="width:81.30%"></i></span><b>2.602</b></div>
+</div>
+<p class="result" id="winner" aria-live="polite">The fishing experiment wins. Its information bonus adds 0.664 points, enough to cover the cost of the detour.</p>
+</div>
+<p>A <strong>policy</strong> is a plan for what to do. Moss can consider a target visit with up to two preparation stops. He takes the first step and plans again when he arrives and finishes the activity. An urgent need can interrupt a promising experiment.</p>
+<details class="math"><summary>Scoring an ordinary visit</summary>
+<p>Write <i>D</i> for the cost of unmet needs. <i>D₊</i> and <i>D₋</i> are its projected values after success and failure. Let <i>g</i> be the chance used for these bodily outcomes, <i>χ</i> curiosity, <i>I</i> the information term and <i>P</i> the priority adjustments. Duration <i>d</i> includes travel and the activity. <i>l</i> is distance walked in simulation units.</p>
+<div class="eq">Relief = D − gD₊ − (1 − g)D₋<br>S = Relief + χI + P − 0.015d − 0.006l</div>
+<p>For searches, <i>g</i> is the combined forecast. For help and trade, <i>g</i> stays at one. A possible bonus instead contributes 0.23 or 0.36 times its probability to <i>P</i>.</p>
+<p>Each need costs more as it falls further below target. With [x]₊ meaning the greater of x and zero, the energy component alone is</p>
+<div class="eq">1.17 [77 − energy]₊² / 1300<br>+ 0.024 [24 − energy]₊².</div>
+<p>The second term makes very low energy particularly costly. Water, rest and company have their own targets and weights. The rest target rises at night.</p>
+</details>
+<details class="math"><summary>Scoring the first test, term by term</summary>
+<p>Disagreement is measured by the entropy of the combined prediction minus the average entropy of its components. Using the opening forecasts from <a href="#morning">the fishing example</a> gives</p>
+<div class="eq">J = H(p) − (1 − w)H(b) − wH(r)<br> ≈ 0.044274 bits.</div>
+<p>For this test, Moss uses the original scores for mending nets (1.112) and fishing (1.480), adds bonuses for experimenting and subtracts a cost for the whole route. The first two bonuses, 0.67 and the term involving <i>J</i>, are scaled by curiosity, which is 1 here.</p>
+<div class="eq">S<sub>test</sub> = 0.42 × 1.111787 + 0.14 × 1.479991<br>+ 0.67 + min(1.75, 15J)<br>+ 0.55 + 0.23 + 0.28<br>− 0.022 × 10.749764 ≈ 2.832</div>
+<p>The next three bonuses reward limited sampling, balanced coverage and a previously untried positive condition. Other routes have different bonuses. The planner generally skips tests if energy, water or rest is below 30. It rejects routes projecting any of those below 22, or company below 14.</p>
+<p>The <strong>Policy</strong> display folds the winning experiment’s extra value into the first stop’s preference. A zero information value for the Net Loft itself can sit alongside an informative two-stop plan.</p>
+</details>
+</section>
+<section id="models">
+<div class="eyebrow">05 &nbsp; / &nbsp; The model space</div>
+<h2>What can Moss imagine?</h2>
+<p class="lead">A model space is the set of explanations an agent can entertain. Moss can discover a helpful connection between two activities. He can also miss a perfectly good explanation because he has no way to express it.</p>
+<h3>The bay</h3>
+<p>Moss starts with five accounts of where food is plentiful. Both shores might be similar, west or east might be richer, or both might be rich or scarce. Each possibility is paired with low or high tide. That gives him <strong>ten combinations</strong> to keep track of.</p>
+<p>If enough shore searches surprise him, Moss can add four explanations in which the chance of finding food changes with the tide. Two swap the better shore as the tide turns. The other two make both shores better at low tide or both better at high tide. Together with the original ten, that gives him <strong>18 combinations</strong>. These extra possibilities were designed into the simulation. The timing of their introduction depends on his experience.</p>
+<details class="math"><summary>How the Bay filter predicts, updates and expands</summary>
+<p>A belief <i>q(m,h)</i> assigns probability to food model <i>m</i> and tide <i>h</i>. Initial masses across the five models are 0.27, 0.20, 0.20, 0.18 and 0.15, split equally between tides. For an elapsed interval Δt in simulation seconds, the tide can flip with probability</p>
+<div class="eq">d = (1 − exp(−2Δt / 52)) / 2.</div>
+<p>The predictor mixes the two tide states using <i>d</i>. It then relaxes the model distribution towards reference weights while preserving the predicted tide marginal. The retained fraction is exp(−Δt / 430).</p>
+<p>Each joint state gives a likelihood for the observation. Moss multiplies each predicted weight by that likelihood and divides by the sum of all the products. This is the same Bayesian update as the gauge example, applied across the full set.</p>
+<p>After a shore search the surprise score becomes <i>0.8 × old score − log₂ P(observation)</i>. From the third food observation, a score of at least 2.22 triggers the one-time expansion.</p>
+</details>
+<h3>The wider town</h3>
+<p>Across the town Moss forecasts 13 searches, 15 opportunities to receive help and two trade bonuses. He can also pool help across neighbours. Here he builds new rules by combining clues, as in “I’m more likely to find honey after arranging flowers <em>and</em> when it’s dry.”</p>
+<div class="catalogue">
+<div><b>17 clues</b><span>Five describe the situation, nine track recent activities and three concern previous outcomes.</span></div>
+<div><b>4 ways to join</b><span>Both clues, either or both, exactly one, or the first without the second.</span></div>
+<div><b>1–4 clues per rule</b><span>Each clue appears at most once. The rule can predict an increase or a decrease in the chance of success.</span></div>
+</div>
+<details><summary>See the full vocabulary of clues</summary>
+<p><strong>Situation.</strong> Daylight, rain, rest of at least 70, energy below 40, or two previous meetings with this neighbour.</p>
+<p><strong>Recent activities.</strong> Reading, working the bellows, eating at the café, arranging flowers, feeding animals, mending nets, studying marine life, juggling and surfing. Each flag lasts for just over five town hours.</p>
+<p><strong>Memory.</strong> Success on the last attempt here, recently receiving help or recently making a sale.</p>
+<p>Moss can combine these using AND, OR, XOR and AND NOT. He checks truth tables to avoid equivalent rules over the same named clues. An explanation involving, say, the colour of a fishing boat is outside this vocabulary.</p>
+</details>
+<p>He looks first at activities that are relevant to his plans or have surprised him. He favours clues that separate past successes from failures, nearby activities and some previously useful combinations. An association can suggest a rule. Its score then depends on what happens on <em>later</em> visits.</p>
+<p>Moss can keep up to three active rules about any one target. When six ideas are already being tested, admitting a new one means setting an older, unprotected test aside as inconclusive.</p>
+<h3>Nell’s garden</h3>
+<p>The garden uses a third kind of memory. Moss ranks 18 views according to how many unseen patches they could reveal and how far he must turn. The engine supplies visibility masks and warm-colour labels. Moss learns from the labels for the patches his chosen view reveals. The renderer draws the garden for visitors.</p>
+</section>
+<section id="learning">
+<div class="eyebrow">06 &nbsp; / &nbsp; Learning from evidence</div>
+<h2>When a miss helps an idea</h2>
+<p class="lead">Suppose Moss goes fishing again, this time without mending the nets. He comes up empty. Should he lose confidence in his idea?</p>
+<p>It depends on what the idea predicted. If it gave him a worse chance without mending the nets, a miss may actually <em>increase</em> its support. The useful comparison is how well the rule and the baseline each predicted what happened.</p>
+<figure class="sequence">
+<figcaption>Three trips to Finn’s landing <span>Accelerated replay</span></figcaption>
+<table>
+<thead><tr><th scope="col">Trip</th><th scope="col">Recent nets</th><th scope="col">Outcome</th><th scope="col">Support after</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Yes</td><td>Catch</td><td>41.6% <span>↑</span></td></tr>
+<tr><th scope="row">2</th><td>No</td><td>Miss</td><td>60.9% <span>↑</span></td></tr>
+<tr><th scope="row">3</th><td>No</td><td>Catch</td><td>38.7% <span class="loss">↓</span></td></tr>
+</tbody></table>
+<p>On trip two, the rule gave a miss about a 73% chance. The baseline gave it only 33%. The miss counted in favour of the rule.</p>
+</figure>
+<p>Even a simple rule needs some flexibility. Mended nets might make a small difference or a large one. Good fishing conditions might persist for a while. Moss tracks <strong>12 versions of each rule</strong>, giving more weight to the versions that predict well.</p>
+<details class="math"><summary>Where the 75.7% fishing prediction comes from</summary>
+<p>Each version, or mode, has a low and a high chance that conditions are favourable. The six pairs are (0.05, 0.46), (0.05, 0.72), (0.05, 0.95), (0.28, 0.72), (0.28, 0.95) and (0.54, 0.95). Each comes with persistence 0 or 0.52.</p>
+<p>Let <i>a</i> be the high probability when the cue agrees with the rule’s direction and the low one otherwise. The predicted favourable-state probability <i>z</i> blends the previous estimate with this cue.</p>
+<div class="eq">ρ = persistence × exp(−Δt / 130)<br>z = ρ z<sub>previous</sub> + (1 − ρ)a<br>p<sub>mode</sub> = 0.06 + 0.88z</div>
+<p>At the first observation, retention is zero and all modes have equal weight. For mended nets, averaging the six high values gives 0.79167. A favourable state yields success with probability 0.94 and an unfavourable one with 0.06. The rule predicts 0.06 + 0.88 × 0.79167 ≈ 0.7567.</p>
+<p>For an observed outcome <i>y</i> let <i>L(p)</i> be <i>p</i> for a success and <i>1 − p</i> for a failure. With mode weights <i>θ</i> and rule forecast <i>r</i>, Bayes’ rule gives</p>
+<div class="eq">r = ∑<sub>k</sub> θ<sub>k</sub> p<sub>k</sub><br>z′<sub>k</sub> = z<sub>k</sub> L(0.94) / L(p<sub>k</sub>)<br>θ′<sub>k</sub> = θ<sub>k</sub> L(p<sub>k</sub>) / L(r).</div>
+<p>The favourable condition is an internal modelling device. The world can produce outcomes directly without sampling that hidden state.</p>
+</details>
+<details class="math"><summary>Baselines, rule support and pooled forecasts</summary>
+<p>The baseline starts with one imagined success and one imagined failure. Searches have separate daytime and night-time counts at each location. Help and trade use local counts across both periods.</p>
+<div class="eq">b = (successes + 1) / (visits + 2)</div>
+<p>A rule with <i>K</i> clues starts from support 0.32 × 0.78<sup>K−1</sup> before the source adjustment. Each outcome updates its log odds <i>ℓ</i> against the baseline using forecasts made before learning from that outcome.</p>
+<div class="eq">ℓ′ = ℓ + ln[L(r) / L(b)]<br>support = 1 / (1 + exp(−ℓ′))</div>
+<p>Positive evidence means that the rule put more probability on the observed outcome. The corresponding evidence gain in bits is log₂[L(r) / L(b)]. The change is evaluated with the cues present when the activity finishes, which may differ from those anticipated when planning.</p>
+<p>For several active rules, the baseline gets weight 1 and each rule gets odds <i>oⱼ = exp(min(60, ℓⱼ))</i>. Moss normalises those weights to form the forecast.</p>
+<div class="eq">p = (b + ∑<sub>j</sub> o<sub>j</sub> r<sub>j</sub>) / (1 + ∑<sub>j</sub> o<sub>j</sub>)</div>
+<p>The rules may overlap or have different observation histories. Each support value compares one rule to the baseline, so the support values needn’t sum to 100%.</p>
+</details>
+<details class="math"><summary>How quickly does he trust a new suggestion?</summary>
+<p>Moss keeps a score for each proposal source and each task type. Up to eight new forecasts per original rule count. Multiple eligible forecasts from the same source on a visit are averaged before scoring against the local baseline.</p>
+<p>For <i>n</i> scored visits, sum the evidence gains after limiting each to the range −1 to +1 bit. Call the total <i>A</i>. Future prior odds are multiplied by 2<sup>A/(n+24)</sup>, bounded between 0.8 and 1.25. This limits how much an early lucky prediction can change the starting odds of later ideas.</p>
+</details>
+</section>
+<section id="revision">
+<div class="eyebrow">07 &nbsp; / &nbsp; Simpler explanations</div>
+<h2>Which clues can he drop?</h2>
+<p class="lead">Two explanations can agree for days if Moss keeps making the same journey. How could he tell whether one of them contains a useless detail?</p>
+<p>In an accelerated replay of the shared life, Moss develops a rule for finding a reef sketch. His chances might improve after surfing with Bo, <em>or</em> after mending the nets if it’s daylight. One simpler version keeps only surfing. Most visits tell him little about the extra clause.</p>
+<div class="lab">
+<div class="eyebrow">Try it &nbsp; / &nbsp; Comparing explanations</div>
+<h3>Find a visit where the rules disagree</h3>
+<p>Change the circumstances of a search. A tick means the clue is present.</p>
+<div class="checks js">
+<label><input type="checkbox" id="surf" checked>Surfing</label>
+<label><input type="checkbox" id="nets" checked>Nets mended</label>
+<label><input type="checkbox" id="daylight" checked>Daylight</label>
+</div>
+<div class="rule"><span><small>Original · #6</small>Surfing OR (nets AND daylight)</span><b id="orig">True</b></div>
+<div class="rule"><span><small>Simpler</small>Surfing</span><b id="short">True</b></div>
+<p class="result" id="compare" aria-live="polite">Both conditions hold. Try leaving out surfing while keeping the other two clues.</p>
+</div>
+<p>These switches show whether each condition holds. The probabilities can still differ when both conditions agree, because the two models have learnt from different groupings of visits.</p>
+<p>In this replay, three of eleven fresh observations separated these conditions. The surfing-only rule reached 92.2% support against the baseline and outscored the original by 3.65 bits. On town day 9, Moss adopted it as idea #9. That gives him a better-supported prediction for these visits. It still leaves open whether surfing itself caused the outcome.</p>
+<details class="math"><summary>The tests a simpler rule must pass</summary>
+<p>The comparison code removes branches of the original expression and tracks the resulting alternatives. It gives them the original prior and scores them on the same outcomes. It can replay complete earlier histories, but those visits never count as fresh tests.</p>
+<p>When selecting a challenger, a one-bit preference per removed clue favours simplicity. To adopt it, Moss requires evidence from the forecasts themselves.</p>
+<ul>
+<li>At least four fresh visits, two fresh disagreements on the condition and one bit gained over the original on those disagreements.</li>
+<li>At least 90% support against the baseline and a two-bit overall advantage over the original. Two bits correspond to a fourfold likelihood ratio.</li>
+<li>At least one new bit over the baseline and more than half a new bit over the original.</li>
+<li>At least two observations with and two without the condition, a difference in the predicted direction and at least one bit favouring separate success rates over a common rate under uniform Beta priors.</li>
+</ul>
+<p>Other checks protect an ongoing test or prevent a duplicate. After adoption, copies of both models forecast up to 24 later eligible outcomes. They are scored before updating. Mean squared prediction error, also called the Brier score, averages (y − p)². Lower is better. These copies have no say in route choice.</p>
+</details>
+<p>To see the mechanism in town, open <strong>World model → Compare</strong>. A possible route shows what Moss could try. A planned route is one he’s selected. Only a completed visit tells you what happened.</p>
+</section>
+<section id="implementation">
+<div class="eyebrow">08 &nbsp; / &nbsp; How the site runs</div>
+<h2>How can visitors share one life?</h2>
+<p class="lead">Close the tab and come back tomorrow. Moss will be 36 town days further on. The trick is that the same starting point and the same sequence of calculations reproduce the same decisions.</p>
+<h3>The simulation engine</h3>
+<p>JavaScript keeps the state of the world and the agent. A seed fixes the starting sequence of pseudorandom draws. Each step advances simulation time by 0.05 seconds. At normal speed, 1.5 steps pass per real second, so 3,600 steps make a 40-minute town day.</p>
+<p>GitHub Actions runs the same engine in Node.js when the site builds and on a daily schedule. It publishes a <a href="../shared-v1.json">checkpoint</a> containing Moss’s state. A browser reads the server time, loads that state and runs every intervening step. It checks back periodically and after a long absence. No visitor has to keep a computer running. Network delay and drawing speed can put viewers a few seconds apart.</p>
+<p>A separate research archive reconstructs the public trajectory from the seed and checks it against the published state. This is how we can revisit the first catch. Replaying the same life tests reproducibility. To test whether a finding generalises we would need independent lives and controlled changes to the model.</p>
+<h3>The view from the street</h3>
+<figure class="street"><img src="../moss.jpg" loading="lazy" width="1200" height="750" alt="Moss in his yellow raincoat outside Bun and Barley on a street in Bracken Town."><figcaption>Moss outside Bun &amp; Barley. The camera can follow him or look elsewhere while the same simulation continues.</figcaption></figure>
+<p>Three.js draws the town using WebGL 2. The renderer interpolates between successive positions for smooth movement. The same simulation engine can run without a screen. The camera, journal and World model panels all look into that shared state.</p>
+<dl class="keys">
+<dt>Network</dt><dd>Which clues connect to which predictions?</dd>
+<dt>Inference</dt><dd>What did Moss predict and how did the outcome change his belief?</dd>
+<dt>Policy</dt><dd>Which destination won, and what was the next best option?</dd>
+<dt>Compare</dt><dd>Can a shorter explanation predict the same observations?</dd>
+</dl>
+<h3>Where does the language model fit?</h3>
+<p>The shared Moss generates ideas with the rule search described above. He runs without a language model. In <a href="../personal.html">Your town</a> you can optionally run Qwen2.5-0.5B-Instruct locally in a browser worker. It can suggest rules from the permitted clues, provide numerical forecasts for the town and the bay, or select a memory for the diary.</p>
+<p>The simulation checks suggestions and evaluates forecasts against subsequent observations. Qwen’s own neural weights stay fixed. Your personal life uses a separate browser save and can be paused, accelerated or restarted without changing the shared one.</p>
+</section>
+<section id="sources">
+<div class="eyebrow">09 &nbsp; / &nbsp; Code &amp; reading</div>
+<h2>Follow the evidence</h2>
+<p>The worked examples use the shared run that began on 16 December 2026 at 11:50 UTC, with seed <code>0xA1EC2026</code>. A tick is one simulation step. The fishing trips end at ticks 218, 7,172 and 8,630. The reef decision occurs at tick 28,109 in the replay. The controls in this guide recalculate individual examples. They never send commands to the town.</p>
+<h3>Find the implementation</h3>
+<p>These links pin the version used for the examples. The deployed engine combines the original town bundle with the discovery code during the site build.</p>
+<ul class="references">
+<li><a href="https://github.com/alexandershaw4/alex-shaw-consulting/blob/587ee5734e95dc94a6b8f55a213f80ee4b4d48eb/brackentown/naturalist.html">Town and agent engine</a><span>Search the raw file for <code>ts</code> and <code>qf</code> for planning, <code>zf</code> and <code>Zo</code> for rules, or <code>Qo</code> and <code>ap</code> for the Bay.</span></li>
+<li><a href="https://github.com/alexandershaw4/alex-shaw-consulting/blob/587ee5734e95dc94a6b8f55a213f80ee4b4d48eb/brackentown/discovery/review.js">Comparing and simplifying rules</a><span>Look for <code>variants</code>, <code>observe</code> and <code>promote</code>. The <a href="https://github.com/alexandershaw4/alex-shaw-consulting/blob/587ee5734e95dc94a6b8f55a213f80ee4b4d48eb/brackentown/discovery/reliability.js">source scoring code</a> adjusts the prior for new ideas.</span></li>
+<li><a href="https://github.com/alexandershaw4/alex-shaw-consulting/tree/587ee5734e95dc94a6b8f55a213f80ee4b4d48eb/brackentown/live">Shared clock and viewer</a><span>The starting point, checkpoint builder and read-only interface. The <a href="https://github.com/alexandershaw4/alex-shaw-consulting/blob/587ee5734e95dc94a6b8f55a213f80ee4b4d48eb/.github/workflows/pages.yml">deployment workflow</a> assembles both editions.</span></li>
+</ul>
+<h3>Read further on active inference</h3>
+<ul class="references">
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8956124/">A step-by-step tutorial on active inference and its application to empirical data</a><span>Smith, Friston &amp; Whyte (2022). A worked introduction to state inference, planning and learning.</span></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/25689102/">Active inference and epistemic value</a><span>Friston and colleagues (2015). Why uncertainty can make an action worth taking.</span></li>
+</ul>
+<div class="end"><svg aria-hidden="true"><use href="#fish"/></svg><h3>Where did Moss go next?</h3><p>After landing his first fish, he went straight to Alder’s mill. Kit still needed that boat.</p><a class="watch" href="../"><span class="dot"></span>Watch Moss now</a></div>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="wide"><a href="../../">Alexander Shaw</a><span>Bracken Town</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
