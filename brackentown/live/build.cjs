@@ -45,24 +45,40 @@ if(cache) {
 }
 fs.writeFileSync('shared-v1.json',json);
 
+// Link to the static guide without replacing an open town or touching its save.
+const guide = '<a class="pill guide-link" href="./guide/" target="_blank" rel="noopener" aria-label="How Moss works (opens in a new tab)">How Moss works <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a>';
+const guideStyle = `
+.guide-link{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none;font-size:13px;font-weight:550;padding:14px 16px}
+.guide-link svg{color:var(--gold);width:14px;height:14px}
+#hide{left:min(50%,calc(97% - 855px))}
+.guide-link:hover,.guide-link:focus-visible{background:#234036}
+.guide-link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top > .guide-link{position:absolute;left:0;top:calc(100% + 8px);padding:10px 14px}
+@media(max-width:1110px){.top .guide-link{position:absolute;left:0;top:calc(100% + 8px);padding:10px 14px}}
+@media(max-width:720px){.top .guide-link{font-size:12px;padding:9px 12px}}
+`;
+for(const file of ['index.html','guide.css','guide.js','harbour.webp'])
+  assert(fs.statSync('guide/'+file).size>0,'Missing guide asset '+file);
+Function(read('guide/guide.js'));
 // Keep naturalist.html byte-for-byte for existing links and reproducible work.
 // personal.html uses that same storage key and adds a route back to the public life.
 const personal = html.replace('Bracken Town · Autonomous discovery','Bracken Town · Personal life')
   .replace('<nav class="flex">','<nav class="flex"><a class="pill personal-return" href="./" aria-label="Watch shared Moss">Watch Moss</a>')
-  .replace('</head>','<style>.personal-return{color:inherit;font-size:13px;text-decoration:none;padding:13px 15px;white-space:nowrap}.personal-return:hover{background:#234036}@media(max-width:820px){.personal-return{position:fixed;top:76px;right:14px;font-size:12px;padding:9px 12px}}</style></head>');
-assert(personal.includes('personal-return" href='));
+  .replace('</nav>','</nav>'+guide)
+  .replace('</head>','<style>'+guideStyle+'.personal-return{color:inherit;font-size:13px;text-decoration:none;padding:13px 15px;white-space:nowrap}.personal-return:hover{background:#234036}@media(max-width:820px){.personal-return{position:absolute;top:calc(100% + 8px);right:0;font-size:12px;padding:9px 12px}}</style></head>');
+assert(personal.includes('personal-return" href=') && personal.includes('</nav>'+guide));
 fs.writeFileSync('personal.html',personal);
 
 replace('Bracken Town · Autonomous discovery','Bracken Town · Shared Moss');
-replace('</head>', '<style>\n'+source('view.css')+'\n</style></head>');
+replace('</head>', '<style>\n'+source('view.css')+guideStyle+'\n</style></head>');
 replace(cut('<button id="scanOpen"', '<button data-open="map"'),'');
 replace(cut('<button data-open="mind"', '<button data-open="model"'),'');
 replace(cut('<button class="pill round" data-glyph="tune"', '</nav>'),
-  '<a class="pill own" href="./personal.html" title="Open the simulation saved in your browser">Your town <span aria-hidden="true">↗︎</span></a>');
+  guide+'<a class="pill own" href="./personal.html" title="Open the simulation saved in your browser">Your town <span aria-hidden="true">↗︎</span></a>');
 replace(cut('<div class="pill flex actions slim" id="rate">','<button id="loc"'),
   '<button class="pill shared" id="about" aria-label="About shared Moss"><span id="signal"></span><strong id="sync">Joining</strong><span class="shared-name">Shared Moss</span><span class="info">i</span></button>');
 replace('Preparing the waterfront…','Joining Moss in Bracken Town…');
-replace('</p></div></div>\n<section id="garden"', '</p><a class="fallback" href="./personal.html">Open your personal town</a></div></div>\n<section id="garden"');
+replace('</p></div></div>\n<section id="garden"', '</p><a class="fallback" href="./guide/" target="_blank" rel="noopener">How Moss works ↗︎</a> &nbsp; · &nbsp; <a class="fallback" href="./personal.html">Open your personal town</a></div></div>\n<section id="garden"');
 
 // Remove all public paths into storage, commands and the Qwen controller.
 replace(cut('// Leave the Naturalist save untouched.', 'var Tr='), '');
@@ -93,6 +109,7 @@ replace('Qwen is optional. Existing Qwen ideas are scored even if the adviser is
 replace('+" neighbours met</p>', '+(Object.keys(n.met).length===1?" neighbour":" neighbours")+" met</p>');
 replace('Advance a day to see what he discovers, or watch his first ideas in Network.', 'Watch his first ideas in Network and return later to see which ones he has tested.');
 replace('Day steps pause the town after simulating every action. Qwen cannot make new proposals during a step.', 'Moss chooses his own tests. Open Your town to run experiments with Qwen.');
+assert(html.includes(guide));
 assert(!/localStorage|mr-day|mr-play|mr-focus|mossStart\(|id="pause"/.test(html));
 const script=html.slice(html.indexOf('<script>async function artwork')+8,html.lastIndexOf('</script>'));
 Function(script);
