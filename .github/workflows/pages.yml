@@ -27,18 +27,16 @@ jobs:
           test -s _site/index.html
           test -s _site/assets/style.css
           test -s _site/active-inference-guide.html
-      - name: Make Naturalist the default Bracken Town simulation
+      - name: Build and check the Bracken Town discovery edition
         working-directory: _site/brackentown
         run: |
-          # The original page contains the artwork shared by both editions.
-          # Only change the published copies. Keep both source files buildable as-is.
           test -s index.html
           test -s naturalist.html
           test ! -e classic.html
           mv index.html classic.html
-          sed "s|fetch('[.]/index[.]html',|fetch('./classic.html',|" naturalist.html > index.html
-          grep -Fq "fetch('./classic.html'," index.html
-          cp index.html naturalist.html
+          python3 discovery/build.py
+          node discovery/check.cjs
+          node discovery/trust.cjs
       # Three existing demos still use assets held in the original upload.
       # Current tracked files always take precedence over these legacy copies.
       - name: Preserve existing demo assets
