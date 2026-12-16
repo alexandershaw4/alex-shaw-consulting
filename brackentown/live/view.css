@@ -1,0 +1,16 @@
+.own,.shared{display:inline-flex;align-items:center;white-space:nowrap;gap:9px;font-size:13px;font-weight:550;text-decoration:none}
+.own{padding:14px 18px;color:#17382c;background:#fff9e9}
+.own:hover{background:white}
+.own span{font-size:15px}
+#about{padding:0 16px;min-height:46px}
+#about:hover{background:#203932}
+#signal{height:8px;width:8px;border-radius:50%;background:#ffd18e;box-shadow:0 0 0 4px #ffd18e1a}
+#about[data-live=true] #signal{background:#a8efae;box-shadow:0 0 0 4px #a8efae1c}
+#sync{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.shared-name{border-left:1px solid #ffffff50;padding-left:10px}
+.info{display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;font:italic 12px Georgia;width:16px;height:16px}
+#detail a.chip{display:inline-flex;align-items:center;text-decoration:none;padding:9px 15px;margin-top:8px}
+.fallback{display:inline-block;margin-top:22px;color:#fff6cd;font-size:13px}
+#detail #wm-open{display:none}
+@media(max-width:720px){.own{font-size:12px;gap:4px;padding:10px}.own span{display:none}#about{min-height:39px;font-size:12px;padding:0 12px}.top section{max-width:140px}.top section .dot{display:none}.top section #date{white-space:nowrap}.top nav{flex-shrink:0}.top [data-open=model] .labels{display:none}}
+@media(max-width:370px){.top .actions button{padding-inline:5px}.own{padding:9px 7px}.top .brand svg{display:none}}
