@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
 permissions:
   contents: read
   pages: write
@@ -37,6 +39,19 @@ jobs:
           python3 discovery/build.py
           node discovery/check.cjs
           node discovery/trust.cjs
+      - name: Restore the public Moss snapshot
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/bracken-public
+          key: bracken-public-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bracken-public-v1-
+      - name: Check the shared timeline and build both editions
+        working-directory: _site/brackentown
+        run: |
+          node live/build.cjs "$RUNNER_TEMP/bracken-public"
+          test -s shared-v1.json
+          test -s personal.html
+          rm -rf live
       # Three existing demos still use assets held in the original upload.
       # Current tracked files always take precedence over these legacy copies.
       - name: Preserve existing demo assets
