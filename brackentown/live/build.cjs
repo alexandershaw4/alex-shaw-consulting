@@ -13,10 +13,14 @@ function replace(from,to) {
   assert(from && html.includes(from) && html.indexOf(from)===html.lastIndexOf(from),'Check '+from.slice(0,60));
   html = html.replace(from,()=>to);
 }
-const engine = cut('var gt=', 'var bp=') + cut('function Ws(n)', 'var Qt=');
+const { applyHobbies } = require('./hobbies.cjs');
+const { applyUi } = require('./apply-ui.cjs');
+const transition = require('./transition.json');
+const legacyEngine = cut('var gt=', 'var bp=') + cut('function Ws(n)', 'var Qt=');
+const engine = applyHobbies(legacyEngine,transition.activationTick);
 const clock = Function(engine + '\n'+source('clock.js')+'\nreturn publicClock(Ou,hi,Bs,Vp)')();
 const target = Math.floor(clock.tickAt(Date.now()));
-const cache = process.argv[2] && path.join(process.argv[2],'public.json');
+const cache = process.argv[2] && path.join(process.argv[2],'public-v2.json');
 const clone = x => JSON.parse(JSON.stringify(x));
 
 // Prove that a day boundary and a JSON round trip preserve the same trajectory.
@@ -28,12 +32,30 @@ clock.advance(resumed,7753);
 assert.deepEqual(clone(direct), clone(resumed));
 assert.throws(()=>clock.check({...partial,seed:0}));
 assert.throws(()=>clock.advance(partial,1));
-let snap = clock.start();
+// Roll the existing shared life forward to its last legacy tick. Preserve the
+// legacy checkpoint as a generated Pages asset, just as in the v1 workflow.
+const legacyTarget = Math.min(target,transition.activationTick);
+const legacyCache = cache && path.join(path.dirname(cache),'public.json');
+let archived = clock.start();
+if (legacyCache && fs.existsSync(legacyCache)) {
+  try {
+    const prior = clock.check(JSON.parse(read(legacyCache)));
+    if (prior.tick <= legacyTarget) archived = prior;
+  } catch { console.warn('Rebuilding legacy checkpoint from the original seed.'); }
+}
+clock.advance(archived,legacyTarget);
+const boundary = JSON.stringify(archived);
+fs.writeFileSync('shared-v1.json',boundary);
+if (legacyCache) {
+  fs.mkdirSync(path.dirname(legacyCache),{recursive:true});
+  fs.writeFileSync(legacyCache,boundary);
+}
+let snap = clock.check(JSON.parse(boundary));
 if(cache && fs.existsSync(cache)){
   try {
     const old = clock.check(JSON.parse(read(cache)));
-    if (old.tick <= target) snap = old;
-  } catch { console.warn('Invalid cache. Replaying from birth.'); }
+    if (old.tick >= archived.tick && old.tick <= target) snap = old;
+  } catch { console.warn('Invalid v2 cache. Resuming from the archived public checkpoint.'); }
 }
 console.log('Public ticks',snap.tick,'to',target);
 clock.advance(snap,target);
@@ -43,7 +65,7 @@ if(cache) {
   fs.mkdirSync(path.dirname(cache),{recursive:true});
   fs.writeFileSync(cache,json);
 }
-fs.writeFileSync('shared-v1.json',json);
+fs.writeFileSync('shared-v2.json',json);
 
 // Link to the static guide without replacing an open town or touching its save.
 const guide = '<a class="pill guide-link" href="./guide/" target="_blank" rel="noopener" aria-label="How Moss works (opens in a new tab)">How Moss works <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a>';
@@ -111,6 +133,11 @@ replace('Advance a day to see what he discovers, or watch his first ideas in Net
 replace('Day steps pause the town after simulating every action. Qwen cannot make new proposals during a step.', 'Moss chooses his own tests. Open Your town to run experiments with Qwen.');
 assert(html.includes(guide));
 assert(!/localStorage|mr-day|mr-play|mr-focus|mossStart\(|id="pause"/.test(html));
+html=applyUi(applyHobbies(html,transition.activationTick));
+const guidePath='guide/index.html';
+const guidePage=read(guidePath);
+assert(guidePage.includes('../shared-v1.json'));
+fs.writeFileSync(guidePath,guidePage.replaceAll('../shared-v1.json','../shared-v2.json'));
 const script=html.slice(html.indexOf('<script>async function artwork')+8,html.lastIndexOf('</script>'));
 Function(script);
 fs.writeFileSync('index.html',html);

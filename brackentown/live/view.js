@@ -36,7 +36,7 @@ async function lM() {
     refreshing=true;
     const sent=performance.now();
     try {
-      const response=await fetch('./shared-v1.json?at='+Date.now(),{
+      const response=await fetch('./shared-v2.json?at='+Date.now(),{
         credentials:'omit',cache:'no-store',signal:AbortSignal.timeout?.(20000)
       });
       const received=performance.now();
