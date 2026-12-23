@@ -24,7 +24,7 @@ function applyUi(html) {
   replace("s?i.verb+\"  \\xB7  \"+Math.ceil",
     "s?(indoorVisits.has(t.id)?\"Inside \u00b7 \":\"\")+i.verb+\"  \\xB7  \"+Math.ceil");
   // A separate public journal link. Keep the existing in-town log and controls intact.
-  const journalLink = '<a class="pill guide-link" style="position:absolute;top:calc(100% + 8px);left:auto;right:0;padding:10px 12px" href="https://moss-brackentown-journal.alexandershaw4.chatgpt.site/" target="_blank" rel="noopener" aria-label="Moss’s Journal (opens in a new tab)" title="Explore daily logs, interests and discoveries">Moss’s Journal <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 4Q5 2 1 3v10q4-1 7 1 3-2 7-1V3q-4-1-7 1v10"/></svg></a>';
+  const journalLink = '<a class="pill guide-link" style="position:absolute;top:calc(100% + 8px);left:auto;right:0;padding:10px 12px" href="./journal/" target="_blank" rel="noopener" aria-label="Moss’s Journal (opens in a new tab)" title="Explore daily logs, interests and discoveries">Moss’s Journal <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 4Q5 2 1 3v10q4-1 7 1 3-2 7-1V3q-4-1-7 1v10"/></svg></a>';
   replace('<nav class="flex">', '<nav class="flex">'+journalLink);
   const journalButton="<button data-open=\"life\" aria-label=\"Journal\"><span data-glyph=\"book\"></span><span class=\"labels\">Journal</span></button>";
   replace(journalButton,journalButton+
