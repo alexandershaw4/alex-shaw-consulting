@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss’s Journal · Brackentown</title>
+<meta name="description" content="Follow the shared Moss through Brackentown, one town day at a time. Explore his changing interests, experiments and everyday encounters.">
+<link rel="icon" href="leaf.svg"><link rel="stylesheet" href="styles.css">
+<link rel="preload" href="harbour.webp" as="image">
+<script defer src="journal.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#timeline"><img src="leaf.svg" alt="" width="42" height="46">Moss’s Journal</a>
+<nav aria-label="Main"><a href="#timeline">Timeline</a><a href="#interests">Interests</a><a href="#discoveries">Discoveries</a><a href="#about">About</a></nav>
+<a class="visit btn" href="https://alexshaw.consulting/brackentown/" target="_blank" rel="noopener"><i data-icon="map"></i>Visit Brackentown</a>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="intro">
+<div class="heroCopy">
+<div class="eyebrow"><i data-icon="sun"></i> Shared Moss replay <span>·</span> <span id="dayLabel">Public replay</span></div>
+<h1 id="intro">Lately in Brackentown</h1>
+<p id="recap" aria-live="polite">Opening Moss’s journal…</p>
+<div class="actions"><button class="btn primary" id="draft" disabled><i data-icon="linkedin"></i>Draft LinkedIn update</button><button id="refresh" class="btn subtle" disabled><i data-icon="refresh"></i>Refresh</button></div>
+</div>
+</section>
+<div id="status" role="status" hidden></div>
+<div id="view"></div>
+</main>
+<footer class="wrap"><span id="stamp">Shared Moss replay</span><a href="#about">Sources &amp; how it works</a></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div id="inside"></div></dialog>
+</body></html>
