@@ -82,6 +82,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+          name: github-pages-attempt-${{ github.run_attempt }}
+      # Artifact upload can finish before its metadata is visible to Pages.
+      # Unique attempt names prevent ambiguity when a failed job is rerun.
+      - name: Allow Pages artifact metadata to propagate
+        run: sleep 20
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-attempt-${{ github.run_attempt }}
