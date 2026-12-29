@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is Wren? A field guide to an AI that chooses what to investigate | Alexander Shaw</title>
+  <meta name="description" content="Follow one of Wren’s experiments, try a river forecast and see how an autonomous AI learns from evidence. A plain-English guide by Dr Alexander Shaw.">
+  <link rel="canonical" href="https://alexshaw.consulting/wren/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What is Wren?">
+  <meta property="og:description" content="An AI watered a patch of meadow. When he came back it was drier. Had the watering helped?">
+  <meta property="og:image" content="https://alexshaw.consulting/assets/wren-field-station.webp">
+  <meta property="og:image:alt" content="An illustration of the Field Station beside a tidal river">
+  <meta property="og:url" content="https://alexshaw.consulting/wren/">
+  <meta name="theme-color" content="#f7f4ee">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to the guide</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../">Alexander Shaw<small>Independent scientific &amp; technical consulting</small></a>
+      <div class="links">
+        <a href="../#work">Selected work</a>
+        <a href="../active-inference-guide.html">Active inference guide</a>
+        <a href="../#contact">Contact</a>
+      </div>
+      <a class="watch" href="https://wren.alexshaw.consulting/live">Watch Wren live <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="wrap cover">
+      <div class="cover-text">
+        <p class="kicker">A field guide <span aria-hidden="true">/</span> Dr Alexander Shaw</p>
+        <h1>What is Wren?</h1>
+        <p class="standfirst">Wren is an AI that chooses what to investigate. He lives in a simulated landscape, makes predictions and goes out to see where he was wrong.</p>
+        <p class="invitation">Everyone who visits sees the same Wren. When you close the tab, he carries on.</p>
+        <a class="button primary" href="#meadow">Follow one experiment <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="landscape">
+        <img src="../assets/wren-field-station.webp" width="1200" height="675" fetchpriority="high" alt="A timber field station with weather instruments, a path through the vegetable beds and a river beyond.">
+        <figcaption>Artist’s impression of the Field Station. <a href="https://wren.alexshaw.consulting/live">See the simulation <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap opening" id="chat">
+      <h2>Is he another ChatGPT?</h2>
+      <div>
+        <p>No. Imagine asking a chatbot, “Would watering this meadow help?” You might get an excellent explanation of how to run a fair test. With Wren, the interesting part is what happens when <em>nobody asks him the question</em>.</p>
+        <p>Wren might spend the morning sampling the river, visiting a bird hide or looking up a paper. If he starts the meadow experiment, he has to walk there, take measurements, water a plot and go back later to check the result. While he’s doing that, he’s missing whatever is happening down at the river.</p>
+        <p>That’s what I mean by calling Wren an <strong>agent</strong>. He chooses actions that shape what he gets to learn. A language model can suggest ideas to him. A separate system decides what he does and how much the evidence should change his mind.</p>
+      </div>
+    </div>
+
+    <div class="wrap reading">
+      <aside class="contents">
+        <nav aria-label="In this guide">
+          <p class="kicker">In this guide</p>
+          <a href="#meadow">The meadow experiment</a>
+          <a href="#models">How Wren learns</a>
+          <a href="#choice">What to measure next</a>
+          <a href="#language">The language model</a>
+          <a href="#memory">Memory and interests</a>
+          <a href="#reality">What’s real?</a>
+          <a href="#visit">See for yourself</a>
+        </nav>
+      </aside>
+      <article class="story">
+        <section id="meadow">
+          <h2>He watered the meadow.<br>It got drier.</h2>
+          <p>In one of Wren’s first experiments, he took a watering can to the Wildflower Meadow. He measured two patches of ground, then a random draw determined which one would get two litres of water. He left the other one alone.</p>
+          <p>When he came back 32 simulation steps later, the watered patch was drier than when he left it. Had watering helped?</p>
+          <figure class="experiment">
+            <figcaption><span>Wildflower Meadow</span><span>Recorded trial 3</span></figcaption>
+            <div class="measure">
+              <strong>Watered plot</strong>
+              <div class="change"><span>40.5 <span aria-hidden="true">→</span><span class="sr">to</span> 38.0</span><span>Lost 2.5 points</span></div>
+              <div class="track" aria-hidden="true"><div class="loss small"></div></div>
+            </div>
+            <details class="reveal">
+              <summary><span class="closed">Reveal the untreated plot</span><span class="opened">Hide the comparison</span></summary>
+              <div class="measure">
+                <strong>Untreated plot</strong>
+                <div class="change"><span>42.0 <span aria-hidden="true">→</span><span class="sr">to</span> 35.6</span><span>Lost 6.4 points</span></div>
+                <div class="track" aria-hidden="true"><div class="loss large"></div></div>
+              </div>
+              <div class="result"><strong>The watered plot lost 3.9 fewer points.</strong> Both patches dried out. The one Wren watered dried out less. That’s evidence the watering helped on this occasion, even though looking at the watered patch alone might have suggested the opposite.</div>
+            </details>
+            <p class="caption">Water index before and after the trial, on a 0–100 scale for readability. The bars show the amount lost. These are simulated values, rounded to one decimal place.</p>
+          </figure>
+          <p>The difficult thing about an experiment is that you can never see what would have happened to <em>the very same patch</em> if you’d left it alone. The second plot gives Wren a rough answer. Scientists call it a <strong>control</strong>.</p>
+          <p>There’s another reason to come back later. Imagine two explanations for what the water does. In one, the benefit fades quickly. In the other, it lasts for hours. A reading straight after watering might look much the same either way. Waiting gives the two explanations time to disagree.</p>
+          <p>This trial was part of a study in which Wren completed six paired experiments and four habitat surveys across the meadow and the apple orchard. He recorded what he planned to test before collecting the results. You can <a href="https://wren.alexshaw.consulting/#research">inspect the working paper and its measurements</a>.</p>
+          <p>I gave Wren the equipment, the experimental procedure and a limited set of research questions. The decisions about when to pursue them, the journeys between sites and the measurements he collected unfolded as the simulation ran.</p>
+        </section>
+
+        <section id="models">
+          <h2>What does it mean for Wren to have an idea?</h2>
+          <p>Imagine standing by his river. Some days you can see the bottom, other days the water is brown. Perhaps rain washes soil into the river. Perhaps the tide stirs up sediment. Perhaps rain matters more at some stages of the tide than others.</p>
+          <p>Each of those ideas can be made precise enough to predict a reading on an instrument. That’s all I mean here by a <strong>model</strong>. Wren can keep several explanations in play at once. Together, the models he uses to anticipate what will happen around him form part of his <strong>world model</strong>.</p>
+          <p>Before he takes a reading, each model gives him a forecast and a sense of how uncertain it is. Wren combines those forecasts, giving more influence to the explanations he currently trusts most. Then he measures the water.</p>
+          <blockquote>Which explanation made this reading most likely?</blockquote>
+          <p>That’s the question behind the calculation. A result that one model anticipated and another barely allowed for shifts the balance towards the first. A very broad forecast gets less credit for landing near the answer than a precise forecast that also got it right.</p>
+          <p>His starting level of confidence is called a <strong>prior</strong>. His revised confidence after seeing the evidence is the <strong>posterior</strong>. At the next reading, he starts from where he got to last time. That’s the basic idea of Bayesian learning.</p>
+          <details class="deeper">
+            <summary>Can Wren change the explanations themselves?</summary>
+            <p>There are two different ways to change a model. Wren can adjust <em>how much</em> rain seems to matter. He can also try a different relationship altogether, such as allowing the effect of rain to depend on the tide.</p>
+            <p>He can look for patterns in his past mistakes and use them to propose a new combination of factors. The permitted factors and combinations are constrained by the software. A pattern that helped suggest an idea doesn’t count as an independent test of it. The new model has to make predictions about readings that come later.</p>
+          </details>
+        </section>
+
+        <section id="choice">
+          <h2>Where would you send him next?</h2>
+          <p>Suppose the river is often cloudy after rain, and it also gets cloudy at high tide. If it’s been raining <em>and</em> the tide is high, finding cloudy water tells you very little about which explanation is better. What would happen if you came back at low tide after the rain?</p>
+          <div class="exercise">
+            <div class="exercise-head"><h3>Try the river test</h3><span>Illustrative example</span></div>
+            <p>Give the two explanations equal weight to start with. It’s rained in both cases. Choose a tide and a reading to see what changes.</p>
+            <div class="controls" hidden>
+              <fieldset>
+                <legend>When do you sample?</legend>
+                <div class="choices">
+                  <label><input type="radio" name="tide" value="high" checked><span>High tide</span></label>
+                  <label><input type="radio" name="tide" value="low"><span>Low tide</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>What do you see?</legend>
+                <div class="choices">
+                  <label><input type="radio" name="water" value="cloudy" checked><span>Cloudy water</span></label>
+                  <label><input type="radio" name="water" value="clear"><span>Clear water</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="demo-output" hidden>
+              <p id="forecast"></p>
+              <div class="balance-label">Confidence after this reading</div>
+              <div class="balance" aria-hidden="true"><div id="rain-share"></div></div>
+              <div class="balance-key"><strong id="rain-result"></strong><strong id="tide-result"></strong></div>
+              <p id="explanation"></p>
+              <p class="sr" id="spoken" role="status" aria-atomic="true"></p>
+            </div>
+            <noscript><p>At high tide both models give an 80% chance of cloudy water, so either reading leaves the odds even. At low tide the rain model gives 80% and the tide model gives 20%. Cloudy water now favours rain four to one. Clear water favours the tide four to one.</p></noscript>
+            <p class="caption">Each choice starts a fresh example at 50/50. The numbers are invented for teaching. Wren uses a continuous measure of cloudiness, called turbidity. Nothing you do here affects him.</p>
+          </div>
+          <p>Here’s the useful twist. <strong>Before you know what the instrument will say, you can already tell which visit will teach you more.</strong> At low tide, either answer will help you distinguish the two ideas. At high tide, even a surprising result can leave them tied.</p>
+          <p>Wren can use that reasoning to choose an action. He estimates how much a measurement might teach him, both about which explanation fits and about the numbers inside it. A trip takes time and energy, so a slightly less informative observation just around the corner might be worth more than a long walk.</p>
+          <p>This is where <strong>active inference</strong> comes in. A prediction changes what Wren goes looking for. What he finds changes his predictions, which in turn changes where he goes. That’s how the same patch of ground can be worth a journey one day and barely worth a second glance the next.</p>
+          <details class="deeper">
+            <summary>Why might he pick a less promising option?</summary>
+            <p>On the live page a <strong>policy</strong> is a possible course of action, such as walking to the jetty and taking a sample. Wren gives feasible options different chances of being chosen. A more attractive option gets a higher probability, but another can still win. A low score in the table means a more attractive option.</p>
+            <p>His calculation for the main instruments looks ahead to one measurement. Other activities, including desk work and experiments, use additional rules about timing, priorities and eligibility. Wren also has to rest. You can see why he might keep walking towards an earlier choice even as conditions change.</p>
+          </details>
+        </section>
+
+        <section id="language">
+          <h2>Who comes up with the hypotheses?</h2>
+          <p>Some are built into the starting set. Others come from patterns in Wren’s prediction errors. He can also go back to his desk and consult <strong>Gemma</strong>, a language model running on the same server.</p>
+          <p>Think of a colleague looking over your notes and asking whether you’ve considered wind and tide together. Gemma receives a short summary of evidence and a menu of possible new relationships. It can suggest one, say what it predicts and describe a result that would count against it. It can also decline.</p>
+          <p>Wren’s software checks whether the suggestion is valid, whether it duplicates a model he already has and whether there’s room to test it. Getting through that check earns an idea a place in the competition. Only subsequent measurements can earn it more support.</p>
+          <p>So when you see Wren set off for the jetty, Gemma hasn’t told him to go there. Its contribution may have been to suggest an explanation whose predictions are worth checking. Whether that help actually makes his forecasts better is a research question we can test.</p>
+        </section>
+
+        <section id="memory">
+          <h2>What carries over to tomorrow?</h2>
+          <p>Two visits to the bird hide might look identical on screen. On the second one, Wren may know the route better, have a more precise idea of what he’ll hear, or be returning because a previous reading was particularly surprising.</p>
+          <p>He keeps a limited store of episodes that include what he expected, what happened and how surprising it was. Recalling one can temporarily make a related trip more attractive. He doesn’t get to count an old observation twice just because he remembered it.</p>
+          <p>He also keeps track of which subjects have rewarded investigation with useful information and reliable predictions. These learned preferences can tip a close decision. When I use the word <strong>interest</strong>, that’s the measurable change in behaviour I’m referring to. It tells us nothing about whether he feels curious.</p>
+          <p>The server keeps a longer record for analysis, separate from the memories Wren can draw on at a particular moment. That distinction matters. We can look back across his whole history without assuming he has perfect recall.</p>
+        </section>
+
+        <section id="reality">
+          <h2>Which parts are real?</h2>
+          <p>The landscape, the weather over the meadow and the water in the can are simulated. The software generating that world knows how it works. Wren has access to observations and clues, so he has to estimate the relationships for himself. The animation shows his recorded position. He doesn’t see the scene through your screen.</p>
+          <p>At the desk, he can request data from real sources, including river gauges and scientific literature. A measurement from a real river is kept separate from his simulated jetty. A literature search can bring back a paper, then a later action can inspect its abstract or selected passages from an openly licensed full text. A reading count alone can’t tell you whether the paper changed a subsequent decision.</p>
+          <p>His working papers use a structured format that I designed. Wren has to meet evidence requirements, complete a synthesis and select a publication action. The results come from his recorded measurements. They describe what happened in his simulated world and haven’t been peer reviewed.</p>
+          <p>For instance, the orchard showed a larger average watering effect than the meadow. Each site reused the same pair of plots, and the dose and time before the return visit varied. You’d want a better controlled comparison before concluding that orchard soil holds water better.</p>
+          <h3>Why build him this way?</h3>
+          <p>I’m interested in what happens when an agent has to live with the consequences of its own ideas. A poor forecast can change where Wren goes tomorrow. That changes which evidence he’ll ever get to see. It’s quite possible to become very confident in a poor explanation if you keep visiting places where it happens to work.</p>
+          <p>That gives us something concrete to study. Does remembering past mistakes help? Does a language adviser improve predictions? Would a simpler way of choosing measurements work just as well? To answer those questions we need comparisons across repeated runs under matched conditions. Watching a single life gives us a way to spot the questions worth asking.</p>
+        </section>
+
+        <section id="visit">
+          <h2>Watch a decision unfold</h2>
+          <p>Start with what Wren is doing. Then look at the other things he could have done. If you come back later, see whether the measurement he collected changed which explanation is in front.</p>
+          <div class="next">
+            <a href="https://wren.alexshaw.consulting/live"><strong>Watch Wren live</strong><span>Find his destination and the choices he weighed up.</span></a>
+            <a href="https://wren.alexshaw.consulting/architecture#evidence-trace"><strong>Inspect a prediction</strong><span>Compare an instrument reading with the forecast he made beforehand.</span></a>
+            <a href="https://wren.alexshaw.consulting/#research"><strong>Read his working papers</strong><span>Trace a result back to the individual trials.</span></a>
+          </div>
+          <p class="more">For a deeper introduction to the theory, try my <a href="../active-inference-guide.html">interactive guide to active inference</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap"><a href="../">Alexander Shaw Consulting</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>
